@@ -19,7 +19,7 @@ export function Hero({
   const whatsapp = hasWhatsapp() ? whatsappUrl(generalWhatsappMessage()) : "";
 
   return (
-    <section className="hero-bleed relative isolate min-h-[calc(100svh-5.75rem)] text-white md:min-h-[88vh]">
+    <section className="hero-bleed relative isolate min-h-[100svh] text-white md:min-h-[88vh]">
       <div className="absolute inset-0 overflow-hidden">
         <div className="hero-parallax-layer absolute inset-0">
           <CoverImage
@@ -33,29 +33,29 @@ export function Hero({
         </div>
         <div className="hero-overlay absolute inset-0" />
       </div>
-      <div className="relative mx-auto flex min-h-[calc(100svh-5.75rem)] max-w-7xl flex-col justify-end gap-10 px-4 pb-24 pt-28 sm:px-6 md:min-h-[88vh] md:pb-10 lg:px-8 lg:pb-14">
+      <div className="relative mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-end gap-5 px-4 pb-[5.75rem] pt-24 sm:gap-10 sm:px-6 md:min-h-[88vh] md:pb-10 lg:px-8 lg:pb-14">
         <div className="max-w-3xl">
           <p
-            className="hero-stagger mb-4 inline-flex rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-accent"
+            className="hero-stagger mb-2 inline-flex rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-accent sm:mb-4"
             style={{ ["--d" as string]: "0.05s" }}
           >
             {homeMarketing.heroBadge}
           </p>
           <h1
-            className="hero-stagger text-4xl font-bold leading-[1.12] sm:text-5xl lg:text-6xl"
+            className="hero-stagger text-[1.85rem] font-bold leading-[1.12] sm:text-5xl lg:text-6xl"
             style={{ ["--d" as string]: "0.12s" }}
           >
             Türkiye’nin Her Noktasında{" "}
             <span className="text-accent">Nakliyat</span>
           </h1>
           <p
-            className="hero-stagger mt-5 max-w-xl text-base leading-7 text-white/85 sm:text-lg"
+            className="hero-stagger mt-3 max-w-xl text-sm leading-6 text-white/85 sm:mt-5 sm:text-lg sm:leading-7"
             style={{ ["--d" as string]: "0.2s" }}
           >
             Şehir içi ve şehirler arası evden eve nakliyat, parça eşya ve öğrenci eşyası taşıma. Ücretsiz fiyat teklifi
             alın.
           </p>
-          <div className="hero-stagger mt-8 flex flex-wrap items-center gap-x-6 gap-y-3" style={{ ["--d" as string]: "0.28s" }}>
+          <div className="hero-stagger mt-5 hidden flex-wrap items-center gap-x-6 gap-y-3 sm:mt-8 sm:flex" style={{ ["--d" as string]: "0.28s" }}>
             <ButtonLink href="/teklif" variant="primary">
               {homeMarketing.heroCta}
             </ButtonLink>
@@ -76,7 +76,7 @@ export function Hero({
             ) : null}
           </div>
         </div>
-        <div className="hero-stagger mb-20 max-w-4xl md:mb-0" style={{ ["--d" as string]: "0.38s" }}>
+        <div className="hero-stagger max-w-4xl md:mb-0" style={{ ["--d" as string]: "0.38s" }}>
           <RoutePicker options={options} catalogSlugs={catalogSlugs} />
         </div>
       </div>

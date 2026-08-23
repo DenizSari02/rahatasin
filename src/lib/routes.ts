@@ -10,14 +10,19 @@ import {
   type RouteConfig,
 } from "@/lib/route-catalog";
 import { buildRouteSlug, parseRouteSlug } from "@/lib/route-slug";
-import { isPriorityRoute, priorityRank } from "@/lib/seo-priority";
+import { applyLaunchIndexPolicy, type LaunchTier } from "@/lib/launch-tier";
+import { isPriorityRoute, priorityRank, priorityRoutes } from "@/lib/seo-priority";
 import { aTo, den, variantIndex } from "@/lib/utils";
 
 export type RouteRecord = {
   slug: string;
   from: Location;
   to: Location;
+  /** TIER 1 launch index only. Users can still open TIER 2/3 URLs. */
   indexable: boolean;
+  qualityEligible: boolean;
+  launchTier: LaunchTier;
+  launchScore: number;
   qualityScore: number;
   opportunityScore: number;
   priority: number;
@@ -71,7 +76,7 @@ function isPopularPair(from: Location, to: Location): boolean {
   return popularSet.has(overrideKey(from.slug, to.slug));
 }
 
-function resolveIndexable(
+function isQualityEligible(
   from: Location,
   to: Location,
   qualityIndexable: boolean,
@@ -104,6 +109,7 @@ export function createRoute(origin: Location | string, destination: Location | s
     qualityScore: quality.score,
     priority: config?.priority,
   });
+  const qualityEligible = isQualityEligible(from, to, quality.indexable, opportunity, config);
   return {
     slug: buildRouteSlug(from.slug, to.slug),
     from,
@@ -112,7 +118,10 @@ export function createRoute(origin: Location | string, destination: Location | s
     opportunityScore: opportunity,
     priority: config?.priority ?? 40,
     commercialScore: config?.commercialScore ?? 0,
-    indexable: resolveIndexable(from, to, quality.indexable, opportunity, config),
+    qualityEligible,
+    launchTier: qualityEligible ? 2 : 3,
+    launchScore: 0,
+    indexable: qualityEligible,
   };
 }
 
@@ -131,6 +140,7 @@ let routesBySlug: Map<string, RouteRecord> | null = null;
 function ensureCache() {
   if (routesCache && routesBySlug) return;
   routesCache = getEnabledRouteConfigs().map((config) => createRoute(config.origin, config.destination));
+  applyLaunchIndexPolicy(routesCache);
   routesBySlug = new Map(routesCache.map((route) => [route.slug, route]));
 }
 
@@ -199,7 +209,7 @@ function withAnchors(current: RouteRecord, routes: RouteRecord[]): LinkedRoute[]
 }
 
 export function getRelatedLinkGroups(current: RouteRecord, limit = 8): RelatedLinkGroup[] {
-  const cap = Math.min(10, Math.max(6, limit));
+  const cap = Math.min(8, Math.max(5, limit));
   const all = getAllRoutes();
   const preferIndexable = (items: RouteRecord[]) =>
     [...items].sort(
@@ -249,14 +259,22 @@ export function getRelatedLinkGroups(current: RouteRecord, limit = 8): RelatedLi
     })
     .sort((a, b) => priorityRank(a.slug) - priorityRank(b.slug));
 
+  const gather = Math.max(cap * 3, 16);
   const picked: RouteRecord[] = [];
-  if (reverse) uniquePush(picked, seen, [reverse], cap);
-  uniquePush(picked, seen, preferIndexable(originRoutes), cap);
-  uniquePush(picked, seen, preferIndexable(destRoutes), cap);
-  uniquePush(picked, seen, priorityRelated, cap);
-  uniquePush(picked, seen, preferIndexable(nearby), cap);
-  uniquePush(picked, seen, getPopularOutbound(), cap);
-  uniquePush(picked, seen, getPopularInbound(), cap);
+  if (reverse) uniquePush(picked, seen, [reverse], gather);
+  uniquePush(picked, seen, preferIndexable(originRoutes), gather);
+  uniquePush(picked, seen, preferIndexable(destRoutes), gather);
+  uniquePush(picked, seen, priorityRelated, gather);
+  uniquePush(picked, seen, preferIndexable(nearby), gather);
+  uniquePush(picked, seen, getPopularOutbound().filter((item) => item.indexable), gather);
+  uniquePush(picked, seen, getPopularInbound().filter((item) => item.indexable), gather);
+  picked.sort(
+    (a, b) =>
+      Number(b.indexable) - Number(a.indexable) ||
+      b.opportunityScore - a.opportunityScore ||
+      b.qualityScore - a.qualityScore,
+  );
+  if (picked.length > cap) picked.length = cap;
 
   const groups: RelatedLinkGroup[] = [];
   const reverseSet = new Set(reverse ? [reverse.slug] : []);
@@ -285,6 +303,26 @@ export function getRelatedLinkGroups(current: RouteRecord, limit = 8): RelatedLi
   }
 
   return groups;
+}
+
+export function getLaunchShowcaseRoutes(limit = 16): RouteRecord[] {
+  const seen = new Set<string>();
+  const picked: RouteRecord[] = [];
+  for (const slug of priorityRoutes) {
+    const route = getRouteBySlug(slug);
+    if (!route?.indexable || seen.has(route.slug)) continue;
+    seen.add(route.slug);
+    picked.push(route);
+  }
+  const rest = getIndexableRoutes()
+    .filter((route) => !seen.has(route.slug))
+    .sort((a, b) => b.launchScore - a.launchScore || b.opportunityScore - a.opportunityScore);
+  for (const route of rest) {
+    if (picked.length >= limit) break;
+    seen.add(route.slug);
+    picked.push(route);
+  }
+  return picked.slice(0, limit);
 }
 
 export function getRelatedRoutes(current: RouteRecord, limit = 8): RouteRecord[] {

@@ -9,11 +9,11 @@ export function whatsappUrl(message: string, utm?: UtmParams): string {
 }
 
 export function routeWhatsappMessage(fromName: string, toName: string): string {
-  return `Merhaba, ${fromName} → ${toName} evden eve nakliyat için size özel fiyat teklifi almak istiyorum.`;
+  return `Merhaba, ${fromName} → ${toName} nakliyat için fiyat almak istiyorum.`;
 }
 
 export function generalWhatsappMessage(): string {
-  return "Merhaba, evden eve nakliyat için ücretsiz fiyat teklifi almak istiyorum.";
+  return "Merhaba, nakliyat için ücretsiz fiyat teklifi almak istiyorum.";
 }
 
 export function quoteWhatsappMessage(input: {
@@ -22,14 +22,22 @@ export function quoteWhatsappMessage(input: {
   toName: string;
   moveType?: string;
   homeType?: string;
+  originFloor?: string;
+  destFloor?: string;
   date?: string;
+  specialItems?: string;
+  notes?: string;
 }): string {
   const lines = [
-    `Merhaba, ${input.fromName} → ${input.toName} evden eve nakliyat için fiyat almak istiyorum.`,
+    `Merhaba, ${input.fromName} → ${input.toName} nakliyat için fiyat almak istiyorum.`,
     input.name ? `Ad: ${input.name}` : "",
     input.moveType ? `Taşınma: ${input.moveType}` : "",
     input.homeType ? `Ev tipi: ${input.homeType}` : "",
+    input.originFloor ? `Çıkış katı: ${input.originFloor}` : "",
+    input.destFloor ? `Varış katı: ${input.destFloor}` : "",
     input.date ? `Tarih: ${input.date}` : "",
+    input.specialItems ? `Özel eşya: ${input.specialItems}` : "",
+    input.notes ? `Not: ${input.notes}` : "",
   ];
   return lines.filter(Boolean).join("\n");
 }

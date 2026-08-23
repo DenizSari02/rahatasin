@@ -74,6 +74,10 @@ export function absoluteUrl(path = "/"): string {
   return new URL(normalized, siteConfig.url).toString();
 }
 
+export function ogImageForMedia(src: string, alt: string) {
+  return [{ url: src, alt, width: 1200, height: 800 }];
+}
+
 export function homeMetadata(): Metadata {
   return {
     title: siteConfig.defaultTitle,
@@ -86,7 +90,7 @@ export function homeMetadata(): Metadata {
       siteName: company.companyName,
       locale: siteConfig.locale,
       type: "website",
-      images: [{ url: "/images/home-hero.webp", alt: "Evden eve nakliyat" }],
+      images: [{ url: "/images/home-hero.webp", alt: "Evden eve nakliyat", width: 1200, height: 800 }],
     },
     twitter: {
       card: "summary_large_image",

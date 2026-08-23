@@ -1,4 +1,3 @@
-import type { FaqItem } from "@/lib/content";
 import { company, hasAddress, hasEmail, hasPhone, hasWorkingHours, siteConfig } from "@/lib/company";
 import type { BreadcrumbItem } from "@/lib/breadcrumbs";
 import { aboutBreadcrumbs, hubBreadcrumbs, routeBreadcrumbs } from "@/lib/breadcrumbs";
@@ -8,7 +7,7 @@ import type { RouteRecord } from "@/lib/routes";
 export function localBusinessJsonLd() {
   const data: Record<string, unknown> = {
     "@context": "https://schema.org",
-    "@type": ["MovingCompany", "LocalBusiness"],
+    "@type": ["Organization", "MovingCompany", "LocalBusiness"],
     "@id": `${siteConfig.url}/#business`,
     name: company.companyName,
     image: absoluteUrl("/logo.svg"),
@@ -68,21 +67,6 @@ export function breadcrumbJsonLd(items: Array<{ name: string; path: string }>) {
   };
 }
 
-export function faqJsonLd(faqs: FaqItem[]) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.answer,
-      },
-    })),
-  };
-}
-
 export function homeBreadcrumbJsonLd() {
   return breadcrumbJsonLd([{ name: "Ana Sayfa", path: "/" }]);
 }
@@ -90,44 +74,34 @@ export function homeBreadcrumbJsonLd() {
 export function routeJsonLdGraph(
   route: RouteRecord,
   description: string,
-  faqs: FaqItem[] = [],
   crumbs: BreadcrumbItem[] = routeBreadcrumbs(route),
 ) {
-  const graph: unknown[] = [
-    localBusinessJsonLd(),
-    serviceJsonLd(route, description),
-    breadcrumbJsonLd(crumbs),
-  ];
-  if (faqs.length >= 2) graph.push(faqJsonLd(faqs));
   return {
     "@context": "https://schema.org",
-    "@graph": graph,
+    "@graph": [localBusinessJsonLd(), serviceJsonLd(route, description), breadcrumbJsonLd(crumbs)],
   };
 }
 
 export function hubJsonLdGraph(
   hub: { location: { name: string }; slug: string },
   description: string,
-  faqs: FaqItem[] = [],
   crumbs: BreadcrumbItem[] = hubBreadcrumbs(hub),
 ) {
-  const graph: unknown[] = [
-    localBusinessJsonLd(),
-    {
-      "@type": "Service",
-      name: `${hub.location.name} Nakliyat`,
-      serviceType: "Evden eve nakliyat",
-      provider: { "@id": `${siteConfig.url}/#business` },
-      areaServed: { "@type": "City", name: hub.location.name },
-      description,
-      url: absoluteUrl(hub.slug.startsWith("/") ? hub.slug : `/${hub.slug}`),
-    },
-    breadcrumbJsonLd(crumbs),
-  ];
-  if (faqs.length >= 2) graph.push(faqJsonLd(faqs));
   return {
     "@context": "https://schema.org",
-    "@graph": graph,
+    "@graph": [
+      localBusinessJsonLd(),
+      {
+        "@type": "Service",
+        name: `${hub.location.name} Nakliyat`,
+        serviceType: "Evden eve nakliyat",
+        provider: { "@id": `${siteConfig.url}/#business` },
+        areaServed: { "@type": "City", name: hub.location.name },
+        description,
+        url: absoluteUrl(hub.slug.startsWith("/") ? hub.slug : `/${hub.slug}`),
+      },
+      breadcrumbJsonLd(crumbs),
+    ],
   };
 }
 

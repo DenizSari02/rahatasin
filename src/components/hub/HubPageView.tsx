@@ -38,8 +38,16 @@ export function HubPageView({ hub, content, options, catalogSlugs, district }: P
         districtPath: districtLandingPath(district),
       })
     : hubBreadcrumbs(hub);
-  const outboundRoutes = hub.relatedRoutes.filter((route) => route.from.slug === city.slug);
-  const inboundRoutes = hub.relatedRoutes.filter((route) => route.to.slug === city.slug);
+  const outboundAll = hub.relatedRoutes.filter((route) => route.from.slug === city.slug);
+  const inboundAll = hub.relatedRoutes.filter((route) => route.to.slug === city.slug);
+  const outboundRoutes = (outboundAll.some((route) => route.indexable)
+    ? outboundAll.filter((route) => route.indexable)
+    : outboundAll
+  ).slice(0, 6);
+  const inboundRoutes = (inboundAll.some((route) => route.indexable)
+    ? inboundAll.filter((route) => route.indexable)
+    : inboundAll
+  ).slice(0, 6);
   const originId = district?.id ?? city.slug;
   const featured = FEATURED_DESTINATIONS.filter((slug) => slug !== city.slug);
 
@@ -59,7 +67,7 @@ export function HubPageView({ hub, content, options, catalogSlugs, district }: P
           </div>
           <div className="hero-overlay-soft absolute inset-0" />
         </div>
-        <div className="relative mx-auto flex min-h-[68vh] max-w-7xl flex-col justify-end px-4 pb-16 pt-28 sm:min-h-[78vh] sm:px-6 lg:px-8">
+        <div className="relative mx-auto flex min-h-[68vh] max-w-7xl flex-col justify-end px-4 pb-24 pt-28 sm:min-h-[78vh] sm:px-6 sm:pb-16 lg:px-8">
           <PageBreadcrumb items={crumbs} />
           <p
             className="hero-stagger mb-5 text-[11px] font-semibold uppercase tracking-[0.22em] text-accent"

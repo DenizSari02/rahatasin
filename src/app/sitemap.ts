@@ -6,7 +6,7 @@ import { isPriorityHub, isPriorityRoute } from "@/lib/seo-priority";
 import type { MetadataRoute } from "next";
 
 /**
- * Sitemap lists only indexable URLs.
+ * Sitemap lists only TIER 1 / indexable URLs for Google launch.
  * If route count later exceeds ~5_000, split into /sitemap-routes-N.xml
  * and a sitemap index — keep a single file until then.
  */

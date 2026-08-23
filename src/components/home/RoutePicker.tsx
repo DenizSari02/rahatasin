@@ -41,8 +41,8 @@ export function RoutePicker({
   }
 
   return (
-    <form onSubmit={submit} className="picker-surface overflow-visible p-5 sm:p-6">
-      <div className="grid gap-6 sm:grid-cols-[1fr_auto_1fr] sm:items-start">
+    <form onSubmit={submit} className="picker-surface overflow-visible p-3 sm:p-6">
+      <div className="grid gap-4 sm:grid-cols-[1fr_auto_1fr] sm:items-start sm:gap-6">
         <LocationField
           label="Nereden"
           value={from}
@@ -69,10 +69,10 @@ export function RoutePicker({
           }}
         />
       </div>
-      <div className="mt-5 flex justify-end">
+      <div className="mt-3 flex justify-end sm:mt-5">
         <button
           type="submit"
-          className={`btn-premium inline-flex min-h-12 items-center justify-center bg-accent px-7 py-3 text-sm font-bold uppercase tracking-wide text-navy hover:bg-accent-hover ${
+          className={`btn-premium inline-flex min-h-11 w-full items-center justify-center bg-accent px-7 py-3 text-sm font-bold uppercase tracking-wide text-navy hover:bg-accent-hover sm:min-h-12 sm:w-auto ${
             ready ? "opacity-100" : "opacity-80"
           }`}
         >

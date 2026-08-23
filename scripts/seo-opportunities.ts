@@ -10,17 +10,14 @@ import {
   type ClassifiedQuery,
 } from "@/lib/search-console";
 
-const ORDER = ["HIGH_IMPRESSIONS_LOW_CTR", "STRIKING_DISTANCE", "NEAR_PAGE_ONE", "WINNER", "LOW_SIGNAL"] as const;
+const ORDER = ["TITLE_META_TEST", "STRIKING_DISTANCE", "WINNER", "LOW_SIGNAL"] as const;
 
 function actionsFor(row: ClassifiedQuery): string[] {
-  if (row.classification === "HIGH_IMPRESSIONS_LOW_CTR") {
+  if (row.classification === "TITLE_META_TEST") {
     return ["title CTR testi", "meta description netleştir", "H1 ile title uyumunu koru"];
   }
   if (row.classification === "STRIKING_DISTANCE") {
     return ["3 alakalı internal link", "lokasyona özel bilgiyi genişlet", "fiyat bölümünü görünür tut"];
-  }
-  if (row.classification === "NEAR_PAGE_ONE") {
-    return ["ilgili rota/hub iç link", "SSS’yi rota sorularıyla hizala"];
   }
   if (row.classification === "WINNER") {
     return ["mevcut title’ı bozma", "iç linklerle destekle"];
@@ -53,7 +50,7 @@ function main() {
   }
 
   const highPriority = classified.filter((item) =>
-    ["HIGH_IMPRESSIONS_LOW_CTR", "STRIKING_DISTANCE", "NEAR_PAGE_ONE"].includes(item.classification),
+    ["TITLE_META_TEST", "STRIKING_DISTANCE"].includes(item.classification),
   );
 
   const md = [
@@ -82,7 +79,7 @@ function main() {
             `- Query: ${row.query}`,
             `- Position: ${row.position.toFixed(1)} · Impressions: ${row.impressions.toLocaleString("tr-TR")} · CTR: ${(row.ctr * 100).toFixed(1)}%`,
             `- Suggested actions: ${actionsFor(row).join("; ")}`,
-            ...(cls === "HIGH_IMPRESSIONS_LOW_CTR" && route
+            ...(cls === "TITLE_META_TEST" && route
               ? [
                   `- Eski title: ${currentTitle}`,
                   `- Title önerisi: ${suggestedTitle(currentTitle, h1)}`,

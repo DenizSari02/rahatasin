@@ -5,10 +5,12 @@ import { getAllDistrictLandings, getDistrictLanding } from "@/lib/district-hubs"
 import { buildDistrictHubContent } from "@/lib/hub-content";
 import { getCityHubBySlug } from "@/lib/hubs";
 import { hubJsonLdGraph } from "@/lib/jsonld";
+import { getLocationMedia } from "@/lib/media";
+import { getLocation } from "@/lib/locations";
 import { locationSelectOptions } from "@/lib/quote";
 import { getAllRoutes } from "@/lib/routes";
 import { buildHubSlug } from "@/lib/route-slug";
-import { absoluteUrl, districtDescription, districtTitle } from "@/lib/seo";
+import { absoluteUrl, districtDescription, districtTitle, ogImageForMedia } from "@/lib/seo";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -32,6 +34,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = districtTitle(landing.place.name);
   const description = districtDescription(landing.place.name, landing.province.name);
   const canonical = landing.path;
+  const districtKey = landing.place.districtKey;
+  const loc = (districtKey ? getLocation(districtKey) : undefined) ?? landing.province;
+  const media = getLocationMedia(loc);
+  const images = ogImageForMedia(media.src, media.alt);
   return {
     title: { absolute: title },
     description,
@@ -42,6 +48,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       url: absoluteUrl(canonical),
       type: "website",
+      images,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [media.src],
     },
   };
 }
@@ -68,7 +81,6 @@ export default async function DistrictLandingPage({ params }: Props) {
         data={hubJsonLdGraph(
           { location: { name: landing.place.name }, slug: landing.path.replace(/^\//, "") },
           districtDescription(landing.place.name, landing.province.name),
-          content.faqs,
           crumbs,
         )}
       />

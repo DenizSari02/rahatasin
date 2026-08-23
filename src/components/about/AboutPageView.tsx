@@ -164,8 +164,8 @@ export function AboutPageView() {
 
       <Section>
         <div className="mx-auto max-w-3xl">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">Biz kimiz</p>
-          <h2 className="editorial-title mt-3 text-3xl text-navy sm:text-4xl">RahaTaşın’ı Tanıyın</h2>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">Hakkımızda</p>
+          <h2 className="editorial-title mt-3 text-3xl text-navy sm:text-4xl">Biz Kimiz</h2>
           <div className="route-copy mt-6 space-y-4 text-muted">
             <p>
               RahaTaşın, evini veya eşyalarını taşımak isteyen bireysel müşteriler için şehir içi ve şehirler
@@ -208,7 +208,7 @@ export function AboutPageView() {
       </Section>
 
       <Section>
-        <SectionHeading title="Taşıma Süreci Nasıl İşliyor?" />
+          <SectionHeading title="Nasıl Çalışıyoruz?" />
         <ol className="about-timeline grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
           {steps.map((step, index) => (
             <li key={step.title}>
@@ -296,7 +296,7 @@ export function AboutPageView() {
           <div className="grid items-center gap-10 lg:grid-cols-[0.92fr_1.08fr]">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">Kapsam</p>
-              <h2 className="editorial-title mt-3 text-3xl sm:text-4xl">Şehirden Şehre, Rotanıza Özel</h2>
+              <h2 className="editorial-title mt-3 text-3xl sm:text-4xl">Türkiye Geneli</h2>
               <p className="mt-4 max-w-xl text-sm leading-7 text-white/80 sm:text-base">
               Türkiye’nin 81 ili ve ilçeleri arasında evden eve nakliyat ve parça eşya talebi oluşturabilirsiniz.
               </p>
@@ -333,7 +333,7 @@ export function AboutPageView() {
             Taşıma talebinizi oluşturun
           </p>
           <h2 className="editorial-title mx-auto mt-4 max-w-3xl text-3xl sm:text-4xl lg:text-5xl">
-            Eşyanızı Nereye Taşımak İstiyorsunuz?
+            Size Özel Fiyat
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-white/80 sm:text-base">
             Çıkış ve varış noktanızı belirtin, taşıma detaylarınızı paylaşın ve rotanıza özel fiyat teklifinizi

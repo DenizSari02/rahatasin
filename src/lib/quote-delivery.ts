@@ -16,7 +16,7 @@ function safeQuoteLog(data: QuoteInput, timestamp: string) {
   const to = getPlace(data.to);
   return {
     timestamp,
-    name: data.name,
+    name: data.name ? `${data.name.slice(0, 1)}***` : "",
     phone: maskPhone(data.phone),
     from: data.from,
     to: data.to,

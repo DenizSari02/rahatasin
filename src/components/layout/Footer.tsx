@@ -12,11 +12,11 @@ import {
 } from "@/lib/company";
 import { featuredCityHubs } from "@/lib/hubs";
 import { footerServices } from "@/lib/nav";
-import { getPopularRoutes } from "@/lib/routes";
+import { getLaunchShowcaseRoutes } from "@/lib/routes";
 import { generalWhatsappMessage, whatsappUrl } from "@/lib/whatsapp";
 
 export function Footer() {
-  const popular = getPopularRoutes().slice(0, 6);
+  const popular = getLaunchShowcaseRoutes(6);
   const hubs = featuredCityHubs(3);
   const phone = hasPhone() ? phoneHref() : "";
   const mail = hasEmail() ? mailtoHref() : "";

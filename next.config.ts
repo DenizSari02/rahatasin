@@ -19,6 +19,17 @@ const csp = [
 const nextConfig: NextConfig = {
   trailingSlash: false,
   poweredByHeader: false,
+  async redirects() {
+    return [
+      { source: "/bodrum-nakliyat", destination: "/mugla/bodrum-nakliyat", statusCode: 301 },
+      { source: "/marmaris-nakliyat", destination: "/mugla/marmaris-nakliyat", statusCode: 301 },
+      { source: "/fethiye-nakliyat", destination: "/mugla/fethiye-nakliyat", statusCode: 301 },
+      { source: "/kusadasi-nakliyat", destination: "/aydin/kusadasi-nakliyat", statusCode: 301 },
+      { source: "/cesme-nakliyat", destination: "/izmir/cesme-nakliyat", statusCode: 301 },
+      { source: "/alanya-nakliyat", destination: "/antalya/alanya-nakliyat", statusCode: 301 },
+      { source: "/didim-nakliyat", destination: "/aydin/didim-nakliyat", statusCode: 301 },
+    ];
+  },
   async headers() {
     return [
       {

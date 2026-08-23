@@ -10,12 +10,7 @@ export type GscRow = {
   position: number;
 };
 
-export type OpportunityClass =
-  | "WINNER"
-  | "HIGH_IMPRESSIONS_LOW_CTR"
-  | "STRIKING_DISTANCE"
-  | "NEAR_PAGE_ONE"
-  | "LOW_SIGNAL";
+export type OpportunityClass = "WINNER" | "TITLE_META_TEST" | "STRIKING_DISTANCE" | "LOW_SIGNAL";
 
 export type ClassifiedQuery = GscRow & {
   classification: OpportunityClass;
@@ -93,11 +88,10 @@ export function loadSearchConsoleData(root = process.cwd()): GscRow[] {
 }
 
 export function classifyGscRow(row: GscRow): OpportunityClass {
-  if (row.impressions < 20) return "LOW_SIGNAL";
-  if (row.position > 0 && row.position <= 5 && row.impressions >= 20) return "WINNER";
-  if (row.impressions >= 200 && row.ctr < 0.03 && row.position <= 20) return "HIGH_IMPRESSIONS_LOW_CTR";
-  if (row.position >= 4 && row.position <= 15 && row.impressions >= 50) return "STRIKING_DISTANCE";
-  if (row.position >= 8 && row.position <= 20 && row.impressions >= 30) return "NEAR_PAGE_ONE";
+  if (row.impressions < 1) return "LOW_SIGNAL";
+  if (row.position > 0 && row.position <= 5) return "WINNER";
+  if (row.impressions >= 200 && row.ctr < 0.03) return "TITLE_META_TEST";
+  if (row.position >= 8 && row.position <= 20) return "STRIKING_DISTANCE";
   return "LOW_SIGNAL";
 }
 
@@ -119,9 +113,9 @@ export function gscImpressionsForRoute(slug: string): number {
 }
 
 export function suggestedTitle(currentTitle: string, h1: string): string {
-  if (currentTitle.includes("Parsiyel") || currentTitle.includes("Yük Taşıma")) return currentTitle;
-  if (h1.length <= 36) return `${h1} | Parsiyel & Komple Taşıma`;
-  return `${h1} | RahaTaşın`;
+  if (currentTitle.includes("RahaTaşın")) return currentTitle;
+  if (h1.length <= 48) return `${h1} | RahaTaşın`;
+  return h1;
 }
 
 export function suggestedDescription(h1: string, from: string, to: string): string {

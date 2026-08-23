@@ -10,7 +10,10 @@ export const priorityRoutes = [
   "istanbul-bursa-nakliyat",
   "bursa-istanbul-nakliyat",
   "istanbul-antalya-nakliyat",
+  "antalya-istanbul-nakliyat",
   "gaziantep-istanbul-nakliyat",
+  "izmir-fethiye-nakliyat",
+  "istanbul-bodrum-nakliyat",
 ] as const;
 
 export type PriorityRouteSlug = (typeof priorityRoutes)[number];

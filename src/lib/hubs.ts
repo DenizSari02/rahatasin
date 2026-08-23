@@ -27,10 +27,10 @@ function relatedFor(location: Location, all: RouteRecord[]): RouteRecord[] {
     const seen = new Set<string>();
     const picked: RouteRecord[] = [];
     for (const route of [...getPopularRoutes(), ...getIndexableRoutes()]) {
-      if (seen.has(route.slug)) continue;
+      if (seen.has(route.slug) || !route.indexable) continue;
       seen.add(route.slug);
       picked.push(route);
-      if (picked.length >= 12) break;
+      if (picked.length >= 8) break;
     }
     return picked;
   }
@@ -55,7 +55,7 @@ function relatedFor(location: Location, all: RouteRecord[]): RouteRecord[] {
       if (fromBoost !== 0) return fromBoost;
       return Number(b.indexable) - Number(a.indexable) || b.opportunityScore - a.opportunityScore;
     })
-    .slice(0, 12);
+    .slice(0, 8);
 }
 
 export function scoreCityHub(location: Location, related: RouteRecord[]): {
@@ -122,7 +122,7 @@ function toHub(location: Location, all: RouteRecord[], requireIndexable: boolean
   return {
     slug: buildHubSlug(location.slug),
     location,
-    indexable: quality.indexable,
+    indexable: location.type === "district" ? false : quality.indexable,
     qualityScore: quality.score,
     reasons: quality.reasons,
     relatedRoutes: related,

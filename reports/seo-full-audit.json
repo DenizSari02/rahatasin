@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-21T14:51:55.299Z",
+  "generatedAt": "2026-08-23T13:41:17.051Z",
   "totals": {
     "routes": 634,
-    "indexable": 409,
-    "noindex": 225,
-    "priority": 12,
+    "indexable": 100,
+    "noindex": 534,
+    "priority": 15,
     "uniqueTitleRate": 1,
     "uniqueDescriptionRate": 1,
-    "criticalSimilarity": 13,
+    "criticalSimilarity": 3,
     "internalProblems": 0,
     "missingBreadcrumb": 0,
     "canonicalProblems": 0,
@@ -97,14 +97,7 @@
       "karabuk-nakliyat",
       "kilis-nakliyat",
       "osmaniye-nakliyat",
-      "duzce-nakliyat",
-      "bodrum-nakliyat",
-      "marmaris-nakliyat",
-      "fethiye-nakliyat",
-      "kusadasi-nakliyat",
-      "cesme-nakliyat",
-      "alanya-nakliyat",
-      "didim-nakliyat"
+      "duzce-nakliyat"
     ]
   }
 }

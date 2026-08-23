@@ -1900,6 +1900,15 @@ export const LEGACY_DISTRICT_ENDPOINTS = [
   "didim",
 ] as const;
 
+/** Nested canonical for leftover top-level district hubs. */
+export function legacyDistrictCanonicalPath(slug: string): string | null {
+  const location = getLocation(slug);
+  if (!location || location.type !== "district") return null;
+  const province = location.parentSlug ?? location.provinceSlug;
+  if (!province) return null;
+  return `/${province}/${location.slug}-nakliyat`;
+}
+
 export function isLegacyIzmirPair(from: Location, to: Location): boolean {
   if (!involvesIzmir(from, to) || from.slug === to.slug) return false;
   const other = from.slug === HUB_SLUG ? to : from;

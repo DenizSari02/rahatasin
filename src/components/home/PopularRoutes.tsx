@@ -3,19 +3,11 @@ import { CoverImage } from "@/components/ui/CoverImage";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { getRouteHeroMedia } from "@/lib/media";
 import { routeDistanceKm } from "@/lib/distance";
-import { getPopularRoutes, getRouteBySlug } from "@/lib/routes";
-import { priorityRoutes } from "@/lib/seo-priority";
+import { getLaunchShowcaseRoutes } from "@/lib/routes";
 import { formatKm } from "@/lib/utils";
 
 export function PopularRoutes() {
-  const seen = new Set<string>();
-  const routes = [...priorityRoutes.map((slug) => getRouteBySlug(slug)), ...getPopularRoutes()].filter(
-    (route): route is NonNullable<typeof route> => {
-      if (!route || seen.has(route.slug)) return false;
-      seen.add(route.slug);
-      return true;
-    },
-  );
+  const routes = getLaunchShowcaseRoutes(16);
 
   return (
     <Section id="populer-rotalar" className="bg-sand">

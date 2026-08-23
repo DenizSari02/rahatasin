@@ -1,6 +1,6 @@
 # Visual audit
 
-Oluşturulma: 2026-08-21T14:51:49.624Z
+Oluşturulma: 2026-08-23T13:41:12.602Z
 
 ## Özet
 
@@ -42,31 +42,31 @@ Oluşturulma: 2026-08-21T14:51:49.624Z
 ### İzmir Bodrum Nakliyat
 
 - Slug: `/izmir-bodrum-nakliyat`
-- Mood: Ege–Ege ilçe hattı
+- Mood: Ege–Ege ilçe taşınma
 - Hero kaynağı: district (`/images/districts/bodrum.webp`)
-- Hero lead: İzmir’den Bodrum’a komple ve parsiyel yükleriniz için hızlı, güvenilir ve ihtiyacınıza uygun nakliye çözümleri.
-- Split: İzmir’den Bodrum’a yük taşıma
-- İçgörü: İzmir–Bodrum nakliyatında bilmeniz gerekenler
+- Hero lead: İzmir’den Bodrum’a evden eve nakliyat, parça eşya ve yazlık eşya taşıma talepleriniz için ihtiyacınıza uygun seçenekleri görün.
+- Split: İzmir’den Bodrum’a evden eve nakliyat
+- İçgörü: İzmir–Bodrum taşınmasında bilmeniz gerekenler
 - Section sırası: Premium hero (hafif overlay, editorial H1, 1 badge, CTA hiyerarşisi) → Minimal route strip (spine + mesafe / süre) → Sticky section nav (Rota / Hizmetler / Fiyatlandırma / SSS / Teklif Al) → Bu rota için nakliye editorial intro → Büyük fotoğraf + şehir bilgisi → Hizmet seçenekleri → Dönüş aracı dark section → Fiyat faktörleri → Varış / teslim bölgeleri → Teklif formu → SSS → İlgili rotalar → Final CTA
 
 ### İzmir Van Nakliyat
 
 - Slug: `/izmir-van-nakliyat`
-- Mood: Uzun mesafe kara hattı
+- Mood: Şehirler arası evden eve
 - Hero kaynağı: city (`/images/cities/van.webp`)
-- Hero lead: İzmir–Van uzun mesafe hattında komple ve parsiyel taşıma; araç tipi ve teslim planı yüke göre netleşir.
-- Split: İzmir’den Van’a yük taşıma
-- İçgörü: İzmir–Van nakliyatında bilmeniz gerekenler
+- Hero lead: İzmir–Van şehirler arası evden eve nakliyatta araç tipi ve teslim planı eşyanıza göre netleşir.
+- Split: İzmir’den Van’a evden eve nakliyat
+- İçgörü: İzmir–Van taşınmasında bilmeniz gerekenler
 - Section sırası: Premium hero (hafif overlay, editorial H1, 1 badge, CTA hiyerarşisi) → Minimal route strip (spine + mesafe / süre) → Sticky section nav (Rota / Hizmetler / Fiyatlandırma / SSS / Teklif Al) → Bu rota için nakliye editorial intro → Büyük fotoğraf + şehir bilgisi → Hizmet seçenekleri → Dönüş aracı dark section → Fiyat faktörleri → Varış / teslim bölgeleri → Teklif formu → SSS → İlgili rotalar → Final CTA
 
 ### İstanbul İzmir Nakliyat
 
 - Slug: `/istanbul-izmir-nakliyat`
-- Mood: Yoğun ticari hat
+- Mood: Marmara–Ege evden eve nakliyat
 - Hero kaynağı: city (`/images/cities/izmir.webp`)
-- Hero lead: İstanbul–İzmir yoğun ticari hatta komple yük ve parsiyel nakliye seçeneklerini değerlendirin.
-- Split: İstanbul’dan İzmir’e yük taşıma
-- İçgörü: İstanbul–İzmir nakliyatında bilmeniz gerekenler
+- Hero lead: İstanbul’dan İzmir’e evden eve nakliyat ve parça eşya taşıma için ihtiyacınıza uygun seçenekleri görün.
+- Split: İstanbul’dan İzmir’e evden eve nakliyat
+- İçgörü: İstanbul–İzmir taşınmasında bilmeniz gerekenler
 - Section sırası: Premium hero (hafif overlay, editorial H1, 1 badge, CTA hiyerarşisi) → Minimal route strip (spine + mesafe / süre) → Sticky section nav (Rota / Hizmetler / Fiyatlandırma / SSS / Teklif Al) → Bu rota için nakliye editorial intro → Büyük fotoğraf + şehir bilgisi → Hizmet seçenekleri → Dönüş aracı dark section → Fiyat faktörleri → Varış / teslim bölgeleri → Teklif formu → SSS → İlgili rotalar → Final CTA
 
 ## Fallback hero kullanan rotalar

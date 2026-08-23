@@ -65,11 +65,10 @@ function main() {
   for (const route of allRoutes) {
     const title = routeTitle(route);
     const description = routeDescription(route);
-    const content = buildRouteContent(route);
     const crumbs = routeBreadcrumbs(route);
     const related = getRelatedRoutes(route, 8);
     const url = `${siteConfig.url}/${route.slug}`;
-    const jsonld = JSON.stringify(routeJsonLdGraph(route, description, content.faqs, crumbs));
+    const jsonld = JSON.stringify(routeJsonLdGraph(route, description, crumbs));
 
     titles.set(title, [...(titles.get(title) ?? []), route.slug]);
     descriptions.set(description, [...(descriptions.get(description) ?? []), route.slug]);
@@ -126,8 +125,8 @@ function main() {
     "## Özet",
     "",
     `1. Toplam rota: **${allRoutes.length}**`,
-    `2. Indexable rota: **${indexable.length}**`,
-    `3. Noindex rota: **${noindex.length}**`,
+    `2. Indexable rota (TIER 1): **${indexable.length}**`,
+    `3. TIER 2 / TIER 3: **${allRoutes.filter((route) => route.launchTier === 2).length}** / **${allRoutes.filter((route) => route.launchTier === 3).length}**`,
     `4. Priority money route: **${priorityRoutes.length}** (${priorityRoutes.filter((slug) => getAllRoutes().some((route) => route.slug === slug)).length} kayıtlı)`,
     `5. Unique title oranı: **${titleTotal ? Math.round((uniqueTitles / titleTotal) * 100) : 0}%** (${uniqueTitleDupes} tekrar kaydı)`,
     `6. Unique description oranı: **${descTotal ? Math.round((uniqueDescs / descTotal) * 100) : 0}%** (${uniqueDescDupes} tekrar kaydı)`,

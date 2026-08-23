@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     locale: siteConfig.locale,
     type: "website",
     url: siteConfig.url,
-    images: [{ url: "/images/home-hero.webp", alt: "Evden eve nakliyat" }],
+    images: [{ url: "/images/home-hero.webp", alt: "Evden eve nakliyat", width: 1200, height: 800 }],
   },
   twitter: {
     card: "summary_large_image",

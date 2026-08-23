@@ -84,6 +84,8 @@ const PRIORITY_PAIRS = new Set([
   "antalya__istanbul",
   "izmir__bodrum",
   "bodrum__izmir",
+  "izmir__fethiye",
+  "istanbul__bodrum",
   "izmir__ankara",
   "ankara__izmir",
   "bursa__antalya",

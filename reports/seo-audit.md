@@ -1,20 +1,21 @@
 # SEO audit
 
-Oluşturulma: 2026-08-23T07:14:20.678Z
+Oluşturulma: 2026-08-23T13:40:16.282Z
 
 ## Özet
 
 - Toplam rota: **634**
-- Indexable rota: **409**
-- Noindex rota: **225**
-- Şehir hub (indexable): **88**
+- Indexable rota (TIER 1): **100**
+- TIER 2 rota (noindex, follow): **310**
+- TIER 3 rota (noindex, follow): **224**
+- Şehir hub (indexable): **81**
 - İlçe sayfası: **973** (indexable: 34)
-- Primary H1/title hatası: **2940**
+- Primary H1/title hatası: **0**
 - Critical: **0**
 - Warning: **12**
-- Passed: **7186**
+- Passed: **4089**
 - Broken internal link: **0**
-- Duplicate/thin benzer çift (Jaccard ≥ 0.82): **2232**
+- Duplicate/thin benzer çift (Jaccard ≥ 0.82): **82**
 - Canonical problemi (critical): **0**
 - Sitemap problemi (critical): **0**
 - Canlı HTTP 200: **ölçülmedi**
@@ -35,33 +36,33 @@ Oluşturulma: 2026-08-23T07:14:20.678Z
 
 ## Warning (ilk 40)
 
-- `duplicate-similarity` /gebze-bursa-nakliyat — gebze-bursa-nakliyat ↔ tuzla-bursa-nakliyat Jaccard 0.927
-- `duplicate-similarity` /gebze-bursa-nakliyat — gebze-bursa-nakliyat ↔ bursa-tuzla-nakliyat Jaccard 0.927
-- `duplicate-similarity` /bursa-gebze-nakliyat — bursa-gebze-nakliyat ↔ tuzla-bursa-nakliyat Jaccard 0.927
-- `duplicate-similarity` /bursa-gebze-nakliyat — bursa-gebze-nakliyat ↔ bursa-tuzla-nakliyat Jaccard 0.927
-- `duplicate-similarity` /istanbul-tekirdag-nakliyat — istanbul-tekirdag-nakliyat ↔ istanbul-sakarya-nakliyat Jaccard 0.893
-- `duplicate-similarity` /istanbul-tekirdag-nakliyat — istanbul-tekirdag-nakliyat ↔ sakarya-istanbul-nakliyat Jaccard 0.893
-- `duplicate-similarity` /istanbul-sakarya-nakliyat — istanbul-sakarya-nakliyat ↔ tekirdag-istanbul-nakliyat Jaccard 0.893
-- `duplicate-similarity` /tekirdag-istanbul-nakliyat — tekirdag-istanbul-nakliyat ↔ sakarya-istanbul-nakliyat Jaccard 0.893
-- `duplicate-similarity` /edirne-izmir-nakliyat — edirne-izmir-nakliyat ↔ kirklareli-izmir-nakliyat Jaccard 0.891
-- `duplicate-similarity` /izmir-zonguldak-nakliyat — izmir-zonguldak-nakliyat ↔ izmir-bartin-nakliyat Jaccard 0.891
-- `duplicate-similarity` /zonguldak-izmir-nakliyat — zonguldak-izmir-nakliyat ↔ bartin-izmir-nakliyat Jaccard 0.891
-- `duplicate-similarity` /izmir-marmaris-nakliyat — izmir-marmaris-nakliyat ↔ izmir-fethiye-nakliyat Jaccard 0.891
+- `duplicate-similarity` /istanbul-bursa-nakliyat — istanbul-bursa-nakliyat ↔ istanbul-balikesir-nakliyat Jaccard 0.86
+- `duplicate-similarity` /istanbul-bursa-nakliyat — istanbul-bursa-nakliyat ↔ bursa-tekirdag-nakliyat Jaccard 0.86
+- `duplicate-similarity` /istanbul-bursa-nakliyat — istanbul-bursa-nakliyat ↔ balikesir-istanbul-nakliyat Jaccard 0.86
+- `duplicate-similarity` /istanbul-bursa-nakliyat — istanbul-bursa-nakliyat ↔ tekirdag-bursa-nakliyat Jaccard 0.86
+- `duplicate-similarity` /istanbul-balikesir-nakliyat — istanbul-balikesir-nakliyat ↔ bursa-istanbul-nakliyat Jaccard 0.86
+- `duplicate-similarity` /bursa-istanbul-nakliyat — bursa-istanbul-nakliyat ↔ bursa-tekirdag-nakliyat Jaccard 0.86
+- `duplicate-similarity` /bursa-istanbul-nakliyat — bursa-istanbul-nakliyat ↔ balikesir-istanbul-nakliyat Jaccard 0.86
+- `duplicate-similarity` /bursa-istanbul-nakliyat — bursa-istanbul-nakliyat ↔ tekirdag-bursa-nakliyat Jaccard 0.86
+- `duplicate-similarity` /antalya-gaziantep-nakliyat — antalya-gaziantep-nakliyat ↔ adana-gaziantep-nakliyat Jaccard 0.857
+- `duplicate-similarity` /kocaeli-konya-nakliyat — kocaeli-konya-nakliyat ↔ kocaeli-eskisehir-nakliyat Jaccard 0.857
+- `duplicate-similarity` /kocaeli-konya-nakliyat — kocaeli-konya-nakliyat ↔ tekirdag-konya-nakliyat Jaccard 0.857
+- `duplicate-similarity` /gaziantep-antalya-nakliyat — gaziantep-antalya-nakliyat ↔ gaziantep-adana-nakliyat Jaccard 0.857
 
 ## Benzer içerik çiftleri (ilk 15)
 
-- gebze-bursa-nakliyat ↔ tuzla-bursa-nakliyat (0.927)
-- gebze-bursa-nakliyat ↔ bursa-tuzla-nakliyat (0.927)
-- bursa-gebze-nakliyat ↔ tuzla-bursa-nakliyat (0.927)
-- bursa-gebze-nakliyat ↔ bursa-tuzla-nakliyat (0.927)
-- istanbul-tekirdag-nakliyat ↔ istanbul-sakarya-nakliyat (0.893)
-- istanbul-tekirdag-nakliyat ↔ sakarya-istanbul-nakliyat (0.893)
-- istanbul-sakarya-nakliyat ↔ tekirdag-istanbul-nakliyat (0.893)
-- tekirdag-istanbul-nakliyat ↔ sakarya-istanbul-nakliyat (0.893)
-- edirne-izmir-nakliyat ↔ kirklareli-izmir-nakliyat (0.891)
-- izmir-zonguldak-nakliyat ↔ izmir-bartin-nakliyat (0.891)
-- zonguldak-izmir-nakliyat ↔ bartin-izmir-nakliyat (0.891)
-- izmir-marmaris-nakliyat ↔ izmir-fethiye-nakliyat (0.891)
-- izmir-marmaris-nakliyat ↔ fethiye-izmir-nakliyat (0.891)
-- marmaris-izmir-nakliyat ↔ izmir-fethiye-nakliyat (0.891)
-- marmaris-izmir-nakliyat ↔ fethiye-izmir-nakliyat (0.891)
+- istanbul-bursa-nakliyat ↔ istanbul-balikesir-nakliyat (0.86)
+- istanbul-bursa-nakliyat ↔ bursa-tekirdag-nakliyat (0.86)
+- istanbul-bursa-nakliyat ↔ balikesir-istanbul-nakliyat (0.86)
+- istanbul-bursa-nakliyat ↔ tekirdag-bursa-nakliyat (0.86)
+- istanbul-balikesir-nakliyat ↔ bursa-istanbul-nakliyat (0.86)
+- bursa-istanbul-nakliyat ↔ bursa-tekirdag-nakliyat (0.86)
+- bursa-istanbul-nakliyat ↔ balikesir-istanbul-nakliyat (0.86)
+- bursa-istanbul-nakliyat ↔ tekirdag-bursa-nakliyat (0.86)
+- antalya-gaziantep-nakliyat ↔ adana-gaziantep-nakliyat (0.857)
+- kocaeli-konya-nakliyat ↔ kocaeli-eskisehir-nakliyat (0.857)
+- kocaeli-konya-nakliyat ↔ tekirdag-konya-nakliyat (0.857)
+- gaziantep-antalya-nakliyat ↔ gaziantep-adana-nakliyat (0.857)
+- gaziantep-adana-nakliyat ↔ diyarbakir-adana-nakliyat (0.857)
+- antalya-istanbul-nakliyat ↔ adana-istanbul-nakliyat (0.855)
+- antalya-konya-nakliyat ↔ adana-konya-nakliyat (0.855)

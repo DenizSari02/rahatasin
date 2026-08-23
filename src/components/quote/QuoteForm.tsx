@@ -16,7 +16,7 @@ import {
   type LocationOption,
 } from "@/lib/constants";
 import { utmFromLocation } from "@/lib/utm";
-import { generalWhatsappMessage, quoteWhatsappMessage, whatsappUrl } from "@/lib/whatsapp";
+import { quoteWhatsappMessage, whatsappUrl } from "@/lib/whatsapp";
 
 type Props = {
   options: LocationOption[];
@@ -61,7 +61,7 @@ export function QuoteForm({
   const startedTracked = useRef(false);
   const [form, setForm] = useState({ ...initial, from: defaultFrom, to: defaultTo });
   const [errors, setErrors] = useState<QuoteErrors>({});
-  const [status, setStatus] = useState<"idle" | "submitting" | "ok" | "fail">("idle");
+  const [status, setStatus] = useState<"idle" | "submitting" | "ok" | "fail" | "fallback">("idle");
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState<typeof form | null>(null);
   const [turnstileToken, setTurnstileToken] = useState("");
@@ -145,6 +145,13 @@ export function QuoteForm({
           trackEvent("quote_challenge_failed", analytics);
         } else if (payload.code === "not_configured" || payload.code === "webhook_failed") {
           trackEvent("quote_delivery_failed", analytics);
+          setStatus("fallback");
+          setMessage(
+            payload.code === "not_configured"
+              ? "Form şu anda otomatik iletilemiyor. Talebinizi kaybetmemek için WhatsApp ile gönderin."
+              : "Talebiniz form üzerinden iletilemedi. WhatsApp ile göndererek devam edin.",
+          );
+          return;
         } else {
           trackEvent("quote_invalid_payload", analytics);
         }
@@ -177,21 +184,28 @@ export function QuoteForm({
     }
   }
 
+  function whatsappHrefFor(data: typeof form) {
+    if (!hasWhatsapp()) return "";
+    const fromName = options.find((item) => item.slug === data.from)?.name ?? data.from;
+    const toName = options.find((item) => item.slug === data.to)?.name ?? data.to;
+    return whatsappUrl(
+      quoteWhatsappMessage({
+        name: data.name,
+        fromName,
+        toName,
+        moveType: data.moveType,
+        homeType: data.homeType,
+        originFloor: data.originFloor,
+        destFloor: data.destFloor,
+        date: data.date,
+        specialItems: data.specialItems,
+        notes: data.notes,
+      }),
+    );
+  }
+
   if (status === "ok" && submitted) {
-    const fromName = options.find((item) => item.slug === submitted.from)?.name ?? submitted.from;
-    const toName = options.find((item) => item.slug === submitted.to)?.name ?? submitted.to;
-    const wa = hasWhatsapp()
-      ? whatsappUrl(
-          quoteWhatsappMessage({
-            name: submitted.name,
-            fromName,
-            toName,
-            moveType: submitted.moveType,
-            homeType: submitted.homeType,
-            date: submitted.date,
-          }),
-        )
-      : "";
+    const wa = whatsappHrefFor(submitted);
 
     return (
       <div className="rounded-2xl border border-emerald-200 bg-white p-6">
@@ -221,6 +235,49 @@ export function QuoteForm({
           }}
         >
           Yeni talep gönder
+        </button>
+      </div>
+    );
+  }
+
+  if (status === "fallback") {
+    const wa = whatsappHrefFor(form);
+    const phone = hasPhone() ? phoneHref() : "";
+    return (
+      <div className="rounded-2xl border border-navy/15 bg-white p-6">
+        <h3 className="text-lg font-semibold text-navy">Talebinizi WhatsApp ile gönderin</h3>
+        <p className="mt-2 text-sm leading-6 text-muted">{message}</p>
+        <div className="mt-5 flex flex-wrap gap-3">
+          {wa ? (
+            <TrackedCta
+              href={wa}
+              event="whatsapp_click"
+              params={{ origin: form.from, destination: form.to, routeSlug }}
+              className="inline-flex rounded-lg bg-[#128C7E] px-5 py-3 text-sm font-semibold text-white"
+              external
+            >
+              WhatsApp ile Gönder
+            </TrackedCta>
+          ) : null}
+          {phone ? (
+            <TrackedCta
+              href={phone}
+              event="phone_click"
+              className="inline-flex rounded-lg bg-navy px-5 py-3 text-sm font-semibold text-white"
+            >
+              Telefonla ulaş
+            </TrackedCta>
+          ) : null}
+        </div>
+        <button
+          type="button"
+          className="mt-4 block text-sm font-medium text-navy underline"
+          onClick={() => {
+            setStatus("idle");
+            setMessage("");
+          }}
+        >
+          Forma dön
         </button>
       </div>
     );
@@ -355,6 +412,7 @@ export function QuoteForm({
         <Field label="Ad Soyad" error={errors.name}>
           <input
             required
+            autoComplete="name"
             value={form.name}
             onChange={(e) => update("name", e.target.value)}
             className={inputClass}
@@ -364,6 +422,7 @@ export function QuoteForm({
         <Field label="Telefon" error={errors.phone}>
           <input
             required
+            autoComplete="tel"
             value={form.phone}
             onChange={(e) => update("phone", e.target.value)}
             className={inputClass}
@@ -403,6 +462,16 @@ export function QuoteForm({
           <p className="text-sm text-red-700">{message}</p>
           {status === "fail" && (hasPhone() || hasWhatsapp()) ? (
             <div className="flex flex-wrap gap-3">
+              {hasWhatsapp() ? (
+                <TrackedCta
+                  href={whatsappHrefFor(form)}
+                  event="whatsapp_click"
+                  className="inline-flex rounded-lg bg-[#128C7E] px-4 py-2.5 text-sm font-semibold text-white"
+                  external
+                >
+                  WhatsApp ile Gönder
+                </TrackedCta>
+              ) : null}
               {hasPhone() ? (
                 <TrackedCta
                   href={phoneHref()}
@@ -410,25 +479,6 @@ export function QuoteForm({
                   className="inline-flex rounded-lg bg-navy px-4 py-2.5 text-sm font-semibold text-white"
                 >
                   Telefonla ulaş
-                </TrackedCta>
-              ) : null}
-              {hasWhatsapp() ? (
-                <TrackedCta
-                  href={whatsappUrl(
-                    quoteWhatsappMessage({
-                      name: form.name,
-                      fromName: options.find((item) => item.slug === form.from)?.name ?? form.from,
-                      toName: options.find((item) => item.slug === form.to)?.name ?? form.to,
-                      moveType: form.moveType,
-                      homeType: form.homeType,
-                      date: form.date,
-                    }) || generalWhatsappMessage(),
-                  )}
-                  event="whatsapp_click"
-                  className="inline-flex rounded-lg bg-[#128C7E] px-4 py-2.5 text-sm font-semibold text-white"
-                  external
-                >
-                  WhatsApp ile gönder
                 </TrackedCta>
               ) : null}
             </div>

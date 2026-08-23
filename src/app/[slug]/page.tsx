@@ -6,8 +6,10 @@ import { buildRouteContent } from "@/lib/content";
 import { buildHubContent } from "@/lib/hub-content";
 import { getAllCityHubs, getCityHubBySlug } from "@/lib/hubs";
 import { hubJsonLdGraph, routeJsonLdGraph } from "@/lib/jsonld";
+import { legacyDistrictCanonicalPath } from "@/lib/locations";
 import { getPlace } from "@/lib/places";
 import { getAllProvincePairSlugs, getProvincePairFromSlug } from "@/lib/province-pairs";
+import { getLocationMedia, getRouteHeroMedia } from "@/lib/media";
 import { locationSelectOptions } from "@/lib/quote";
 import { getAllRoutes, getRouteBySlug } from "@/lib/routes";
 import {
@@ -15,6 +17,7 @@ import {
   brandedTitle,
   hubDescription,
   hubTitle,
+  ogImageForMedia,
   routeDescription,
   routeNakliyatHeading,
   routeTitle,
@@ -44,6 +47,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const title = routeTitle(route);
     const description = routeDescription(route);
     const canonical = `/${route.slug}`;
+    const hero = getRouteHeroMedia(route.from, route.to);
+    const images = ogImageForMedia(hero.src, hero.alt);
     return {
       title: { absolute: title },
       description,
@@ -54,6 +59,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         description,
         url: absoluteUrl(canonical),
         type: "website",
+        images,
+      },
+      twitter: {
+        card: "summary_large_image",
+        title,
+        description,
+        images: [hero.src],
       },
     };
   }
@@ -62,7 +74,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (hub) {
     const title = hubTitle(hub);
     const description = hubDescription(hub);
-    const canonical = `/${hub.slug}`;
+    const nested = hub.location.type === "district" ? legacyDistrictCanonicalPath(hub.location.slug) : null;
+    const canonical = nested ?? `/${hub.slug}`;
+    const media = getLocationMedia(hub.location);
+    const images = ogImageForMedia(media.src, media.alt);
     return {
       title: { absolute: title },
       description,
@@ -73,6 +88,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         description,
         url: absoluteUrl(canonical),
         type: "website",
+        images,
+      },
+      twitter: {
+        card: "summary_large_image",
+        title,
+        description,
+        images: [media.src],
       },
     };
   }
@@ -111,7 +133,7 @@ export default async function SlugPage({ params, searchParams }: Props) {
     const content = buildRouteContent(route);
     return (
       <>
-        <JsonLd data={routeJsonLdGraph(route, routeDescription(route), content.faqs)} />
+        <JsonLd data={routeJsonLdGraph(route, routeDescription(route))} />
         <RoutePageView
           route={route}
           content={content}
@@ -128,7 +150,7 @@ export default async function SlugPage({ params, searchParams }: Props) {
     const content = buildHubContent(hub);
     return (
       <>
-        <JsonLd data={hubJsonLdGraph(hub, hubDescription(hub), content.faqs)} />
+        <JsonLd data={hubJsonLdGraph(hub, hubDescription(hub))} />
         <HubPageView hub={hub} content={content} options={options} catalogSlugs={catalogSlugs} />
       </>
     );

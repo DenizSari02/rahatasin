@@ -6,6 +6,7 @@ import { buildDistrictHubContent, buildHubContent } from "@/lib/hub-content";
 import { getAllDistrictLandings, getDistrictLanding, getIndexableDistrictLandings } from "@/lib/district-hubs";
 import { getAllCityHubs, getCityHubBySlug, getCityHubForLocation, getIndexableCityHubs } from "@/lib/hubs";
 import { hubJsonLdGraph, routeJsonLdGraph } from "@/lib/jsonld";
+import { LEGACY_DISTRICT_ENDPOINTS } from "@/lib/locations";
 import { getRouteHeroMedia } from "@/lib/media";
 import { jaccardSimilarity, tokenizeForSimilarity } from "@/lib/quality";
 import { getRateLimitAdapter } from "@/lib/rate-limit";
@@ -161,6 +162,15 @@ async function main() {
 
   if (!siteConfig.url.startsWith("https://") || !PRODUCTION_HOST.includes(".")) {
     add(findings, "critical", "production-url", "/", `Eksik/geçersiz production URL: ${siteConfig.url}`);
+  }
+
+  for (const slug of LEGACY_DISTRICT_ENDPOINTS) {
+    const legacyUrl = `${siteConfig.url}/${slug}-nakliyat`;
+    if (sitemap.has(legacyUrl)) {
+      add(findings, "critical", "legacy-duplicate", legacyUrl, "Legacy ilçe hub sitemap’te; nested canonical kullanılmalı");
+    } else {
+      add(findings, "passed", "legacy-duplicate", legacyUrl, "Sitemap dışı, nested landing canonical");
+    }
   }
 
   for (const route of indexableRoutes) {
@@ -402,8 +412,9 @@ async function main() {
     "## Özet",
     "",
     `- Toplam rota: **${allRoutes.length}**`,
-    `- Indexable rota: **${indexableRoutes.length}**`,
-    `- Noindex rota: **${noindexRoutes.length}**`,
+    `- Indexable rota (TIER 1): **${indexableRoutes.length}**`,
+    `- TIER 2 rota (noindex, follow): **${allRoutes.filter((route) => route.launchTier === 2).length}**`,
+    `- TIER 3 rota (noindex, follow): **${allRoutes.filter((route) => route.launchTier === 3).length}**`,
     `- Şehir hub (indexable): **${indexableHubs.length}**`,
     `- İlçe sayfası: **${getAllDistrictLandings().length}** (indexable: ${getIndexableDistrictLandings().length})`,
     `- Primary H1/title hatası: **${findings.filter((item) => item.severity === "critical" && (item.check === "h1-primary" || item.check === "title-primary" || item.check === "primary-evden-eve")).length}**`,
