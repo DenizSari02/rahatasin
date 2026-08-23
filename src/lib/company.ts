@@ -20,18 +20,27 @@ function isFakeEmail(value: string): boolean {
   return !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
-const DEFAULT_SITE_URL = "https://www.nextaplojistik.com";
+const DEFAULT_SITE_URL = "https://rahatasin.com.tr";
 const DEFAULT_PHONE = "0533 021 63 47";
 const DEFAULT_WHATSAPP = "05330216347";
-const DEFAULT_EMAIL = "denizsari.dev@gmail.com";
+
+function normalizeSiteUrl(value: string): string {
+  try {
+    const parsed = new URL(value);
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return DEFAULT_SITE_URL;
+    return `${parsed.protocol}//${parsed.host}`.replace(/\/$/, "");
+  } catch {
+    return DEFAULT_SITE_URL;
+  }
+}
 
 export const company = {
   companyName: "RahaTaşın",
   legalName: "RahaTaşın",
   phone: publicEnv.phone || DEFAULT_PHONE,
   whatsapp: publicEnv.whatsapp || DEFAULT_WHATSAPP,
-  email: publicEnv.email || DEFAULT_EMAIL,
-  url: publicEnv.siteUrl || DEFAULT_SITE_URL,
+  email: publicEnv.email,
+  url: normalizeSiteUrl(publicEnv.siteUrl || DEFAULT_SITE_URL),
   city: "İzmir",
   address: publicEnv.address,
   workingHours: publicEnv.workingHours,
@@ -42,7 +51,7 @@ export const siteConfig = {
   name: company.companyName,
   url: company.url,
   locale: "tr_TR",
-  defaultTitle: "Evden Eve Nakliyat | Şehir İçi ve Şehirler Arası | RahaTaşın",
+  defaultTitle: "Nakliyat | Şehir İçi ve Şehirler Arası | RahaTaşın",
   defaultDescription:
     "Evinizi veya eşyalarınızı taşıtın. Şehir içi ve şehirler arası evden eve nakliyat, parça eşya ve öğrenci eşyası taşıma. Rotanızı seçin, teklif alın.",
 } as const;

@@ -2,22 +2,31 @@ import { mkdirSync, writeFileSync, existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { siteConfig } from "@/lib/company";
 import { buildRouteContent } from "@/lib/content";
-import { buildHubContent } from "@/lib/hub-content";
-import { getIndexableDistrictLandings } from "@/lib/district-hubs";
-import { getAllCityHubs, getCityHubForLocation, getIndexableCityHubs } from "@/lib/hubs";
+import { buildDistrictHubContent, buildHubContent } from "@/lib/hub-content";
+import { getAllDistrictLandings, getDistrictLanding, getIndexableDistrictLandings } from "@/lib/district-hubs";
+import { getAllCityHubs, getCityHubBySlug, getCityHubForLocation, getIndexableCityHubs } from "@/lib/hubs";
 import { hubJsonLdGraph, routeJsonLdGraph } from "@/lib/jsonld";
 import { getRouteHeroMedia } from "@/lib/media";
 import { jaccardSimilarity, tokenizeForSimilarity } from "@/lib/quality";
 import { getRateLimitAdapter } from "@/lib/rate-limit";
-import { parseRouteSlug } from "@/lib/route-slug";
+import { buildHubSlug, parseRouteSlug } from "@/lib/route-slug";
 import {
   getAllRoutes,
   getIndexableRoutes,
   getNoindexRoutes,
   getPopularRoutes,
   getRelatedRoutes,
+  getRouteBySlug,
 } from "@/lib/routes";
-import { hubDescription, hubTitle, routeDescription, routeTitle } from "@/lib/seo";
+import {
+  brandedTitle,
+  districtTitle,
+  hubDescription,
+  hubTitle,
+  routeDescription,
+  routeNakliyatHeading,
+  routeTitle,
+} from "@/lib/seo";
 import { turnstileConfigured } from "@/lib/turnstile";
 
 type Severity = "critical" | "warning" | "passed";
@@ -32,7 +41,7 @@ type Finding = {
 type UrlReport = {
   url: string;
   slug: string;
-  kind: "route" | "hub" | "static";
+  kind: "route" | "hub" | "district" | "static";
   indexable: boolean;
   findings: Finding[];
 };
@@ -80,6 +89,33 @@ function jsonLdForbidden(data: unknown): string[] {
 
 function add(findings: Finding[], severity: Severity, check: string, url: string, detail: string) {
   findings.push({ severity, check, url, detail });
+}
+
+function hasAutoEvdenEvePrimary(text: string): boolean {
+  return /evden eve nakliyat/i.test(text);
+}
+
+function assertNakliyatPrimary(
+  findings: Finding[],
+  url: string,
+  h1: string,
+  title: string,
+  expectedH1: string,
+) {
+  if (h1 !== expectedH1) {
+    add(findings, "critical", "h1-primary", url, `H1 “${h1}”; beklenen “${expectedH1}”`);
+  } else {
+    add(findings, "passed", "h1-primary", url, h1);
+  }
+  const expectedTitle = brandedTitle(expectedH1);
+  if (title !== expectedTitle) {
+    add(findings, "critical", "title-primary", url, `Title “${title}”; beklenen “${expectedTitle}”`);
+  } else {
+    add(findings, "passed", "title-primary", url, title);
+  }
+  if (hasAutoEvdenEvePrimary(h1) || hasAutoEvdenEvePrimary(title)) {
+    add(findings, "critical", "primary-evden-eve", url, "Title/H1 otomatik “Evden Eve Nakliyat” kalıbında");
+  }
 }
 
 async function maybeHttpStatus(path: string): Promise<number | null> {
@@ -145,6 +181,7 @@ async function main() {
 
     if (!content.h1.trim()) add(local, "critical", "h1", url, "H1 boş");
     else add(local, "passed", "h1", url, `Şablon tek H1: ${content.h1}`);
+    assertNakliyatPrimary(local, url, content.h1, title, routeNakliyatHeading(route.from.name, route.to.name));
 
     if (!title) add(local, "critical", "title", url, "Title boş");
     if (!description || description.length < 50) add(local, "warning", "meta-description", url, "Description kısa");
@@ -211,6 +248,7 @@ async function main() {
     canonicals.set(url, [...(canonicals.get(url) ?? []), path]);
 
     if (!content.h1) add(local, "critical", "h1", url, "H1 boş");
+    assertNakliyatPrimary(local, url, content.h1, title, `${hub.location.name} Nakliyat`);
     if (!sitemap.has(url)) add(local, "critical", "sitemap", url, "Indexable hub sitemap'te yok");
     const forbidden = jsonLdForbidden(jsonld);
     if (forbidden.length) add(local, "critical", "jsonld", url, forbidden.join(", "));
@@ -227,6 +265,36 @@ async function main() {
 
     findings.push(...local);
     urlReports.push({ url, slug: hub.slug, kind: "hub", indexable: true, findings: local });
+  }
+
+  for (const landing of getAllDistrictLandings()) {
+    const url = `${siteConfig.url}${landing.path}`;
+    const local: Finding[] = [];
+    const hub = getCityHubBySlug(buildHubSlug(landing.province.slug));
+    if (!hub) {
+      add(local, "critical", "district-hub", url, "İl hub bulunamadı");
+      findings.push(...local);
+      urlReports.push({ url, slug: landing.path, kind: "district", indexable: landing.indexable, findings: local });
+      continue;
+    }
+    const content = buildDistrictHubContent(hub, landing.place.name, landing.province.name);
+    const title = districtTitle(landing.place.name);
+    const canonical = `${siteConfig.url}${landing.path}`;
+    canonicals.set(canonical, [...(canonicals.get(canonical) ?? []), landing.path]);
+    assertNakliyatPrimary(local, url, content.h1, title, `${landing.place.name} Nakliyat`);
+    if (!canonical.startsWith(siteConfig.url)) {
+      add(local, "critical", "canonical-domain", url, `Canonical production domaininde değil: ${canonical}`);
+    } else {
+      add(local, "passed", "canonical-domain", url, canonical);
+    }
+    if (landing.indexable && !sitemap.has(url)) {
+      add(local, "critical", "sitemap", url, "Indexable ilçe sitemap'te yok");
+    }
+    if (!landing.indexable && sitemap.has(url)) {
+      add(local, "critical", "wrong-index", url, "Noindex ilçe sitemap'te");
+    }
+    findings.push(...local);
+    urlReports.push({ url, slug: landing.path, kind: "district", indexable: landing.indexable, findings: local });
   }
 
   for (const [title, paths] of titles) {
@@ -337,6 +405,8 @@ async function main() {
     `- Indexable rota: **${indexableRoutes.length}**`,
     `- Noindex rota: **${noindexRoutes.length}**`,
     `- Şehir hub (indexable): **${indexableHubs.length}**`,
+    `- İlçe sayfası: **${getAllDistrictLandings().length}** (indexable: ${getIndexableDistrictLandings().length})`,
+    `- Primary H1/title hatası: **${findings.filter((item) => item.severity === "critical" && (item.check === "h1-primary" || item.check === "title-primary" || item.check === "primary-evden-eve")).length}**`,
     `- Critical: **${critical.length}**`,
     `- Warning: **${warning.length}**`,
     `- Passed: **${passed.length}**`,
@@ -348,6 +418,36 @@ async function main() {
     `- Core Web Vitals lab: **ölçülmedi**`,
     `- Turnstile (site+secret): **${turnstileConfigured() ? "aktif" : "pasif"}**`,
     `- Rate limit adapter: **${getRateLimitAdapter().name}**`,
+    "",
+    "## Örnek primary sorgular",
+    "",
+    ...(() => {
+      const lines: string[] = [];
+      const izmir = getCityHubBySlug("izmir-nakliyat");
+      if (izmir) {
+        const content = buildHubContent(izmir);
+        lines.push(`- \`/izmir-nakliyat\` H1: ${content.h1} · Title: ${hubTitle(izmir)} · Canonical: ${siteConfig.url}/${izmir.slug} · index: ${izmir.indexable}`);
+      }
+      const fethiye = getDistrictLanding("mugla", "fethiye-nakliyat");
+      if (fethiye) {
+        const hub = getCityHubBySlug(buildHubSlug(fethiye.province.slug));
+        const content = hub ? buildDistrictHubContent(hub, fethiye.place.name, fethiye.province.name) : null;
+        lines.push(
+          `- \`/mugla/fethiye-nakliyat\` H1: ${content?.h1 ?? "—"} · Title: ${districtTitle(fethiye.place.name)} · Canonical: ${siteConfig.url}${fethiye.path} · index: ${fethiye.indexable}`,
+        );
+      }
+      for (const slug of ["izmir-bodrum-nakliyat", "istanbul-izmir-nakliyat"]) {
+        const route = getRouteBySlug(slug);
+        if (!route) {
+          lines.push(`- \`/${slug}\` bulunamadı`);
+          continue;
+        }
+        lines.push(
+          `- \`/${slug}\` H1: ${buildRouteContent(route).h1} · Title: ${routeTitle(route)} · Canonical: ${siteConfig.url}/${route.slug} · index: ${route.indexable}`,
+        );
+      }
+      return lines;
+    })(),
     "",
     "## Critical",
     "",

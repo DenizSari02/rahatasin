@@ -29,7 +29,7 @@ export function buildRouteMarketing(fromName: string, toName: string): RouteMark
       : `${fromName} çıkışlı ${toName} varışlı evden eve nakliyat ve parça eşya taşıma için ihtiyacınıza uygun seçenekleri görün.`,
     heroCta: "Fiyat Teklifi Al",
     whatsappCta: "WhatsApp’tan Fiyat Sor",
-    offerTitle: same ? `${fromName} İçi Evden Eve Teklif` : `${pair} Evden Eve Nakliyat Teklifi`,
+    offerTitle: same ? `${fromName} Nakliyat Teklifi` : `${fromName} ${toName} Nakliyat Teklifi`,
     offerText:
       "Eşyanızın türünü, yaklaşık hacmini ve taşıma tarihini iletin. Evden eve veya parça eşya için size özel teklif oluşturalım.",
     offerCta: "Ücretsiz Teklif Al",

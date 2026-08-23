@@ -9,6 +9,7 @@ export type AnalyticsEvent =
   | "quote_rate_limited"
   | "quote_challenge_failed"
   | "quote_invalid_payload"
+  | "quote_delivery_failed"
   | "route_page_view";
 
 export type AnalyticsParams = {

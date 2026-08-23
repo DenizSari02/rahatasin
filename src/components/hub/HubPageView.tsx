@@ -74,7 +74,7 @@ export function HubPageView({ hub, content, options, catalogSlugs, district }: P
             style={{ ["--d" as string]: "0.12s" }}
           >
             {scopeName}
-            <span className="mt-3 block text-xl font-normal tracking-[0.16em] text-white/80 sm:text-3xl">Evden Eve Nakliyat</span>
+            <span className="mt-3 block text-xl font-normal tracking-[0.16em] text-white/80 sm:text-3xl">Nakliyat</span>
           </p>
           <p className="hero-stagger mt-6 max-w-xl text-base leading-7 text-white/82" style={{ ["--d" as string]: "0.2s" }}>
             {content.lead}

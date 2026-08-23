@@ -75,7 +75,7 @@ function main() {
           const route = getRouteBySlug(row.route.replace(/^\//, ""));
           const currentTitle = route ? routeTitle(route) : "(rota bulunamadı)";
           const currentDesc = route ? routeDescription(route) : "";
-          const h1 = route ? `${route.from.name} ${route.to.name} Evden Eve Nakliyat` : row.route;
+          const h1 = route ? `${route.from.name} ${route.to.name} Nakliyat` : row.route;
           return [
             `### ${h1}`,
             "",

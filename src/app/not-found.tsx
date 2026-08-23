@@ -11,7 +11,7 @@ export default function NotFound() {
     <div className="mx-auto max-w-xl px-4 py-24 text-center">
       <h1 className="text-3xl font-bold text-navy">Sayfa bulunamadı</h1>
       <p className="mt-3 text-sm text-muted">
-        Bu adres yayında değil. Geçerli bir İzmir nakliyat rotasını ana sayfadan seçebilirsiniz.
+        Bu adres yayında değil. Ana sayfadan rota seçebilir veya teklif alabilirsiniz.
       </p>
       <div className="mt-6 flex justify-center gap-3">
         <ButtonLink href="/" variant="primary">

@@ -122,11 +122,7 @@ function headingsFor(
   const pair = `${route.from.name} ${route.to.name}`;
   const v = variantIndex(route.slug, 3);
   const service =
-    v === 0
-      ? `${pair} Evden Eve Nakliyat`
-      : v === 1
-        ? "Evden Eve ve Parça Eşya"
-        : `${pair} Eşya Taşıma Seçenekleri`;
+    v === 0 ? `${pair} Nakliyat Hizmetleri` : v === 1 ? "Evden eve ve parça eşya" : `${pair} Eşya Taşıma Seçenekleri`;
   const vehicles = `${den(origin.name)} ${aTo(dest.name)} hangi araç uygun?`;
   const coverage = `${origin.name} çıkış ve ${dest.name} teslim bölgeleri`;
   const faq = v === 2 ? `${pair} Nakliyat Hakkında Sorular` : `${pair} Nakliyat SSS`;
@@ -218,7 +214,7 @@ export function buildRouteContent(route: RouteRecord): RouteContent {
   const showParsiyel = true;
   const headings = headingsFor(route, origin, dest);
 
-  const h1 = `${route.from.name} ${route.to.name} Evden Eve Nakliyat`;
+  const h1 = `${route.from.name} ${route.to.name} Nakliyat`;
   const heroLead = heroLeadFor(route.from.name, route.to.name, dest, haul);
   const moodLabel = moodLabelFor(origin, dest, haul);
   const subtitle = heroLead;
@@ -395,7 +391,7 @@ export function buildRouteContent(route: RouteRecord): RouteContent {
     splitCta: "Size Özel Fiyat Al",
     priceIntro: `Bu sayfada kesin veya sabit bir tarife yayınlanmaz. ${route.from.name} ${route.to.name} nakliyat fiyatları aşağıdaki unsurlara göre çıkar.`,
     priceCta: "Rotanıza Özel Fiyat Al",
-    formTitle: `${route.from.name} ${route.to.name} Evden Eve Nakliyat Fiyatınızı Öğrenin`,
+    formTitle: `${route.from.name} ${route.to.name} Nakliyat Fiyatınızı Öğrenin`,
     formLead: "Ev tipi, kat ve taşınma tarihinizi paylaşın; evden eve veya parça eşya taşıma seçeneklerini değerlendirelim.",
     finalTitle: `${route.from.name} → ${route.to.name} eşyanız için fiyat alın`,
     finalLead:

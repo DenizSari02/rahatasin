@@ -110,7 +110,7 @@ function main() {
     const hero = getRouteHeroMedia(route.from, route.to);
     const image = inspectImage(hero.src);
     const design = scoreRouteDesign(route, content, hero);
-    const h1Ok = content.h1 === `${route.from.name} ${route.to.name} Evden Eve Nakliyat`;
+    const h1Ok = content.h1 === `${route.from.name} ${route.to.name} Nakliyat`;
     const sectionsMissing = design.missing.filter((id) => id !== "uniqueHero");
     routeAudits.push({
       slug: route.slug,

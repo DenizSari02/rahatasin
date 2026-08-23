@@ -8,7 +8,7 @@ import type { RouteRecord } from "@/lib/routes";
 export function localBusinessJsonLd() {
   const data: Record<string, unknown> = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": ["MovingCompany", "LocalBusiness"],
     "@id": `${siteConfig.url}/#business`,
     name: company.companyName,
     image: absoluteUrl("/logo.svg"),
@@ -41,7 +41,7 @@ export function serviceJsonLd(route: {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: `${route.from.name} ${route.to.name} Evden Eve Nakliyat`,
+    name: `${route.from.name} ${route.to.name} Nakliyat`,
     serviceType: "Evden eve nakliyat",
     provider: {
       "@id": `${siteConfig.url}/#business`,
@@ -115,7 +115,7 @@ export function hubJsonLdGraph(
     localBusinessJsonLd(),
     {
       "@type": "Service",
-      name: `${hub.location.name} Evden Eve Nakliyat`,
+      name: `${hub.location.name} Nakliyat`,
       serviceType: "Evden eve nakliyat",
       provider: { "@id": `${siteConfig.url}/#business` },
       areaServed: { "@type": "City", name: hub.location.name },

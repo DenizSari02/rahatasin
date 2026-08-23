@@ -24,7 +24,13 @@ function classify(status, locationHeader, html, finalUrl) {
   if (status !== 200) return `status-${status}`;
   if (MAILTO_NAV_RE.test(html)) return "mailto";
   const title = pageTitle(html);
+  if (!title) return "empty-title";
   if (TITLE_ERROR_RE.test(title) || H1_ERROR_RE.test(html)) return "error-page";
+  const h1Match = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
+  const h1Text = h1Match ? h1Match[1].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim() : "";
+  if (!h1Text) return "empty-h1";
+  if (!/rel=["']canonical["']/i.test(html)) return "missing-canonical";
+  if (/nextaplojistik|nextap\.co|localhost:\d+/i.test(html)) return "legacy-brand";
   if (!IMAGE_RE.test(html)) return "no-image";
   if (html.length < 4000) return "too-small";
   return null;

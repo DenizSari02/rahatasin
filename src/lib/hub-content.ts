@@ -31,7 +31,7 @@ export function buildHubContent(hub: CityHubRecord): CityHubContent {
   ].join(" ");
 
   return {
-    h1: `${city.name} Evden Eve Nakliyat`,
+    h1: `${city.name} Nakliyat`,
     lead: `${city.name} şehir içi evden eve nakliyat, ${city.name} ilçeleri arası taşınma ve ${city.name} çıkışlı/varışlı şehirler arası nakliyat taleplerinizi tek sayfada toplayın.`,
     summary,
     logistics: `${city.name} evden eve taşınma sürecinde apartman, site ve müstakil ev adresleri ayrı planlanır. Kat, asansör ve site girişi araç seçimini etkiler.`,
@@ -92,7 +92,7 @@ export function buildDistrictHubContent(hub: CityHubRecord, districtName: string
   const label = `${districtName}, ${provinceName}`;
   return {
     ...base,
-    h1: `${districtName} Evden Eve Nakliyat`,
+    h1: `${districtName} Nakliyat`,
     lead: `${label} evden eve nakliyat: ${districtName} çıkışlı ve varışlı şehir içi, ilçeler arası ve şehirler arası eşya taşıma talepleriniz için ihtiyacınıza uygun seçenekleri görün.`,
     summary: `${districtName}, ${provinceName} ilçesidir. ${districtName}’dan diğer ilçelere, ${provinceName} dışına ve diğer illerden ${districtName}’a evden eve ve parça eşya taşıma talepleri bu sayfadan oluşturulabilir.`,
     logistics: `${districtName} yükleme ve teslim noktaları ${provinceName} içinde apartman, site ve müstakil ev adreslerine göre planlanır.`,

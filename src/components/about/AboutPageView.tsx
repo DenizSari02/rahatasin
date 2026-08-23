@@ -165,7 +165,7 @@ export function AboutPageView() {
       <Section>
         <div className="mx-auto max-w-3xl">
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">Biz kimiz</p>
-          <h2 className="editorial-title mt-3 text-3xl text-navy sm:text-4xl">RahaTaşın'ı Tanıyın</h2>
+          <h2 className="editorial-title mt-3 text-3xl text-navy sm:text-4xl">RahaTaşın’ı Tanıyın</h2>
           <div className="route-copy mt-6 space-y-4 text-muted">
             <p>
               RahaTaşın, evini veya eşyalarını taşımak isteyen bireysel müşteriler için şehir içi ve şehirler

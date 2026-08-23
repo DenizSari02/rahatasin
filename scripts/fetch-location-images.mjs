@@ -11,7 +11,7 @@ import { CITIES, DISTRICTS, REGIONS, SHARED } from "./location-image-targets.mjs
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const PUBLIC = path.join(ROOT, "public");
-const UA = "RahaTasinImageBot/1.0 (https://www.nextaplojistik.com; licensed-location-images)";
+const UA = "RahaTasinImageBot/1.0 (https://rahatasin.com.tr; licensed-location-images)";
 const API = "https://commons.wikimedia.org/w/api.php";
 
 const REJECT_TITLE =

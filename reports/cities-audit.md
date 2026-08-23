@@ -1,6 +1,6 @@
 # Cities audit
 
-Oluşturulma: 2026-08-22T14:43:07.769Z
+Oluşturulma: 2026-08-23T06:30:10.427Z
 
 - 81 il: **81/81**
 - Şehir hub sayfası: **81/81**

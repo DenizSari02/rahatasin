@@ -114,7 +114,15 @@ export async function POST(request: Request) {
     }
   }
 
-  await deliverQuote(result.data);
+  const delivery = await deliverQuote(result.data);
+  if (!delivery.ok) {
+    const error =
+      delivery.code === "not_configured"
+        ? "Talebiniz form üzerinden iletilemedi. Lütfen telefon veya WhatsApp ile ulaşın."
+        : "Talebiniz iletilemedi. Lütfen telefon veya WhatsApp ile tekrar deneyin.";
+    return NextResponse.json({ ok: false, code: delivery.code, error }, { status: 503 });
+  }
+
   logQuoteEvent("quote_success");
 
   return NextResponse.json({

@@ -20,7 +20,7 @@ export function aboutBreadcrumbs(): BreadcrumbItem[] {
 export function hubBreadcrumbs(hub: { slug: string; location: { name: string } }): BreadcrumbItem[] {
   return [
     { name: "Ana Sayfa", path: "/" },
-    { name: `${hub.location.name} Evden Eve Nakliyat`, path: `/${hub.slug}` },
+    { name: `${hub.location.name} Nakliyat`, path: `/${hub.slug}` },
   ];
 }
 
@@ -32,8 +32,8 @@ export function districtHubBreadcrumbs(input: {
 }): BreadcrumbItem[] {
   return [
     { name: "Ana Sayfa", path: "/" },
-    { name: `${input.provinceName} Evden Eve Nakliyat`, path: input.provincePath },
-    { name: `${input.districtName} Evden Eve Nakliyat`, path: input.districtPath },
+    { name: `${input.provinceName} Nakliyat`, path: input.provincePath },
+    { name: `${input.districtName} Nakliyat`, path: input.districtPath },
   ];
 }
 
@@ -41,10 +41,10 @@ export function routeBreadcrumbs(route: RouteRecord): BreadcrumbItem[] {
   const originHub = getCityHubForLocation(route.from.slug);
   const items: BreadcrumbItem[] = [{ name: "Ana Sayfa", path: "/" }];
   if (originHub) {
-    items.push({ name: `${originHub.location.name} Evden Eve Nakliyat`, path: `/${originHub.slug}` });
+    items.push({ name: `${originHub.location.name} Nakliyat`, path: `/${originHub.slug}` });
   }
   items.push({
-    name: `${route.from.name} ${route.to.name} Evden Eve Nakliyat`,
+    name: `${route.from.name} ${route.to.name} Nakliyat`,
     path: `/${route.slug}`,
   });
   return items;

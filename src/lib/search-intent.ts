@@ -33,7 +33,13 @@ export function buildSearchIntent(route: RouteRecord): SearchIntent {
   const haul = kmBand(km);
   const pair = `${from.name} ${to.name}`;
 
-  const secondary = [`${kw(from, to, "nakliye")}`, `${kw(from, to, "evden eve")}`, `${kw(from, to, "eşya taşıma")}`];
+  const secondary = [
+    kw(from, to, "evden eve nakliyat"),
+    kw(from, to, "şehirler arası evden eve nakliyat"),
+    kw(from, to, "eşya taşıma"),
+    kw(from, to, "parça eşya taşıma"),
+    kw(from, to, "nakliye"),
+  ];
   secondary.push(kw(from, to, "parça eşya"), kw(from, to, "öğrenci eşyası"));
   if (haul !== "short") secondary.push(kw(from, to, "kamyon"), kw(from, to, "kamyonet"));
 
@@ -46,7 +52,7 @@ export function buildSearchIntent(route: RouteRecord): SearchIntent {
   ];
 
   return {
-    primaryKeyword: kw(from, to, "evden eve nakliyat"),
+    primaryKeyword: kw(from, to, "nakliyat"),
     secondaryKeywords: [...new Set(secondary)],
     commercialKeywords: [
       kw(from, to, "nakliyat fiyatları"),

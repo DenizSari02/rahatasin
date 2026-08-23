@@ -34,8 +34,8 @@ export function QuoteRequestView({
   const phone = hasPhone() ? phoneHref() : "";
   const samePlace = origin.id === destination.id;
   const h1 = samePlace
-    ? `${origin.name} İçi Evden Eve Nakliyat`
-    : `${origin.name} ${destination.name} Evden Eve Nakliyat`;
+    ? `${origin.name} Nakliyat`
+    : `${origin.name} ${destination.name} Nakliyat`;
   const visualFrom = origin.name;
   const visualTo = samePlace ? `${destination.name} içi` : destination.name;
 
@@ -56,6 +56,9 @@ export function QuoteRequestView({
             <span className="mt-1 block text-[2.4rem] leading-[0.95] sm:text-6xl">
               <span className="font-light text-accent">→ </span>
               {visualTo}
+            </span>
+            <span className="mt-4 block text-lg font-normal tracking-[0.18em] text-white/80 sm:text-2xl">
+              Nakliyat
             </span>
           </p>
           <p className="mt-6 max-w-xl text-base leading-7 text-white/82">

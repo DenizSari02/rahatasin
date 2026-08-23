@@ -19,7 +19,7 @@ export function Hero({
   const whatsapp = hasWhatsapp() ? whatsappUrl(generalWhatsappMessage()) : "";
 
   return (
-    <section className="hero-bleed relative isolate min-h-[88vh] text-white">
+    <section className="hero-bleed relative isolate min-h-[calc(100svh-5.75rem)] text-white md:min-h-[88vh]">
       <div className="absolute inset-0 overflow-hidden">
         <div className="hero-parallax-layer absolute inset-0">
           <CoverImage
@@ -33,7 +33,7 @@ export function Hero({
         </div>
         <div className="hero-overlay absolute inset-0" />
       </div>
-      <div className="relative mx-auto flex min-h-[88vh] max-w-7xl flex-col justify-end gap-10 px-4 pb-10 pt-28 sm:px-6 lg:px-8 lg:pb-14">
+      <div className="relative mx-auto flex min-h-[calc(100svh-5.75rem)] max-w-7xl flex-col justify-end gap-10 px-4 pb-24 pt-28 sm:px-6 md:min-h-[88vh] md:pb-10 lg:px-8 lg:pb-14">
         <div className="max-w-3xl">
           <p
             className="hero-stagger mb-4 inline-flex rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-accent"
@@ -46,7 +46,7 @@ export function Hero({
             style={{ ["--d" as string]: "0.12s" }}
           >
             Türkiye’nin Her Noktasında{" "}
-            <span className="text-accent">Evden Eve Nakliyat</span>
+            <span className="text-accent">Nakliyat</span>
           </h1>
           <p
             className="hero-stagger mt-5 max-w-xl text-base leading-7 text-white/85 sm:text-lg"
@@ -76,7 +76,7 @@ export function Hero({
             ) : null}
           </div>
         </div>
-        <div className="hero-stagger max-w-4xl" style={{ ["--d" as string]: "0.38s" }}>
+        <div className="hero-stagger mb-20 max-w-4xl md:mb-0" style={{ ["--d" as string]: "0.38s" }}>
           <RoutePicker options={options} catalogSlugs={catalogSlugs} />
         </div>
       </div>

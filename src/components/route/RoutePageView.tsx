@@ -94,7 +94,7 @@ export function RoutePageView({ route, content, options, quoteFrom, quoteTo }: P
               {route.to.name}
             </span>
             <span className="mt-4 block text-lg font-normal tracking-[0.18em] text-white/80 sm:text-2xl">
-              Evden Eve Nakliyat
+              Nakliyat
             </span>
           </p>
           <p

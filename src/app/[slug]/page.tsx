@@ -10,7 +10,15 @@ import { getPlace } from "@/lib/places";
 import { getAllProvincePairSlugs, getProvincePairFromSlug } from "@/lib/province-pairs";
 import { locationSelectOptions } from "@/lib/quote";
 import { getAllRoutes, getRouteBySlug } from "@/lib/routes";
-import { absoluteUrl, hubDescription, hubTitle, routeDescription, routeTitle } from "@/lib/seo";
+import {
+  absoluteUrl,
+  brandedTitle,
+  hubDescription,
+  hubTitle,
+  routeDescription,
+  routeNakliyatHeading,
+  routeTitle,
+} from "@/lib/seo";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -71,8 +79,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const pair = getProvincePairFromSlug(slug);
   if (pair) {
-    const title = `${pair.from.name} ${pair.to.name} Evden Eve Nakliyat`;
-    const description = `${pair.from.name} çıkışlı ${pair.to.name} varışlı evden eve nakliyat, parça eşya ve öğrenci eşyası taşıma.`;
+    const title = brandedTitle(routeNakliyatHeading(pair.from.name, pair.to.name));
+    const description = `${routeNakliyatHeading(pair.from.name, pair.to.name)}: ${pair.from.name} çıkışlı ${pair.to.name} varışlı evden eve nakliyat, parça eşya ve öğrenci eşyası taşıma.`;
     return {
       title: { absolute: title },
       description,

@@ -48,9 +48,9 @@ export function scoreSeoCompleteness(route: RouteRecord): SeoCompleteness {
   const crumbs = routeBreadcrumbs(route);
 
   const checks: Record<SeoCompletenessCheck, boolean> = {
-    title: title.startsWith(`${route.from.name} ${route.to.name} Evden Eve Nakliyat`) && title.length >= 28,
+    title: title.startsWith(`${route.from.name} ${route.to.name} Nakliyat`) && title.length >= 20,
     description: description.length >= 80 && description.includes(route.from.name) && description.includes(route.to.name),
-    h1: content.h1 === `${route.from.name} ${route.to.name} Evden Eve Nakliyat`,
+    h1: content.h1 === `${route.from.name} ${route.to.name} Nakliyat`,
     uniqueImage: hero.source === "city" || hero.source === "district",
     routeData: Boolean(content.distanceLabel && content.durationLabel && content.highway),
     pricing: content.priceFactors.length >= 6,

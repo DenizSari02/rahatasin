@@ -29,6 +29,13 @@ export const metadata: Metadata = {
     locale: siteConfig.locale,
     type: "website",
     url: siteConfig.url,
+    images: [{ url: "/images/home-hero.webp", alt: "Evden eve nakliyat" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteConfig.defaultTitle,
+    description: siteConfig.defaultDescription,
+    images: ["/images/home-hero.webp"],
   },
 };
 
@@ -39,7 +46,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="tr">
-      <body className={`${inter.variable} pb-20 font-sans antialiased md:pb-0`}>
+      <body className={`${inter.variable} pb-28 font-sans antialiased md:pb-0`}>
         <GoogleTags />
         <Header />
         <main>{children}</main>

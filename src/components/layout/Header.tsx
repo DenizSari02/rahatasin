@@ -30,6 +30,16 @@ export function Header() {
               {company.phone}
             </TrackedCta>
           ) : null}
+          {whatsapp ? (
+            <TrackedCta
+              href={whatsapp}
+              event="whatsapp_click"
+              className="hidden text-sm font-semibold text-white lg:inline"
+              external
+            >
+              WhatsApp
+            </TrackedCta>
+          ) : null}
           <ButtonLink href="/teklif" variant="primary" className="px-4 py-2.5">
             Fiyat Al
           </ButtonLink>

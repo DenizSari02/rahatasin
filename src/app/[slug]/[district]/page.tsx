@@ -8,7 +8,7 @@ import { hubJsonLdGraph } from "@/lib/jsonld";
 import { locationSelectOptions } from "@/lib/quote";
 import { getAllRoutes } from "@/lib/routes";
 import { buildHubSlug } from "@/lib/route-slug";
-import { absoluteUrl } from "@/lib/seo";
+import { absoluteUrl, districtDescription, districtTitle } from "@/lib/seo";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -29,8 +29,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug, district } = await params;
   const landing = getDistrictLanding(slug, district);
   if (!landing) return { title: "Sayfa bulunamadı", robots: { index: false, follow: false } };
-  const title = `${landing.place.name} Evden Eve Nakliyat | ${landing.province.name}`;
-  const description = `${landing.place.name}, ${landing.province.name} evden eve nakliyat: ${landing.place.name} çıkışlı ve varışlı şehir içi, ilçeler arası ve şehirler arası eşya taşıma için teklif alın.`;
+  const title = districtTitle(landing.place.name);
+  const description = districtDescription(landing.place.name, landing.province.name);
   const canonical = landing.path;
   return {
     title: { absolute: title },
@@ -67,7 +67,7 @@ export default async function DistrictLandingPage({ params }: Props) {
       <JsonLd
         data={hubJsonLdGraph(
           { location: { name: landing.place.name }, slug: landing.path.replace(/^\//, "") },
-          `${landing.place.name} Evden Eve Nakliyat`,
+          districtDescription(landing.place.name, landing.province.name),
           content.faqs,
           crumbs,
         )}

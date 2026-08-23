@@ -4,6 +4,7 @@ import { Section } from "@/components/ui/Section";
 import { homeMarketing } from "@/lib/marketing";
 import { getPlace } from "@/lib/places";
 import { locationSelectOptions } from "@/lib/quote";
+import { brandedTitle, locationNakliyatHeading, routeNakliyatHeading } from "@/lib/seo";
 import type { Metadata } from "next";
 
 type Props = {
@@ -18,7 +19,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
     const from = origin.name;
     const to = destination.name;
     const same = origin.id === destination.id;
-    const title = same ? `${from} İçi Evden Eve Nakliyat` : `${from} ${to} Evden Eve Nakliyat`;
+    const title = brandedTitle(same ? locationNakliyatHeading(from) : routeNakliyatHeading(from, to));
     return {
       title: { absolute: title },
       description: same
@@ -29,7 +30,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
     };
   }
   return {
-    title: "Evden eve nakliyat fiyatı alın",
+    title: brandedTitle("Nakliyat Fiyatı Alın"),
     description:
       "Nereden, nereye, ev tipi ve kat bilgisiyle ücretsiz fiyat teklifi alın. Şehir içi ve şehirler arası evden eve nakliyat talebi bırakabilirsiniz.",
     alternates: { canonical: "/teklif" },

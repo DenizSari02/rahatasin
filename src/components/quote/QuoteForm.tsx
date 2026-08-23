@@ -5,7 +5,7 @@ import { TrackedCta } from "@/components/analytics/TrackedCta";
 import { TurnstileField, hasTurnstileSiteKey } from "@/components/quote/TurnstileField";
 import { LocationField } from "@/components/ui/LocationField";
 import { trackAdsConversion, trackEvent } from "@/lib/analytics";
-import { hasWhatsapp } from "@/lib/company";
+import { hasPhone, hasWhatsapp, phoneHref } from "@/lib/company";
 import {
   elevatorOptions,
   floorOptions,
@@ -16,7 +16,7 @@ import {
   type LocationOption,
 } from "@/lib/constants";
 import { utmFromLocation } from "@/lib/utm";
-import { quoteWhatsappMessage, whatsappUrl } from "@/lib/whatsapp";
+import { generalWhatsappMessage, quoteWhatsappMessage, whatsappUrl } from "@/lib/whatsapp";
 
 type Props = {
   options: LocationOption[];
@@ -143,6 +143,8 @@ export function QuoteForm({
           trackEvent("quote_rate_limited", analytics);
         } else if (payload.code === "challenge_failed") {
           trackEvent("quote_challenge_failed", analytics);
+        } else if (payload.code === "not_configured" || payload.code === "webhook_failed") {
+          trackEvent("quote_delivery_failed", analytics);
         } else {
           trackEvent("quote_invalid_payload", analytics);
         }
@@ -396,7 +398,43 @@ export function QuoteForm({
           </>
         )}
       </button>
-      {message && status === "fail" ? <p className="text-sm text-red-700">{message}</p> : null}
+      {message && status === "fail" ? (
+        <div className="space-y-3">
+          <p className="text-sm text-red-700">{message}</p>
+          {status === "fail" && (hasPhone() || hasWhatsapp()) ? (
+            <div className="flex flex-wrap gap-3">
+              {hasPhone() ? (
+                <TrackedCta
+                  href={phoneHref()}
+                  event="phone_click"
+                  className="inline-flex rounded-lg bg-navy px-4 py-2.5 text-sm font-semibold text-white"
+                >
+                  Telefonla ulaş
+                </TrackedCta>
+              ) : null}
+              {hasWhatsapp() ? (
+                <TrackedCta
+                  href={whatsappUrl(
+                    quoteWhatsappMessage({
+                      name: form.name,
+                      fromName: options.find((item) => item.slug === form.from)?.name ?? form.from,
+                      toName: options.find((item) => item.slug === form.to)?.name ?? form.to,
+                      moveType: form.moveType,
+                      homeType: form.homeType,
+                      date: form.date,
+                    }) || generalWhatsappMessage(),
+                  )}
+                  event="whatsapp_click"
+                  className="inline-flex rounded-lg bg-[#128C7E] px-4 py-2.5 text-sm font-semibold text-white"
+                  external
+                >
+                  WhatsApp ile gönder
+                </TrackedCta>
+              ) : null}
+            </div>
+          ) : null}
+        </div>
+      ) : null}
     </form>
   );
 }

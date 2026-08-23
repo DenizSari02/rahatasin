@@ -1,6 +1,6 @@
 # Districts audit
 
-Oluşturulma: 2026-08-22T14:43:10.767Z
+Oluşturulma: 2026-08-23T06:30:11.392Z
 
 - İlçe sayısı (dataset): **973**
 - District landing URL: **973**
