@@ -1,0 +1,88 @@
+import { publicEnv } from "@/lib/env";
+
+function digitsOnly(value: string): string {
+  return value.replace(/\D/g, "");
+}
+
+function isFakePhone(value: string): boolean {
+  const digits = digitsOnly(value);
+  if (digits.length < 10) return true;
+  if (/^0+$/.test(digits)) return true;
+  if (/000{3,}/.test(digits)) return true;
+  return false;
+}
+
+function isFakeWhatsapp(value: string): boolean {
+  return isFakePhone(value);
+}
+
+function isFakeEmail(value: string): boolean {
+  return !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+
+const DEFAULT_SITE_URL = "https://www.nextaplojistik.com";
+const DEFAULT_PHONE = "0533 021 63 47";
+const DEFAULT_WHATSAPP = "05330216347";
+const DEFAULT_EMAIL = "denizsari.dev@gmail.com";
+
+export const company = {
+  companyName: "RahaTaşın",
+  legalName: "RahaTaşın",
+  phone: publicEnv.phone || DEFAULT_PHONE,
+  whatsapp: publicEnv.whatsapp || DEFAULT_WHATSAPP,
+  email: publicEnv.email || DEFAULT_EMAIL,
+  url: publicEnv.siteUrl || DEFAULT_SITE_URL,
+  city: "İzmir",
+  address: publicEnv.address,
+  workingHours: publicEnv.workingHours,
+  region: "Ege",
+} as const;
+
+export const siteConfig = {
+  name: company.companyName,
+  url: company.url,
+  locale: "tr_TR",
+  defaultTitle: "Evden Eve Nakliyat | Şehir İçi ve Şehirler Arası | RahaTaşın",
+  defaultDescription:
+    "Evinizi veya eşyalarınızı taşıtın. Şehir içi ve şehirler arası evden eve nakliyat, parça eşya ve öğrenci eşyası taşıma. Rotanızı seçin, teklif alın.",
+} as const;
+
+export function hasPhone(): boolean {
+  return company.phone.length > 0 && !isFakePhone(company.phone);
+}
+
+export function hasWhatsapp(): boolean {
+  return company.whatsapp.length > 0 && !isFakeWhatsapp(company.whatsapp);
+}
+
+export function hasEmail(): boolean {
+  return company.email.length > 0 && !isFakeEmail(company.email);
+}
+
+export function hasAddress(): boolean {
+  return company.address.length > 8;
+}
+
+export function hasWorkingHours(): boolean {
+  return company.workingHours.length > 0;
+}
+
+export function phoneHref(): string {
+  const digits = digitsOnly(company.phone);
+  if (!digits) return "";
+  const withCountry = digits.startsWith("90") ? digits : digits.startsWith("0") ? `90${digits.slice(1)}` : `90${digits}`;
+  return `tel:+${withCountry}`;
+}
+
+export function whatsappDigits(): string {
+  const digits = digitsOnly(company.whatsapp);
+  if (!digits) return "";
+  if (digits.startsWith("90")) return digits;
+  if (digits.startsWith("0")) return `90${digits.slice(1)}`;
+  if (digits.length === 10) return `90${digits}`;
+  return digits;
+}
+
+export function mailtoHref(): string {
+  return hasEmail() ? `mailto:${company.email}` : "";
+}

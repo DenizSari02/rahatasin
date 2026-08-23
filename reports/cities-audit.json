@@ -1,0 +1,133 @@
+{
+  "generatedAt": "2026-08-22T14:43:07.769Z",
+  "cities": 81,
+  "required": 81,
+  "hubs": 81,
+  "indexableHubs": 81,
+  "uniquePhotos": 81,
+  "regionPhotos": 0,
+  "fallbackPhotos": 0,
+  "missingCities": [],
+  "missingHubs": [],
+  "demands": [
+    {
+      "from": "izmir",
+      "to": "istanbul",
+      "ok": true,
+      "fallback": "catalog",
+      "href": "/izmir-istanbul-nakliyat",
+      "catalogHit": true,
+      "would404": false
+    },
+    {
+      "from": "istanbul",
+      "to": "ankara",
+      "ok": true,
+      "fallback": "catalog",
+      "href": "/istanbul-ankara-nakliyat",
+      "catalogHit": true,
+      "would404": false
+    },
+    {
+      "from": "igdir",
+      "to": "istanbul",
+      "ok": true,
+      "fallback": "pair",
+      "href": "/igdir-istanbul-nakliyat",
+      "catalogHit": false,
+      "would404": false
+    },
+    {
+      "from": "igdir",
+      "to": "adana",
+      "ok": true,
+      "fallback": "pair",
+      "href": "/igdir-adana-nakliyat",
+      "catalogHit": false,
+      "would404": false
+    },
+    {
+      "from": "van",
+      "to": "antalya",
+      "ok": true,
+      "fallback": "pair",
+      "href": "/van-antalya-nakliyat",
+      "catalogHit": false,
+      "would404": false
+    },
+    {
+      "from": "van",
+      "to": "bursa",
+      "ok": true,
+      "fallback": "pair",
+      "href": "/van-bursa-nakliyat",
+      "catalogHit": false,
+      "would404": false
+    },
+    {
+      "from": "trabzon",
+      "to": "bursa",
+      "ok": true,
+      "fallback": "pair",
+      "href": "/trabzon-bursa-nakliyat",
+      "catalogHit": false,
+      "would404": false
+    },
+    {
+      "from": "trabzon",
+      "to": "ankara",
+      "ok": true,
+      "fallback": "pair",
+      "href": "/trabzon-ankara-nakliyat",
+      "catalogHit": false,
+      "would404": false
+    },
+    {
+      "from": "gaziantep",
+      "to": "ankara",
+      "ok": true,
+      "fallback": "catalog",
+      "href": "/gaziantep-ankara-nakliyat",
+      "catalogHit": true,
+      "would404": false
+    },
+    {
+      "from": "agri",
+      "to": "izmir",
+      "ok": true,
+      "fallback": "catalog",
+      "href": "/agri-izmir-nakliyat",
+      "catalogHit": true,
+      "would404": false
+    },
+    {
+      "from": "agri",
+      "to": "antalya",
+      "ok": true,
+      "fallback": "pair",
+      "href": "/agri-antalya-nakliyat",
+      "catalogHit": false,
+      "would404": false
+    },
+    {
+      "from": "kars",
+      "to": "mugla",
+      "ok": true,
+      "fallback": "pair",
+      "href": "/kars-mugla-nakliyat",
+      "catalogHit": false,
+      "would404": false
+    },
+    {
+      "from": "igdir",
+      "to": "canakkale",
+      "ok": true,
+      "fallback": "pair",
+      "href": "/igdir-canakkale-nakliyat",
+      "catalogHit": false,
+      "would404": false
+    }
+  ],
+  "ok": true,
+  "failed": []
+}

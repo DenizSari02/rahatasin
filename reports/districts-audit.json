@@ -1,0 +1,199 @@
+{
+  "generatedAt": "2026-08-22T14:43:10.767Z",
+  "districtCount": 973,
+  "landingCount": 973,
+  "cityCount": 81,
+  "duplicateIds": [],
+  "slugCollisions": [],
+  "orphan": [],
+  "searchChecks": [
+    {
+      "q": "igd",
+      "ok": true,
+      "hits": [
+        "Iğdır — Iğdır",
+        "Niğde — Niğde",
+        "Altunhisar — Niğde",
+        "Aralık — Iğdır",
+        "Bor — Niğde",
+        "Çamardı — Niğde",
+        "Çiftlik — Niğde",
+        "Karakoyunlu — Iğdır",
+        "Merkez — Niğde",
+        "Merkez — Iğdır",
+        "Tuzluca — Iğdır",
+        "Ulukışla — Niğde"
+      ]
+    },
+    {
+      "q": "ığd",
+      "ok": true,
+      "hits": [
+        "Iğdır — Iğdır",
+        "Niğde — Niğde",
+        "Altunhisar — Niğde",
+        "Aralık — Iğdır",
+        "Bor — Niğde",
+        "Çamardı — Niğde",
+        "Çiftlik — Niğde",
+        "Karakoyunlu — Iğdır",
+        "Merkez — Niğde",
+        "Merkez — Iğdır",
+        "Tuzluca — Iğdır",
+        "Ulukışla — Niğde"
+      ]
+    },
+    {
+      "q": "igdir",
+      "ok": true,
+      "hits": [
+        "Iğdır — Iğdır",
+        "Aralık — Iğdır",
+        "Karakoyunlu — Iğdır",
+        "Merkez — Iğdır",
+        "Tuzluca — Iğdır"
+      ]
+    },
+    {
+      "q": "karabaglar",
+      "ok": true,
+      "hits": [
+        "Karabağlar — İzmir"
+      ]
+    },
+    {
+      "q": "bor",
+      "ok": true,
+      "hits": [
+        "Bor — Niğde",
+        "Borçka — Artvin",
+        "Bornova — İzmir",
+        "Keçiborlu — Isparta",
+        "Uluborlu — Isparta"
+      ]
+    },
+    {
+      "q": "geb",
+      "ok": true,
+      "hits": [
+        "Gebze — Kocaeli"
+      ]
+    },
+    {
+      "q": "tuz",
+      "ok": true,
+      "hits": [
+        "Tuzla — İstanbul",
+        "Tuzluca — Iğdır",
+        "Tuzlukçu — Konya"
+      ]
+    },
+    {
+      "q": "tuzluca",
+      "ok": true,
+      "hits": [
+        "Tuzluca — Iğdır"
+      ]
+    }
+  ],
+  "landingChecks": [
+    {
+      "path": "/izmir/karabaglar-nakliyat",
+      "ok": true
+    },
+    {
+      "path": "/izmir/bornova-nakliyat",
+      "ok": true
+    },
+    {
+      "path": "/istanbul/kadikoy-nakliyat",
+      "ok": true
+    },
+    {
+      "path": "/kocaeli/gebze-nakliyat",
+      "ok": true
+    },
+    {
+      "path": "/igdir/tuzluca-nakliyat",
+      "ok": true
+    },
+    {
+      "path": "/samsun/19-mayis-nakliyat",
+      "ok": true
+    }
+  ],
+  "demands": [
+    {
+      "from": "d:izmir:bornova",
+      "to": "ankara",
+      "label": "Bornova, İzmir",
+      "provinceOk": true,
+      "originKept": true,
+      "href": "/izmir-ankara-nakliyat?origin=d%3Aizmir%3Abornova&destination=ankara",
+      "fallback": "catalog",
+      "would404": false
+    },
+    {
+      "from": "d:izmir:karabaglar",
+      "to": "istanbul",
+      "label": "Karabağlar, İzmir",
+      "provinceOk": true,
+      "originKept": true,
+      "href": "/izmir-istanbul-nakliyat?origin=d%3Aizmir%3Akarabaglar&destination=istanbul",
+      "fallback": "catalog",
+      "would404": false
+    },
+    {
+      "from": "d:kocaeli:gebze",
+      "to": "izmir",
+      "label": "Gebze, Kocaeli",
+      "provinceOk": true,
+      "originKept": true,
+      "href": "/kocaeli-izmir-nakliyat?origin=d%3Akocaeli%3Agebze&destination=izmir",
+      "fallback": "catalog",
+      "would404": false
+    },
+    {
+      "from": "d:mugla:bodrum",
+      "to": "istanbul",
+      "label": "Bodrum, Muğla",
+      "provinceOk": true,
+      "originKept": true,
+      "href": "/bodrum-istanbul-nakliyat?origin=d%3Amugla%3Abodrum&destination=istanbul",
+      "fallback": "catalog",
+      "would404": false
+    },
+    {
+      "from": "d:igdir:tuzluca",
+      "to": "adana",
+      "label": "Tuzluca, Iğdır",
+      "provinceOk": true,
+      "originKept": true,
+      "href": "/igdir-adana-nakliyat?origin=d%3Aigdir%3Atuzluca&destination=adana",
+      "fallback": "pair",
+      "would404": false
+    },
+    {
+      "from": "d:istanbul:kadikoy",
+      "to": "antalya",
+      "label": "Kadıköy, İstanbul",
+      "provinceOk": true,
+      "originKept": true,
+      "href": "/istanbul-antalya-nakliyat?origin=d%3Aistanbul%3Akadikoy&destination=antalya",
+      "fallback": "catalog",
+      "would404": false
+    },
+    {
+      "from": "d:izmir:aliaga",
+      "to": "bursa",
+      "label": "Aliağa, İzmir",
+      "provinceOk": true,
+      "originKept": true,
+      "href": "/izmir-bursa-nakliyat?origin=d%3Aizmir%3Aaliaga&destination=bursa",
+      "fallback": "catalog",
+      "would404": false
+    }
+  ],
+  "ok": true,
+  "failed": []
+}

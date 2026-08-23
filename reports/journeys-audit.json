@@ -1,0 +1,31 @@
+{
+  "generatedAt": "2026-08-22T14:44:16.555Z",
+  "cities": 81,
+  "provincePairs": 6480,
+  "expectedPairs": 6480,
+  "hubs": 88,
+  "districtLandings": 973,
+  "placeCount": 1054,
+  "combinationCount": 1110916,
+  "unresolved": [],
+  "unresolvedCount": 0,
+  "mailtoHits": [],
+  "mailtoCount": 0,
+  "teklifInterProvince": [],
+  "teklifInterProvinceCount": 0,
+  "sample": {
+    "igdirAdana": "/igdir-adana-nakliyat",
+    "tuzlucaAdana": "/igdir-adana-nakliyat?origin=d%3Aigdir%3Atuzluca&destination=adana",
+    "karabaglarIstanbul": "/izmir-istanbul-nakliyat?origin=d%3Aizmir%3Akarabaglar&destination=istanbul",
+    "igdirIgdir": "/igdir-nakliyat",
+    "bornovaKarsiyaka": "/teklif?origin=d%3Aizmir%3Abornova&destination=d%3Aizmir%3Akarsiyaka"
+  },
+  "fallbacks": {
+    "catalogCount": 184946,
+    "pairCount": 909050,
+    "hubCount": 1054,
+    "quoteCount": 15866
+  },
+  "ok": true,
+  "failed": []
+}

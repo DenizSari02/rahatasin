@@ -32,10 +32,23 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# image fetch progress (catalog lives in src/data/image-sources.ts)
+/scripts/image-progress.json
+/scripts/image-fetch-log.json
 
 # vercel
 .vercel
 
+# search console live exports (keep example file)
+/data/search-console.json
+/data/search-console.csv
+/data/gsc.json
+/data/gsc.csv
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+.vercel

@@ -1,0 +1,141 @@
+import { HubPageView } from "@/components/hub/HubPageView";
+import { QuoteRequestView } from "@/components/quote/QuoteRequestView";
+import { RoutePageView } from "@/components/route/RoutePageView";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildRouteContent } from "@/lib/content";
+import { buildHubContent } from "@/lib/hub-content";
+import { getAllCityHubs, getCityHubBySlug } from "@/lib/hubs";
+import { hubJsonLdGraph, routeJsonLdGraph } from "@/lib/jsonld";
+import { getPlace } from "@/lib/places";
+import { getAllProvincePairSlugs, getProvincePairFromSlug } from "@/lib/province-pairs";
+import { locationSelectOptions } from "@/lib/quote";
+import { getAllRoutes, getRouteBySlug } from "@/lib/routes";
+import { absoluteUrl, hubDescription, hubTitle, routeDescription, routeTitle } from "@/lib/seo";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+
+export const dynamicParams = false;
+
+type Props = {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<{ origin?: string; destination?: string }>;
+};
+
+export function generateStaticParams() {
+  const slugs = new Set<string>();
+  for (const route of getAllRoutes()) slugs.add(route.slug);
+  for (const hub of getAllCityHubs()) slugs.add(hub.slug);
+  for (const slug of getAllProvincePairSlugs()) slugs.add(slug);
+  return [...slugs].map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const route = getRouteBySlug(slug);
+  if (route) {
+    const title = routeTitle(route);
+    const description = routeDescription(route);
+    const canonical = `/${route.slug}`;
+    return {
+      title: { absolute: title },
+      description,
+      alternates: { canonical },
+      robots: route.indexable ? { index: true, follow: true } : { index: false, follow: true },
+      openGraph: {
+        title,
+        description,
+        url: absoluteUrl(canonical),
+        type: "website",
+      },
+    };
+  }
+
+  const hub = getCityHubBySlug(slug);
+  if (hub) {
+    const title = hubTitle(hub);
+    const description = hubDescription(hub);
+    const canonical = `/${hub.slug}`;
+    return {
+      title: { absolute: title },
+      description,
+      alternates: { canonical },
+      robots: hub.indexable ? { index: true, follow: true } : { index: false, follow: true },
+      openGraph: {
+        title,
+        description,
+        url: absoluteUrl(canonical),
+        type: "website",
+      },
+    };
+  }
+
+  const pair = getProvincePairFromSlug(slug);
+  if (pair) {
+    const title = `${pair.from.name} ${pair.to.name} Evden Eve Nakliyat`;
+    const description = `${pair.from.name} çıkışlı ${pair.to.name} varışlı evden eve nakliyat, parça eşya ve öğrenci eşyası taşıma.`;
+    return {
+      title: { absolute: title },
+      description,
+      alternates: { canonical: `/${slug}` },
+      robots: { index: false, follow: true },
+      openGraph: {
+        title,
+        description,
+        url: absoluteUrl(`/${slug}`),
+        type: "website",
+      },
+    };
+  }
+
+  return { title: "Sayfa bulunamadı", robots: { index: false, follow: false } };
+}
+
+export default async function SlugPage({ params, searchParams }: Props) {
+  const { slug } = await params;
+  const query = await searchParams;
+  const options = locationSelectOptions();
+  const catalogSlugs = getAllRoutes().map((route) => route.slug);
+  const quoteFrom = query.origin ? getPlace(query.origin.toLowerCase()) : undefined;
+  const quoteTo = query.destination ? getPlace(query.destination.toLowerCase()) : undefined;
+
+  const route = getRouteBySlug(slug);
+  if (route) {
+    const content = buildRouteContent(route);
+    return (
+      <>
+        <JsonLd data={routeJsonLdGraph(route, routeDescription(route), content.faqs)} />
+        <RoutePageView
+          route={route}
+          content={content}
+          options={options}
+          quoteFrom={quoteFrom?.id}
+          quoteTo={quoteTo?.id}
+        />
+      </>
+    );
+  }
+
+  const hub = getCityHubBySlug(slug);
+  if (hub) {
+    const content = buildHubContent(hub);
+    return (
+      <>
+        <JsonLd data={hubJsonLdGraph(hub, hubDescription(hub), content.faqs)} />
+        <HubPageView hub={hub} content={content} options={options} catalogSlugs={catalogSlugs} />
+      </>
+    );
+  }
+
+  const pair = getProvincePairFromSlug(slug);
+  if (pair) {
+    return (
+      <QuoteRequestView
+        origin={quoteFrom ?? pair.from}
+        destination={quoteTo ?? pair.to}
+        options={options}
+      />
+    );
+  }
+
+  notFound();
+}

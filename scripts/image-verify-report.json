@@ -1,0 +1,57 @@
+{
+  "citiesVerified": 81,
+  "citiesTotal": 81,
+  "citiesFallback": [],
+  "districtsUnique": 19,
+  "districtsTotal": 19,
+  "districtsFallback": [],
+  "missingFiles": {
+    "cities": [],
+    "districts": []
+  },
+  "sameFileMultipleLocations": {},
+  "imageCount": 130,
+  "totalMB": 39.55,
+  "largest10": [
+    {
+      "file": "images/cities/karaman.webp",
+      "kb": 764
+    },
+    {
+      "file": "images/districts/fethiye.webp",
+      "kb": 728
+    },
+    {
+      "file": "images/districts/bodrum.webp",
+      "kb": 690
+    },
+    {
+      "file": "images/cities/kirklareli.webp",
+      "kb": 683
+    },
+    {
+      "file": "images/districts/konak.webp",
+      "kb": 648
+    },
+    {
+      "file": "images/cities/batman.webp",
+      "kb": 645
+    },
+    {
+      "file": "images/cities/artvin.webp",
+      "kb": 643
+    },
+    {
+      "file": "images/cities/nevsehir.webp",
+      "kb": 642
+    },
+    {
+      "file": "images/cities/yozgat.webp",
+      "kb": 641
+    },
+    {
+      "file": "images/cities/izmir.webp",
+      "kb": 633
+    }
+  ]
+}

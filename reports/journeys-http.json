@@ -1,0 +1,10 @@
+{
+  "generatedAt": "2026-08-22T11:54:55.428Z",
+  "base": "http://127.0.0.1:3001",
+  "total": 7543,
+  "ok": 7543,
+  "failed": 0,
+  "byError": {},
+  "samples": [],
+  "allFailed": []
+}

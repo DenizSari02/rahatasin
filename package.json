@@ -6,22 +6,36 @@
     "dev": "next dev --turbopack",
     "build": "next build --turbopack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "routes:report": "tsx scripts/routes-report.ts",
+    "cities:audit": "tsx scripts/cities-audit.ts",
+    "districts:audit": "tsx scripts/districts-audit.ts",
+    "journeys:audit": "tsx scripts/journeys-audit.ts",
+    "journeys:http": "node scripts/http-journey-test.mjs",
+    "test": "tsx scripts/cities-audit.ts && tsx scripts/districts-audit.ts && tsx scripts/journeys-audit.ts",
+    "seo:opportunities": "tsx scripts/seo-opportunities.ts",
+    "seo:similarity": "tsx scripts/content-similarity.ts",
+    "seo:full-audit": "tsx scripts/seo-audit.ts && tsx scripts/content-similarity.ts && tsx scripts/visual-audit.ts && tsx scripts/seo-opportunities.ts && tsx scripts/seo-full-audit.ts",
+    "visual:audit": "tsx scripts/visual-audit.ts",
+    "images:fetch": "node scripts/fetch-location-images.mjs",
+    "images:verify": "node scripts/verify-location-images.mjs"
   },
   "dependencies": {
+    "next": "15.5.23",
     "react": "19.1.0",
-    "react-dom": "19.1.0",
-    "next": "15.5.23"
+    "react-dom": "19.1.0"
   },
   "devDependencies": {
-    "typescript": "^5",
+    "@eslint/eslintrc": "^3",
+    "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@tailwindcss/postcss": "^4",
-    "tailwindcss": "^4",
     "eslint": "^9",
     "eslint-config-next": "15.5.23",
-    "@eslint/eslintrc": "^3"
+    "sharp": "^0.35.3",
+    "tailwindcss": "^4",
+    "tsx": "^4.20.5",
+    "typescript": "^5"
   }
 }
