@@ -2,16 +2,16 @@ import { Section, SectionHeading } from "@/components/ui/Section";
 
 const steps = [
   {
-    title: "Yük Bilgilerini Paylaş",
-    text: "Nereden nereye gideceğini ve yük detaylarını belirt.",
+    title: "Yük bilgilerinizi girin",
+    text: "Nereden alınacak, nereye gidecek? Yük türü, miktarı ve yükleme tarihini paylaşın.",
   },
   {
-    title: "Talep Yönlendirilsin",
-    text: "Talebiniz ilgili yetkili işletmeye iletilir. RahaTaşı araç seçmez, taşıma yapmaz.",
+    title: "Talebinizi gönderin",
+    text: "Yük ve rota bilgilerinizi göndererek nakliye teklifinizi isteyin.",
   },
   {
-    title: "Yetkili İşletmeyle Devam Edin",
-    text: "Taşıma koşulları ve teklif, yönlendirilen yetkili işletme üzerinden konuşulur.",
+    title: "Teklifi görüşelim",
+    text: "Fiyat, araç ve taşıma detayları için sizinle iletişime geçelim.",
   },
 ];
 

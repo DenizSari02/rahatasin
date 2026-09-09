@@ -43,7 +43,7 @@ export function routeDescription(route: RouteRecord): string {
   if (v === 1) {
     return `${primary} sayfasında yükleme ${originDistrict}, teslim ${district} planına göre değerlendirilir. ${haul === "long" ? "Uzun mesafede" : "Bu hatta"} şehirler arası yük taşıma süresi trafik koşullarına göre değişir; sabit tarife yayınlanmaz.`;
   }
-  return `${primary}: ticari nakliyat ve yük taşıma. ${origin.name} çıkışlı ${dest.region} varışında yük bilgilerinizi paylaşın; talep ilgili yetkili işletmeye yönlendirilir.`;
+  return `${primary}: ticari nakliyat ve yük taşıma. ${origin.name} çıkışlı ${dest.region} varışında yük bilgilerinizi paylaşın, nakliye teklifi alın.`;
 }
 
 export function hubTitle(hub: { location: { name: string } }): string {
@@ -57,7 +57,7 @@ export function hubDescription(hub: {
   const district = hub.location.popularDistricts[0];
   const primary = locationNakliyatHeading(name);
   if (name === "İzmir") {
-    return `${primary}: İzmir çıkışlı veya varışlı ticari yük talebinizi iletin. Komple, parsiyel ve paletli yük bilgisi yeterlidir; talep ilgili yetkili işletmeye yönlendirilir.`;
+    return `${primary}: İzmir çıkışlı veya varışlı ticari yük talebinizi iletin. Komple, parsiyel ve paletli yük bilgisi yeterlidir; nakliye teklifi alın.`;
   }
   return `${primary}: ${name} çıkışlı veya varışlı ticari yük taşıma. ${hub.location.region} bölgesinde${district ? ` ${district} ve çevresi` : ""} yükleriniz için komple ve parsiyel nakliye teklifi alın.`;
 }

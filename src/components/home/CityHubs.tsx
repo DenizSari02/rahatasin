@@ -13,7 +13,7 @@ export function CityHubs() {
       <SectionHeading
         eyebrow="Şehir rehberleri"
         title="81 ilde nakliyat rehberi"
-        description="Her ilin kendi şehir sayfası vardır. İlçe seçimi teklif formunda korunur; Google’a yalnızca kaliteli URL’ler açılır."
+        description="Türkiye’nin 81 ilinde ticari yük nakliyesi için şehir sayfalarına göz atın."
       />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {hubs.map((hub) => {

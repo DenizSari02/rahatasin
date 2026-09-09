@@ -5,20 +5,20 @@ import { WHY_US_IMAGE } from "@/lib/media";
 
 const items = [
   {
-    title: "Talep yönlendirme",
-    text: "Ticari yük talebiniz toplanır ve ilgili yetkili işletmeye iletilir.",
+    title: "Tek formda teklif",
+    text: "Yük ve rota bilgilerinizi bir kez girmeniz yeterli.",
   },
   {
-    title: "Şehirler arası geniş rota ağı",
-    text: "81 il ve ilçeler arasında ticari yük talepleri alınır.",
+    title: "Komple veya parsiyel",
+    text: "Bir palet de olsa, komple araçlık yük de olsa talebinizi iletebilirsiniz.",
   },
   {
-    title: "Teklif odaklı hızlı süreç",
-    text: "Yük bilgilerinizi iletin; taşıma koşullarını yetkili işletme değerlendirir.",
+    title: "Yüke uygun araç",
+    text: "Kamyonet, kamyon veya tır ihtiyacı yükünüze göre belirlenir.",
   },
   {
-    title: "Komple ve parsiyel talep türleri",
-    text: "Tam araç veya daha küçük ticari gönderiler ayrı belirtilir.",
+    title: "Şehir içi ve şehirler arası",
+    text: "Türkiye genelindeki yükleriniz için teklif isteyebilirsiniz.",
   },
 ];
 

@@ -14,8 +14,8 @@ export default function PrivacyPage() {
       <article className="mx-auto max-w-3xl space-y-4 text-sm leading-7 text-muted">
         <h1 className="text-3xl font-bold text-navy">Gizlilik politikası</h1>
         <p>
-          {company.companyName}, teklif formu üzerinden ilettiğiniz ad, telefon, rota ve yük bilgilerini yalnızca
-          talebi ilgili yetkili işletmeye yönlendirmek için işler.
+          {company.companyName}, teklif formu üzerinden ilettiğiniz ad, telefon, rota ve yük bilgilerini ticari yük
+          talebinizin alınması ve ilgili hizmet sağlayıcılarla iletişim kurulabilmesi için işler.
         </p>
         <p>
           Form kayıtları veritabanında tutulmaz; sunucu günlüğüne maskelenmiş şekilde yazılabilir ve tanımlı bir

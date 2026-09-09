@@ -19,7 +19,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "İletişim",
-  description: `${company.companyName} iletişim ve ticari yük talep formu. Talepler ilgili yetkili işletmeye yönlendirilir.`,
+  description: `${company.companyName} iletişim ve ticari yük nakliye teklif formu.`,
   alternates: { canonical: "/iletisim" },
 };
 

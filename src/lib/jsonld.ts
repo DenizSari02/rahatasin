@@ -71,7 +71,7 @@ export function serviceJsonLd(
     "@context": "https://schema.org",
     "@type": "Service",
     name: `${route.from.name} ${route.to.name} ticari yük talebi`,
-    serviceType: "Ticari yük talebi yönlendirme",
+    serviceType: "Ticari yük nakliye talebi",
     provider: {
       "@id": organizationId,
     },
@@ -124,7 +124,7 @@ export function hubJsonLdGraph(
       {
         "@type": "Service",
         name: `${hub.location.name} ticari yük talebi`,
-        serviceType: "Ticari yük talebi yönlendirme",
+        serviceType: "Ticari yük nakliye talebi",
         provider: { "@id": organizationId },
         areaServed: { "@type": "City", name: hub.location.name },
         description,

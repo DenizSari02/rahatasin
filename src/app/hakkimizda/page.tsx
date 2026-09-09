@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 
 const title = "Hakkımızda | RahaTaşı";
 const description =
-  "RahaTaşı, ticari yük taleplerini toplayan ve ilgili yetkili işletmeye yönlendiren bir platformdur. Taşıma hizmeti vermez; taşıma organizatörü değildir.";
+  "RahaTaşı, ticari yük sahiplerinin nakliye ihtiyaçlarını hızlı ve pratik şekilde çözüme ulaştırmayı amaçlayan bir nakliye platformudur.";
 
 export const metadata: Metadata = {
   title: { absolute: title },

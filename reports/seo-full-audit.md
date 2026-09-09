@@ -1,6 +1,6 @@
 # SEO full audit
 
-Oluşturulma: 2026-09-09T06:42:45.434Z
+Oluşturulma: 2026-09-09T08:16:58.996Z
 
 ## Özet
 

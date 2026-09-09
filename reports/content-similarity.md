@@ -1,6 +1,6 @@
 # Content similarity
 
-Oluşturulma: 2026-09-09T06:42:33.267Z
+Oluşturulma: 2026-09-09T08:16:45.012Z
 
 Jaccard, şehir adları ve “nakliyat/nakliye/izmir” çıkarıldıktan sonra ölçülür.
 CRITICAL sayfalar otomatik kelime eklenerek değiştirilmez; noindex değerlendirmesi için raporlanır.

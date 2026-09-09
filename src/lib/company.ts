@@ -48,10 +48,11 @@ export const company = {
 } as const;
 
 export const platformCopy = {
-  role:
-    "RahaTaşı, ticari yük taleplerini toplayan ve ilgili yetkili işletmeye yönlendiren bir platformdur. Taşıma hizmeti vermez; taşıma organizatörü değildir.",
-  shortRole: "Ticari yük talep platformu",
-  formSuccess: "Talebiniz alındı. İlgili yetkili işletmeye yönlendirilecektir.",
+  role: "RahaTaşı, ticari yük sahiplerinin nakliye taleplerini iletebildiği dijital platformdur.",
+  legalRole:
+    "RahaTaşı, ticari yük taleplerinin iletilmesini ve ilgili hizmet sağlayıcılarla iletişim kurulmasını kolaylaştıran dijital bir platformdur. Taşıma hizmetine ilişkin ticari ve operasyonel koşullar, taşıma işlemini üstlenen hizmet sağlayıcı ile kullanıcı arasında belirlenir.",
+  shortRole: "Ticari yük nakliye platformu",
+  formSuccess: "Talebiniz alındı. Nakliye detayları için sizinle iletişime geçilecektir.",
 } as const;
 
 export const siteConfig = {
@@ -60,7 +61,7 @@ export const siteConfig = {
   locale: "tr_TR",
   defaultTitle: "Nakliyat | Ticari Yük Talep Platformu | RahaTaşı",
   defaultDescription:
-    "Ticari yük talebinizi iletin. RahaTaşı talepleri ilgili yetkili işletmeye yönlendirir; kendisi taşıma yapmaz.",
+    "Şehir içi ve şehirler arası ticari yükleriniz için yük ve rota bilgilerinizi paylaşın, nakliye teklifi alın.",
 } as const;
 
 export function hasPhone(): boolean {

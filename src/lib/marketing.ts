@@ -23,38 +23,38 @@ export function buildRouteMarketing(fromName: string, toName: string): RouteMark
   const same = fromName === toName;
 
   return {
-    heroBadge: same ? "Şehir içi ticari yük talebi" : "Rotanıza özel talep",
+    heroBadge: same ? "Şehir içi ticari nakliye" : "Rotanıza özel teklif",
     heroLead: same
-      ? `${fromName} içinde ticari yük, paletli ürün ve ekipman talebinizi paylaşın; ilgili yetkili işletmeye yönlendirilir.`
-      : `${fromName} çıkışlı ${toName} varışlı ticari yük talebinizi paylaşın. Komple, parsiyel veya paletli gönderi bilgisi yeterlidir.`,
-    heroCta: "Ücretsiz Teklif Al",
+      ? `${fromName} içinde ticari yük, paletli ürün ve ekipman için yük bilgilerinizi paylaşın, taşıma süreci için iletişime geçelim.`
+      : `${fromName} çıkışlı ${toName} varışlı ticari yükleriniz için komple, parsiyel veya paletli gönderi bilgisi yeterlidir.`,
+    heroCta: "Teklif Al",
     whatsappCta: "WhatsApp’tan Sor",
     offerTitle: same ? `${fromName} Nakliyat Teklifi` : `${fromName} ${toName} Nakliyat Teklifi`,
     offerText:
-      "Yükünüzün türünü, yaklaşık miktarını ve yükleme tarihini iletin. Talebiniz ilgili yetkili işletmeye yönlendirilir.",
-    offerCta: "Ücretsiz Teklif Al",
+      "Yükünüzün türünü, yaklaşık miktarını ve yükleme tarihini iletin. Nakliye detayları için sizinle iletişime geçelim.",
+    offerCta: "Teklif Al",
     returnTitle: `${pair} Dönüş Seferi Sorun`,
     returnText:
       "Rotanıza uygun dönüş seferi bulunması halinde farklı taşıma seçenekleri oluşabilir. Güncel durum yük, tarih ve yöne göre değişir; kesin indirim garantisi verilmez.",
     returnCta: "Dönüş Seferi Sorun",
     formTitle: same ? `${fromName} İçi Nakliyat Teklifi` : `${fromName} ${toName} Nakliyat Teklifi`,
-    formLead: "Yük ve rota bilgilerinizi paylaşın; talebiniz ilgili yetkili işletmeye iletilir.",
-    submitCta: "Ücretsiz Teklif Al",
+    formLead: "Yük ve rota bilgilerinizi paylaşın; nakliye teklifi için sizinle iletişime geçelim.",
+    submitCta: "Teklif Al",
     priceSectionCta: "Rotanıza Özel Teklif Al",
-    bottomTitle: same ? `${fromName} içinde yük talebinizi iletin` : `${fromName} → ${toName} yük talebinizi iletin`,
-    bottomLead: "Yük türünü, tarihi ve taşıma detaylarını iletin. RahaTaşı taşıma yapmaz; talebi yetkili işletmeye yönlendirir.",
-    trustChips: ["Talep yönlendirme", "Komple ve parsiyel talep türleri", "Kamyon ve kamyonet bilgisi", "Rotaya özel talep"],
+    bottomTitle: same ? `${fromName} içinde yükünüz için teklif alın` : `${fromName} → ${toName} yükünüz için teklif alın`,
+    bottomLead: "Yük türünü, tarihi ve taşıma detaylarını iletin. Nakliye detayları için sizinle iletişime geçelim.",
+    trustChips: ["Hızlı teklif süreci", "Komple ve parsiyel seçenekler", "Kamyon ve kamyonet", "Rotaya özel talep"],
   };
 }
 
 export const homeMarketing = {
-  heroBadge: "Ticari yük talep platformu",
-  heroCta: "Ücretsiz Teklif Al",
+  heroBadge: "Ticari nakliye platformu",
+  heroCta: "Teklif Al",
   whatsappCta: "WhatsApp’tan Sor",
-  formTitle: "Ticari Yük Talebi Oluşturun",
-  formLead: "Nereden nereye gideceğini ve yük detaylarını paylaşın. Talebiniz ilgili yetkili işletmeye yönlendirilir.",
-  bandTitle: "Ticari yük talebinizi iletin",
+  formTitle: "Yükünüz İçin Talep Oluşturun",
+  formLead: "Yükün nereden alınacağını, nereye gideceğini ve yük detaylarını paylaşın. Nakliye teklifi için sizinle iletişime geçelim.",
+  bandTitle: "Nakliye Teklifi Alın",
   bandText:
-    "Şehir içi ve şehirler arası ticari yük, paletli ürün ve ekipman için talep bırakın. RahaTaşı taşıma yapmaz; ilgili yetkili işletmeye yönlendirir.",
-  bandCta: "Ücretsiz Teklif Al",
+    "Nereden nereye gidecek? Ne taşıyacaksınız? Yük bilgilerinizi gönderin, nakliye teklifi için sizinle iletişime geçelim.",
+  bandCta: "Teklif Al",
 } as const;

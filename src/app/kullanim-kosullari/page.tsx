@@ -1,4 +1,4 @@
-import { company } from "@/lib/company";
+import { company, platformCopy } from "@/lib/company";
 import { Section } from "@/components/ui/Section";
 import type { Metadata } from "next";
 
@@ -14,8 +14,8 @@ export default function TermsPage() {
       <article className="mx-auto max-w-3xl space-y-4 text-sm leading-7 text-muted">
         <h1 className="text-3xl font-bold text-navy">Kullanım koşulları</h1>
         <p>
-          Bu site, {company.companyName} tarafından ticari yük talebi toplamak ve ilgili yetkili işletmeye yönlendirmek
-          için sunulur. {company.companyName} taşıma hizmeti vermez; taşıma organizatörü değildir.
+          {platformCopy.legalRole} Site, ticari yük taleplerinin alınması ve nakliye sürecinin başlatılması amacıyla
+          kullanılır.
         </p>
         <p>
           Rota sayfalarındaki mesafe, süre ve güzergâh bilgileri yaklaşıktır; rota ve trafik koşullarına göre

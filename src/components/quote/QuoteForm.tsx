@@ -51,7 +51,7 @@ export function QuoteForm({
   routeSlug = "",
   heading,
   lead,
-  submitLabel = "Ücretsiz Teklif Al",
+  submitLabel = "Teklif Al",
 }: Props) {
   const startedAt = useRef(Date.now());
   const startedTracked = useRef(false);

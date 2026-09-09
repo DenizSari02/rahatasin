@@ -63,12 +63,12 @@ export function QuoteRequestView({
           </p>
           <p className="mt-6 max-w-xl text-base leading-7 text-white/82">
             {samePlace
-              ? `${fromName} içinde ticari yük, paletli ürün ve ekipman talebinizi paylaşın; ilgili yetkili işletmeye yönlendirilir.`
-              : `${fromName}’dan ${toName}’a ticari yük talebinizi paylaşın; ilgili yetkili işletmeye yönlendirilir.`}
+              ? `${fromName} içinde ticari yük, paletli ürün ve ekipman için yük bilgilerinizi paylaşın, taşıma süreci için iletişime geçelim.`
+              : `${fromName}’dan ${toName}’a ticari yükleriniz için yük bilgilerinizi paylaşın, taşıma süreci için iletişime geçelim.`}
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
             <ButtonLink href="#teklif-form" variant="primary">
-              Ücretsiz Teklif Al
+              Teklif Al
             </ButtonLink>
             {whatsapp ? (
               <TrackedCta href={whatsapp} event="whatsapp_click" className="border-b border-white/40 pb-1 text-sm font-semibold text-white" external>
@@ -102,13 +102,13 @@ export function QuoteRequestView({
           <article>
             <h2 className="text-lg font-semibold text-navy">Fiyat nasıl çıkar</h2>
             <p className="mt-3 text-sm leading-7 text-muted">
-              Sabit tarife yayınlanmaz. Rota, yük hacmi ve tarih bilgisi yetkili işletmeye iletilir.
+              Sabit tarife yayınlanmaz. Rota, yük hacmi ve tarihe göre nakliye teklifi çıkar.
             </p>
           </article>
           <article>
             <h2 className="text-lg font-semibold text-navy">Araç bilgisi</h2>
             <p className="mt-3 text-sm leading-7 text-muted">
-              Kamyon ve kamyonet tercihi formda belirtilebilir. Seçimi RahaTaşı yapmaz.
+              Kamyon ve kamyonet tercihi formda belirtilebilir; yük hacmine göre netleşir.
             </p>
           </article>
           <article>
@@ -129,8 +129,8 @@ export function QuoteRequestView({
             <h2 className="editorial-title text-3xl text-navy">Rotanıza uygun taşıma</h2>
             <p className="mt-4 text-sm leading-7 text-muted">
               {samePlace
-                ? `${fromName} içinde komple ve parsiyel talep bilgisi yeterlidir. Araç seçimini RahaTaşı yapmaz.`
-                : `${fromName} çıkışlı ${toName} varışlı komple ve parsiyel talep bilgisi yeterlidir. Araç seçimini RahaTaşı yapmaz.`}
+                ? `${fromName} içinde komple ve parsiyel yükleriniz için uygun taşıma seçenekleri konuşulur.`
+                : `${fromName} çıkışlı ${toName} varışlı komple ve parsiyel yükleriniz için uygun taşıma seçenekleri konuşulur.`}
             </p>
           </div>
         </div>
@@ -142,19 +142,19 @@ export function QuoteRequestView({
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">Teklif</p>
             <h2 className="editorial-title mt-3 text-3xl text-navy">{h1}</h2>
             <p className="mt-4 text-sm leading-7 text-muted">
-              Yük, tarih ve iletişim bilgisiyle talebinizi iletin; ilgili yetkili işletmeye yönlendirilir.
+              Yük, tarih ve iletişim bilgisiyle nakliye teklifi alın.
             </p>
           </div>
-          <QuoteForm options={options} defaultFrom={origin.id} defaultTo={destination.id} submitLabel="Ücretsiz Teklif Al" />
+          <QuoteForm options={options} defaultFrom={origin.id} defaultTo={destination.id} submitLabel="Teklif Al" />
         </div>
       </Section>
 
       <Section className="bg-navy text-white">
-        <h2 className="editorial-title text-3xl sm:text-5xl">Yük talebinizi iletin</h2>
-        <p className="mt-4 max-w-xl text-white/75">Talebiniz ilgili yetkili işletmeye yönlendirilir.</p>
+        <h2 className="editorial-title text-3xl sm:text-5xl">Yükünüz için talep oluşturun</h2>
+        <p className="mt-4 max-w-xl text-white/75">Nakliye detayları için sizinle iletişime geçelim.</p>
         <div className="mt-8 flex flex-wrap items-center gap-6">
           <ButtonLink href="#teklif-form" variant="primary">
-            Ücretsiz Teklif Al
+            Teklif Al
           </ButtonLink>
           {whatsapp ? (
             <TrackedCta href={whatsapp} event="whatsapp_click" className="text-sm font-semibold text-white/80" external>

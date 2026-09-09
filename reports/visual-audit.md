@@ -1,6 +1,6 @@
 # Visual audit
 
-Oluşturulma: 2026-09-09T06:42:35.737Z
+Oluşturulma: 2026-09-09T08:16:48.561Z
 
 ## Özet
 
@@ -44,7 +44,7 @@ Oluşturulma: 2026-09-09T06:42:35.737Z
 - Slug: `/izmir-bodrum-nakliyat`
 - Mood: Ege–Ege ilçe ticari nakliyat
 - Hero kaynağı: district (`/images/districts/bodrum.webp`)
-- Hero lead: İzmir’den Bodrum’a ticari yük, paletli ürün ve işletme ekipmanı talebinizi iletin; ilgili yetkili işletmeye yönlendirilir.
+- Hero lead: İzmir’den Bodrum’a ticari yük, paletli ürün ve işletme ekipmanı nakliyesi için yük bilgilerinizi paylaşın, taşıma süreci için iletişime geçelim.
 - Split: İzmir’den Bodrum’a ticari yük taşıma
 - İçgörü: İzmir–Bodrum yük taşımasında bilmeniz gerekenler
 - Section sırası: Premium hero (hafif overlay, editorial H1, 1 badge, CTA hiyerarşisi) → Minimal route strip (spine + mesafe / süre) → Sticky section nav (Rota / Hizmetler / Fiyatlandırma / SSS / Teklif Al) → Bu rota için nakliye editorial intro → Büyük fotoğraf + şehir bilgisi → Hizmet seçenekleri → Dönüş aracı dark section → Fiyat faktörleri → Varış / teslim bölgeleri → Teklif formu → SSS → İlgili rotalar → Final CTA
@@ -64,7 +64,7 @@ Oluşturulma: 2026-09-09T06:42:35.737Z
 - Slug: `/istanbul-izmir-nakliyat`
 - Mood: Marmara–Ege ticari nakliyat
 - Hero kaynağı: city (`/images/cities/izmir.webp`)
-- Hero lead: İstanbul’dan İzmir’e ticari yük ve parsiyel nakliye talebinizi iletin; ilgili yetkili işletmeye yönlendirilir.
+- Hero lead: İstanbul’dan İzmir’e ticari yük ve parsiyel nakliye için yük bilgilerinizi paylaşın, taşıma süreci için iletişime geçelim.
 - Split: İstanbul’dan İzmir’e ticari yük taşıma
 - İçgörü: İstanbul–İzmir yük taşımasında bilmeniz gerekenler
 - Section sırası: Premium hero (hafif overlay, editorial H1, 1 badge, CTA hiyerarşisi) → Minimal route strip (spine + mesafe / süre) → Sticky section nav (Rota / Hizmetler / Fiyatlandırma / SSS / Teklif Al) → Bu rota için nakliye editorial intro → Büyük fotoğraf + şehir bilgisi → Hizmet seçenekleri → Dönüş aracı dark section → Fiyat faktörleri → Varış / teslim bölgeleri → Teklif formu → SSS → İlgili rotalar → Final CTA

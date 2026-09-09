@@ -89,7 +89,7 @@ export function HubPageView({ hub, content, options, catalogSlugs, district }: P
           </p>
           <div className="hero-stagger mt-10" style={{ ["--d" as string]: "0.28s" }}>
             <ButtonLink href="#teklif" variant="primary">
-              Ücretsiz Teklif Al
+              Teklif Al
             </ButtonLink>
           </div>
         </div>
@@ -227,10 +227,10 @@ export function HubPageView({ hub, content, options, catalogSlugs, district }: P
           <div>
             <h2 className="editorial-title text-3xl text-navy">{scopeName} nakliyat teklifi alın</h2>
             <p className="mt-4 text-sm leading-7 text-muted">
-              Yük, adres ve tarih bilgisiyle talebinizi iletin. Talebiniz ilgili yetkili işletmeye yönlendirilir.
+              Yük, adres ve tarih bilgisiyle talebinizi iletin. Nakliye detayları için sizinle iletişime geçelim.
             </p>
           </div>
-          <QuoteForm options={options} defaultFrom={originId} submitLabel="Ücretsiz Teklif Al" />
+          <QuoteForm options={options} defaultFrom={originId} submitLabel="Teklif Al" />
         </div>
       </Section>
     </>

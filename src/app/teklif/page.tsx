@@ -23,8 +23,8 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
     return {
       title: { absolute: title },
       description: same
-        ? `${from} içinde ticari yük talebinizi iletin; ilgili yetkili işletmeye yönlendirilir.`
-        : `${from} çıkışlı ${to} varışlı ticari yük talebinizi iletin; ilgili yetkili işletmeye yönlendirilir.`,
+        ? `${from} içinde ticari yükleriniz için nakliye teklifi alın.`
+        : `${from} çıkışlı ${to} varışlı ticari yükleriniz için nakliye teklifi alın.`,
       alternates: { canonical: "/teklif" },
       robots: { index: false, follow: true },
     };
@@ -32,7 +32,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   return {
     title: brandedTitle("Nakliye Teklifi Alın"),
     description:
-      "Nereden, nereye ve yük bilgilerinizle ticari yük talebi bırakın. RahaTaşı taşıma yapmaz; ilgili yetkili işletmeye yönlendirir.",
+      "Nereden, nereye ve yük bilgilerinizle nakliye teklifi alın. Şehir içi ve şehirler arası ticari yük talebi bırakabilirsiniz.",
     alternates: { canonical: "/teklif" },
     robots: { index: true, follow: true },
   };

@@ -45,14 +45,14 @@ export function Hero({
             className="hero-stagger text-[1.85rem] font-bold leading-[1.12] sm:text-5xl lg:text-6xl"
             style={{ ["--d" as string]: "0.12s" }}
           >
-            Ticari Yük Talebinizi İletin.
+            Ticari Yükünüz İçin Nakliye Çözümü
           </h1>
           <p
             className="hero-stagger mt-3 max-w-xl text-sm leading-6 text-white/85 sm:mt-5 sm:text-lg sm:leading-7"
             style={{ ["--d" as string]: "0.2s" }}
           >
-            Şehir içi ve şehirler arası ticari yük bilgilerinizi paylaşın. RahaTaşı taşıma yapmaz; talebinizi ilgili
-            yetkili işletmeye yönlendirir.
+            Yükün nereden alınacağını, nereye gideceğini ve yük detaylarını paylaşın. Nakliye teklifi için sizinle
+            iletişime geçelim.
           </p>
           <div className="hero-stagger mt-5 hidden flex-wrap items-center gap-x-6 gap-y-3 sm:mt-8 sm:flex" style={{ ["--d" as string]: "0.28s" }}>
             <ButtonLink href="/teklif" variant="primary">

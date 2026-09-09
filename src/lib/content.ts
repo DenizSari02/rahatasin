@@ -115,12 +115,12 @@ function moodLabelFor(origin: Location, dest: Location, haul: HaulBand): string 
 
 function heroLeadFor(fromName: string, toName: string, dest: Location, haul: HaulBand): string {
   if (dest.economy.includes("turizm") && haul !== "long") {
-    return `${den(fromName)} ${aTo(toName)} ticari yük, paletli ürün ve işletme ekipmanı talebinizi iletin; ilgili yetkili işletmeye yönlendirilir.`;
+    return `${den(fromName)} ${aTo(toName)} ticari yük, paletli ürün ve işletme ekipmanı nakliyesi için yük bilgilerinizi paylaşın, taşıma süreci için iletişime geçelim.`;
   }
   if (haul === "long" || dest.region === "Doğu Anadolu") {
     return `${fromName}–${toName} şehirler arası ticari nakliyatta araç tipi ve teslim planı yükünüze göre netleşir.`;
   }
-  return `${den(fromName)} ${aTo(toName)} ticari yük ve parsiyel nakliye talebinizi iletin; ilgili yetkili işletmeye yönlendirilir.`;
+  return `${den(fromName)} ${aTo(toName)} ticari yük ve parsiyel nakliye için yük bilgilerinizi paylaşın, taşıma süreci için iletişime geçelim.`;
 }
 
 function headingsFor(
@@ -397,14 +397,14 @@ export function buildRouteContent(route: RouteRecord): RouteContent {
     insightPoints: insightPointsFor(origin, dest, km, highway, haul),
     splitTitle,
     splitLead,
-    splitCta: "Ücretsiz Teklif Al",
+    splitCta: "Teklif Al",
     priceIntro: `Bu sayfada kesin veya sabit bir tarife yayınlanmaz. ${route.from.name} ${route.to.name} nakliyat fiyatları aşağıdaki unsurlara göre çıkar.`,
     priceCta: "Rotanıza Özel Teklif Al",
     formTitle: `${route.from.name} ${route.to.name} Nakliyat Teklifinizi Alın`,
-    formLead: "Yük türü, miktar ve yükleme tarihinizi paylaşın; talebiniz ilgili yetkili işletmeye iletilir.",
+    formLead: "Yük türü, miktar ve yükleme tarihinizi paylaşın; nakliye detayları için sizinle iletişime geçelim.",
     finalTitle: `${route.from.name} → ${route.to.name} yükünüz için teklif alın`,
     finalLead:
-      "Yükünüzün türünü, tarihini ve taşıma detaylarını iletin. Talebiniz ilgili yetkili işletmeye yönlendirilir.",
+      "Yükünüzün türünü, tarihini ve taşıma detaylarını iletin. Nakliye detayları için sizinle iletişime geçelim.",
     priceFactors,
     process,
     faqs,
@@ -436,14 +436,14 @@ export function buildRouteContent(route: RouteRecord): RouteContent {
 
 export const homeFaqs: FaqItem[] = [
   {
-    question: "RahaTaşı taşıma yapıyor mu?",
-    answer:
-      "Hayır. RahaTaşı ticari yük taleplerini toplayan ve ilgili yetkili işletmeye yönlendiren bir platformdur. Taşıma hizmeti vermez; taşıma organizatörü değildir.",
-  },
-  {
     question: "Nakliye fiyatı nasıl belirlenir?",
     answer:
       "Fiyat; rota, yük türü, yaklaşık ağırlık/miktar, araç ihtiyacı, yükleme şekli ve tarihe göre çıkar. Bu sitede sabit tarife yayınlanmaz.",
+  },
+  {
+    question: "Hangi araç yüküm için uygun?",
+    answer:
+      "Araç tipi hacme, ağırlığa ve teslim adresine göre netleşir. Formda kamyonet, kamyon veya tır tercihinizi belirtebilirsiniz.",
   },
   {
     question: "Parsiyel yük nedir?",
@@ -456,24 +456,19 @@ export const homeFaqs: FaqItem[] = [
       "Komple yük, işletme yükünün uygun araçla tek sevkiyat olarak planlanmasıdır. Hacim tam aracı doldurduğunda öne çıkar.",
   },
   {
-    question: "Yüküm için hangi araç gerekir?",
+    question: "Şehirler arası yük için nasıl teklif alırım?",
     answer:
-      "Araç tipi hacme, ağırlığa ve teslim adresine göre yetkili işletme tarafından değerlendirilir. Formda tercihinizi belirtebilir veya boş bırakabilirsiniz; seçimi RahaTaşı yapmaz.",
+      "Formdan il/ilçe, yük türü ve tarih bilgisi bırakın. WhatsApp üzerinden de aynı bilgileri iletebilirsiniz; nakliye detayları için sizinle iletişime geçilir.",
   },
   {
-    question: "Paletli yük taşıması yapılabilir mi?",
+    question: "Paletli yük gönderebilir miyim?",
     answer:
       "Paletli ticari ürün ve malzeme talepleri alınır. Palet sayısı, ölçü ve yükleme şekli (rampa/forklift) teklifi etkiler.",
   },
   {
-    question: "Şehirler arası yük için nasıl teklif alabilirim?",
-    answer:
-      "Formdan il/ilçe, yük türü ve tarih bilgisi bırakın. Talebiniz ilgili yetkili işletmeye yönlendirilir. WhatsApp üzerinden de aynı bilgileri iletebilirsiniz.",
-  },
-  {
     question: "Yük ağırlığını bilmiyorsam ne yapmalıyım?",
     answer:
-      "Yaklaşık palet, koli veya adet bilgisi yeterlidir. Kesin kilo yoksa tahmini aralık yazın; yetkili işletme buna göre değerlendirir.",
+      "Yaklaşık palet, koli veya adet bilgisi yeterlidir. Kesin kilo yoksa tahmini aralık yazın; teklif buna göre netleştirilir.",
   },
   {
     question: "Tek seferlik yük için teklif alabilir miyim?",
@@ -483,6 +478,6 @@ export const homeFaqs: FaqItem[] = [
   {
     question: "Düzenli sevkiyatlar için talep oluşturabilir miyim?",
     answer:
-      "Evet. Açıklama alanına sıklığı belirtin. Her hat için ayrı sabit tarife vaadi yoktur; yetkili işletme ihtiyacı değerlendirir.",
+      "Evet. Açıklama alanına sıklığı belirtin. Her hat için ayrı sabit tarife vaadi yoktur.",
   },
 ];

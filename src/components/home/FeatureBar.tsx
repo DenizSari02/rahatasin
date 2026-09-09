@@ -1,10 +1,10 @@
 import { Reveal } from "@/components/motion/Reveal";
 
 const items = [
-  { title: "Ücretsiz talep iletin", text: "Rotanızı ve yük bilginizi paylaşın; talep yetkili işletmeye yönlendirilir." },
-  { title: "Teklif odaklı süreç", text: "Form veya WhatsApp ile aynı gün dönüş hedeflenir." },
-  { title: "Yük bilgisi yeterlidir", text: "Kamyonet veya kamyon tercihi formda belirtilebilir; seçimi RahaTaşı yapmaz." },
-  { title: "Türkiye geneli ticari talep", text: "Şehir içi ve şehirler arası yük talepleri alınır." },
+  { title: "Yük bilgilerinizi paylaşın", text: "Nereden alınacak, nereye gidecek? Yük detaylarını gönderin." },
+  { title: "Nakliye teklifi alın", text: "Yük bilgilerinizi gönderin, fiyat ve taşıma detayları için sizinle iletişime geçelim." },
+  { title: "Yüke uygun araç", text: "Kamyonet, kamyon veya tır ihtiyacı yükünüze göre belirlenir." },
+  { title: "Türkiye geneli nakliye", text: "Şehir içi ve şehirler arası yükleriniz için teklif isteyebilirsiniz." },
 ];
 
 export function FeatureBar() {

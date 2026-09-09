@@ -54,7 +54,7 @@ export function buildHubContent(hub: CityHubRecord): CityHubContent {
   ].join(" ");
 
   const leadVariants = [
-    `${city.name}’den Türkiye’nin farklı noktalarına göndereceğiniz ticari yükler için yük bilgilerinizi paylaşın; talebiniz ilgili yetkili işletmeye yönlendirilir.`,
+    `${city.name}’den Türkiye’nin farklı noktalarına göndereceğiniz ticari yükler için yük bilgilerinizi paylaşın, nakliye teklifi alın.`,
     `${city.name} çıkışlı veya varışlı şehir içi ve şehirler arası ticari yük taşımacılığı için rota ve yük detaylarınızı iletin.`,
     `${city.name} ticari nakliyat: komple, parsiyel ve paletli yük ihtiyaçlarınızı bu sayfadan talep edin.`,
   ];
@@ -106,11 +106,11 @@ export function buildHubContent(hub: CityHubRecord): CityHubContent {
       },
       {
         question: `${city.name}’e kamyon veya kamyonet gider mi?`,
-        answer: `Araç tipi yük hacmi ve teslim adresine göre yetkili işletme tarafından değerlendirilir. Dar sokak veya mağaza tesliminde kamyonet; komple yükte kamyon öne çıkar.`,
+        answer: `Araç tipi yük hacmi ve teslim adresine göre netleşir. Dar sokak veya mağaza tesliminde kamyonet; komple yükte kamyon öne çıkar.`,
       },
       {
         question: `${city.name} nakliyat için nasıl teklif alırım?`,
-        answer: `Bu sayfadaki varış seçicisinden veya formdan yük, tarih ve adres bilgisi bırakın. Talebiniz ilgili yetkili işletmeye yönlendirilir; sabit tarife yoktur.`,
+        answer: `Bu sayfadaki varış seçicisinden veya formdan yük, tarih ve adres bilgisi bırakın. Nakliye detayları için sizinle iletişime geçilir; sabit tarife yoktur.`,
       },
     ],
   };
@@ -128,7 +128,7 @@ export function buildDistrictHubContent(hub: CityHubRecord, districtName: string
   const leadVariants = [
     `${districtName}, ${provinceName} içindeki işletmelerin ticari ürün, ekipman, paletli yük ve diğer nakliye ihtiyaçları için teklif alın.`,
     `${districtName} çıkışlı ve varışlı ticari yük taşımacılığı: şehir içi, ilçeler arası ve şehirler arası sevkiyat taleplerinizi paylaşın.`,
-    `${districtName} nakliyat sayfasında ${provinceName} işletmeleri paletli ürün, koli ve ekipman taleplerini ilgili yetkili işletmeye iletebilir.`,
+    `${districtName} nakliyat sayfasında ${provinceName} işletmeleri paletli ürün, koli ve ekipman taşıması için nakliye teklifi alabilir.`,
   ];
 
   const summaryVariants = [
@@ -186,11 +186,11 @@ export function buildDistrictHubContent(hub: CityHubRecord, districtName: string
       },
       {
         question: `${districtName}’e kamyon veya kamyonet gider mi?`,
-        answer: `Araç tipi yük hacmine ve ${districtName} teslim adresine göre yetkili işletme tarafından değerlendirilir. Dar sokak veya mağaza tesliminde kamyonet öne çıkabilir.`,
+        answer: `Araç tipi yük hacmine ve ${districtName} teslim adresine göre netleşir. Dar sokak veya mağaza tesliminde kamyonet öne çıkabilir.`,
       },
       {
         question: `${districtName} nakliyat için nasıl teklif alırım?`,
-        answer: `Bu sayfadaki formdan yük, tarih ve iletişim bilgisi bırakın. Talebiniz ilgili yetkili işletmeye yönlendirilir; sabit tarife yoktur.`,
+        answer: `Bu sayfadaki formdan yük, tarih ve iletişim bilgisi bırakın. Nakliye detayları için sizinle iletişime geçilir; sabit tarife yoktur.`,
       },
     ],
   };

@@ -14,7 +14,7 @@ export function PopularRoutes() {
       <SectionHeading
         eyebrow="Popüler rotalar"
         title="En çok aranan nakliyat hatları"
-        description="İstanbul, Ankara, İzmir ve sık aranan ticari nakliyat hatları. Rota sayfasında mesafe, süreç ve teklif formu bulunur."
+        description="İstanbul, Ankara, İzmir ve sık kullanılan hatlarda ticari yük nakliyesi için teklif isteyebilirsiniz."
       />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {routes.map((route) => {

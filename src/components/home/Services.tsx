@@ -4,38 +4,38 @@ import { SERVICE_IMAGES } from "@/lib/media";
 
 const services = [
   {
-    title: "Komple yük taşıma",
-    text: "Bir işletmenin yükünün uygun araçla tek sevkiyat olarak taşınması talebi.",
+    title: "Komple Yük Taşıma",
+    text: "Aracın tamamını kullanacak yükleriniz için.",
     image: SERVICE_IMAGES.komple,
     alt: "Komple ticari yük nakliyesi",
   },
   {
-    title: "Parsiyel yük taşıma",
-    text: "Tam araç gerektirmeyen ticari yükler için parsiyel taşıma talebi.",
+    title: "Parsiyel Yük Taşıma",
+    text: "Aracın tamamını doldurmayan yükleriniz için.",
     image: SERVICE_IMAGES.parsiyel,
     alt: "Parsiyel ticari yük taşıma",
   },
   {
-    title: "Paletli yük taşıma",
-    text: "Paletli ticari ürün ve malzemeler için şehir içi / şehirler arası talep.",
+    title: "Paletli Yük Taşıma",
+    text: "Paletli ürün, hammadde ve ticari malzemeler için.",
     image: SERVICE_IMAGES.vehicles,
     alt: "Paletli ticari yük ve kamyon",
   },
   {
-    title: "Makine ve ekipman taşıma",
-    text: "İşletme ekipmanları, makineler ve ticari ekipmanlar için nakliye talebi.",
+    title: "Makine ve Ekipman Taşıma",
+    text: "Makine, ekipman ve işletme malzemeleriniz için.",
     image: SERVICE_IMAGES.intercity,
     alt: "Makine ve ekipman nakliyesi",
   },
   {
-    title: "Ticari ürün taşıma",
-    text: "Üretici, toptancı, mağaza ve diğer işletmelerin ürün sevkiyat talepleri.",
+    title: "Ticari Ürün Taşıma",
+    text: "Ürün, koli ve işletme sevkiyatlarınız için.",
     image: SERVICE_IMAGES.komple,
     alt: "Ticari ürün sevkiyatı",
   },
   {
-    title: "Kamyon / kamyonet bilgisi",
-    text: "Formda araç tercihi belirtilebilir. Kesin araç tipi yetkili işletme tarafından değerlendirilir.",
+    title: "Kamyon / Kamyonet Nakliye",
+    text: "Yükün hacmine göre kamyonet, kamyon veya tır seçenekleri.",
     image: SERVICE_IMAGES.vehicles,
     alt: "Kamyon ve kamyonet nakliye",
   },
@@ -45,9 +45,9 @@ export function Services() {
   return (
     <Section id="hizmetler">
       <SectionHeading
-        eyebrow="Talep türleri"
-        title="Hangi ticari yük talepleri alınır?"
-        description="Komple, parsiyel ve paletli yük bilgilerinizi paylaşın. RahaTaşı taşıma yapmaz; talebi ilgili yetkili işletmeye yönlendirir."
+        eyebrow="Hizmetler"
+        title="Ticari yük nakliye seçenekleri"
+        description="Paletten komple araçlık yüke kadar farklı ticari yükleriniz için teklif isteyebilirsiniz."
       />
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {services.map((item) => (
