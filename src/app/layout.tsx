@@ -29,13 +29,13 @@ export const metadata: Metadata = {
     locale: siteConfig.locale,
     type: "website",
     url: siteConfig.url,
-    images: [{ url: "/images/home-hero.webp", alt: "Evden eve nakliyat", width: 1200, height: 800 }],
+    images: [{ url: "/images/fallback-truck.webp", alt: "Ticari yük nakliyesi", width: 1200, height: 800 }],
   },
   twitter: {
     card: "summary_large_image",
     title: siteConfig.defaultTitle,
     description: siteConfig.defaultDescription,
-    images: ["/images/home-hero.webp"],
+      images: ["/images/fallback-truck.webp"],
   },
 };
 

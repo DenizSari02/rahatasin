@@ -36,7 +36,7 @@ export function MobileCtaBar() {
           href="/teklif"
           className="rounded-lg bg-accent py-3 text-center text-xs font-bold uppercase tracking-wide text-navy"
         >
-          Fiyat Al
+          Teklif Al
         </Link>
       </div>
     </div>

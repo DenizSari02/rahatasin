@@ -84,7 +84,7 @@ export async function POST(request: Request) {
     logQuoteEvent("quote_honeypot_blocked");
     return NextResponse.json({
       ok: true,
-      message: "Talebiniz alındı. En kısa sürede sizinle iletişime geçeceğiz.",
+      message: "Talebiniz alındı. İlgili yetkili işletmeye yönlendirilecektir.",
     });
   }
 
@@ -127,6 +127,6 @@ export async function POST(request: Request) {
 
   return NextResponse.json({
     ok: true,
-    message: "Talebiniz alındı. En kısa sürede sizinle iletişime geçeceğiz.",
+    message: "Talebiniz alındı. İlgili yetkili işletmeye yönlendirilecektir.",
   });
 }

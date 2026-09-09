@@ -7,9 +7,9 @@ export const mainNav = [
 ] as const;
 
 export const footerServices = [
-  { href: "/#hizmetler", label: "Evden eve nakliyat" },
-  { href: "/#hizmetler", label: "Şehir içi nakliyat" },
+  { href: "/#hizmetler", label: "Komple yük taşıma" },
+  { href: "/#hizmetler", label: "Parsiyel yük taşıma" },
+  { href: "/#hizmetler", label: "Paletli yük taşıma" },
   { href: "/#hizmetler", label: "Şehirler arası nakliyat" },
-  { href: "/#hizmetler", label: "Parça eşya taşıma" },
-  { href: "/teklif", label: "Fiyat teklifi" },
+  { href: "/teklif", label: "Nakliye teklifi" },
 ] as const;

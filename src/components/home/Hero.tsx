@@ -24,7 +24,7 @@ export function Hero({
         <div className="hero-parallax-layer absolute inset-0">
           <CoverImage
             src={HOME_HERO_IMAGE}
-            alt="Şehirler arası evden eve nakliyat"
+            alt="Ticari yük nakliyesi ve lojistik operasyon"
             priority
             sizes="100vw"
             motion="hero"
@@ -45,15 +45,14 @@ export function Hero({
             className="hero-stagger text-[1.85rem] font-bold leading-[1.12] sm:text-5xl lg:text-6xl"
             style={{ ["--d" as string]: "0.12s" }}
           >
-            Türkiye’nin Her Noktasında{" "}
-            <span className="text-accent">Nakliyat</span>
+            Ticari Yük Talebinizi İletin.
           </h1>
           <p
             className="hero-stagger mt-3 max-w-xl text-sm leading-6 text-white/85 sm:mt-5 sm:text-lg sm:leading-7"
             style={{ ["--d" as string]: "0.2s" }}
           >
-            Şehir içi ve şehirler arası evden eve nakliyat, parça eşya ve öğrenci eşyası taşıma. Ücretsiz fiyat teklifi
-            alın.
+            Şehir içi ve şehirler arası ticari yük bilgilerinizi paylaşın. RahaTaşı taşıma yapmaz; talebinizi ilgili
+            yetkili işletmeye yönlendirir.
           </p>
           <div className="hero-stagger mt-5 hidden flex-wrap items-center gap-x-6 gap-y-3 sm:mt-8 sm:flex" style={{ ["--d" as string]: "0.28s" }}>
             <ButtonLink href="/teklif" variant="primary">
@@ -66,7 +65,7 @@ export function Hero({
                 className="border-b border-white/40 pb-1 text-sm font-semibold text-white"
                 external
               >
-                WhatsApp
+                {homeMarketing.whatsappCta}
               </TrackedCta>
             ) : null}
             {phone ? (

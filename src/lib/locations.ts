@@ -89,7 +89,7 @@ export const izmirDistricts: IzmirDistrict[] = [
       "Karşıyaka, İzmir’in kuzey yakasında konut, ofis ve perakende teslimatlarının yoğun olduğu ilçedir. Körfez hattı ve kuzey çıkışları için pratik bir yükleme bölgesidir.",
     character: "konut",
     loadingNote:
-      "Karşıyaka’da apartman ve plaza teslimleri; dar sokaklarda kamyonet tercih edilir.",
+      "Karşıyaka’da plaza ve ticari teslimler; dar sokaklarda kamyonet tercih edilir.",
     routeEndpoint: false,
     indexable: false,
   },
@@ -110,10 +110,10 @@ export const izmirDistricts: IzmirDistrict[] = [
     name: "Buca",
     province: "izmir",
     description:
-      "Buca, konut yoğunluğu yüksek bir ilçedir. Ev eşyası, öğrenci taşımaları ve mahalle esnafı sevkiyatı sık görülür.",
+      "Buca, konut ve ticaret yoğunluğu yüksek bir ilçedir. Esnaf sevkiyatı, koli ve paletli ticari yük sık görülür.",
     character: "konut",
     loadingNote:
-      "Buca’da site ve apartman yüklemelerinde asansör ve park izni önceden netleştirilir.",
+      "Buca’da depo ve ticari yüklemelerde rampa ve park izni önceden netleştirilir.",
     routeEndpoint: false,
     indexable: false,
   },
@@ -284,7 +284,7 @@ const cities: Location[] = [
     distanceFromIzmirKm: 1550,
     highway: "İzmir–Ankara–Erzurum–Ağrı doğu koridoru",
     economy: ["tarim", "ticaret", "enerji"],
-    cargoTypes: ["gıda", "yakıt dışı ticari yük", "ev eşyası", "yem"],
+    cargoTypes: ["gıda", "yakıt dışı ticari yük", "ticari ürün", "yem"],
     arrivalNotes:
       "Doğubayazıt ve merkez teslimlerinde kış lastiği ve gündüz sürüş penceresi önerilir.",
   },
@@ -294,7 +294,7 @@ const cities: Location[] = [
     plateCode: "05",
     region: "Karadeniz",
     description:
-      "Amasya, tarım ve gıda üretimiyle öne çıkan bir Karadeniz ilidir. İzmir’den gelen parsiyel hatlarda elma, gıda ve ev eşyası taşınır.",
+      "Amasya, tarım ve gıda üretimiyle öne çıkan bir Karadeniz ilidir. İzmir’den gelen parsiyel hatlarda elma, gıda ve ticari ürün taşınır.",
     popularDistricts: ["Merkez", "Merzifon", "Suluova"],
     type: "city",
     routeEndpoint: true,
@@ -302,7 +302,7 @@ const cities: Location[] = [
     distanceFromIzmirKm: 950,
     highway: "İzmir–Ankara–Çorum–Amasya karayolu",
     economy: ["tarim", "ticaret"],
-    cargoTypes: ["meyve", "gıda", "ev eşyası"],
+    cargoTypes: ["meyve", "gıda", "ticari ürün"],
     arrivalNotes:
       "Merzifon OSB ve merkez depo teslimi; tarihi çarşı çevresinde küçük araç aktarması gerekir.",
   },
@@ -320,7 +320,7 @@ const cities: Location[] = [
     distanceFromIzmirKm: 580,
     highway: "İzmir–Afyon–Ankara D200/D650 ve O-4 bağlantılı başkent çıkışı",
     economy: ["ticaret", "sanayi"],
-    cargoTypes: ["ofis eşyası", "sanayi yedek parçası", "paletli ticari yük", "ev eşyası"],
+    cargoTypes: ["ofis ekipmanı", "sanayi yedek parçası", "paletli ticari yük", "ticari ürün"],
     arrivalNotes:
       "Sincan OSB rampa teslimi, Çankaya ofis taşımaları ve Yenimahalle depo indirmeleri ayrı planlanır.",
   },
@@ -374,7 +374,7 @@ const cities: Location[] = [
     distanceFromIzmirKm: 120,
     highway: "İzmir–Aydın O-31 otoyolu",
     economy: ["tarim", "turizm", "sanayi"],
-    cargoTypes: ["tarım ürünü", "tekstil", "ev eşyası", "ticari mal"],
+    cargoTypes: ["tarım ürünü", "tekstil", "ticari ürün", "ticari mal"],
     arrivalNotes:
       "Efeler ve Nazilli depo teslimi; Söke ovasında tarım sahası indirmesi yapılır.",
   },
@@ -428,7 +428,7 @@ const cities: Location[] = [
     distanceFromIzmirKm: 1350,
     highway: "İzmir–Malatya–Elazığ–Bingöl karayolu",
     economy: ["tarim", "enerji"],
-    cargoTypes: ["gıda", "inşaat malzemesi", "ev eşyası"],
+    cargoTypes: ["gıda", "inşaat malzemesi", "ticari ürün"],
     arrivalNotes:
       "Merkez teslimlerinde kış şartları ve dağ geçitleri için esnek ETA verilir.",
   },
@@ -446,7 +446,7 @@ const cities: Location[] = [
     distanceFromIzmirKm: 1500,
     highway: "İzmir–Malatya–Bitlis / Tatvan güzergâhı",
     economy: ["tarim", "ticaret"],
-    cargoTypes: ["gıda", "ev eşyası", "tarım girdisi"],
+    cargoTypes: ["gıda", "ticari ürün", "tarım girdisi"],
     arrivalNotes:
       "Tatvan sahil aksı ve merkez teslimlerinde aktarmalı dağıtım gerekebilir.",
   },
@@ -545,7 +545,7 @@ const cities: Location[] = [
     plateCode: "19",
     region: "Karadeniz",
     description:
-      "Çorum, bakır, gıda ve makine yan sanayisiyle öne çıkar. İzmir hattında paletli sanayi yükü ve ev eşyası birlikte taşınır.",
+      "Çorum, bakır, gıda ve makine yan sanayisiyle öne çıkar. İzmir hattında paletli sanayi yükü ve ticari ürün birlikte taşınır.",
     popularDistricts: ["Merkez", "Sungurlu", "Osmancık"],
     type: "city",
     routeEndpoint: true,
@@ -588,7 +588,7 @@ const cities: Location[] = [
     distanceFromIzmirKm: 1350,
     highway: "İzmir–Adana/Gaziantep–Diyarbakır Güneydoğu koridoru",
     economy: ["ticaret", "tarim", "sanayi"],
-    cargoTypes: ["gıda", "inşaat malzemesi", "tekstil", "ev eşyası"],
+    cargoTypes: ["gıda", "inşaat malzemesi", "tekstil", "ticari ürün"],
     arrivalNotes:
       "Kayapınar depo bölgesi ve Bağlar ticari teslimlerinde sabah indirme pencereleri tercih edilir.",
   },
@@ -641,7 +641,7 @@ const cities: Location[] = [
     distanceFromIzmirKm: 1250,
     highway: "İzmir–Sivas–Erzincan veya Erzurum bağlantısı",
     economy: ["tarim", "madencilik"],
-    cargoTypes: ["gıda", "bakır aksam", "ev eşyası"],
+    cargoTypes: ["gıda", "bakır aksam", "ticari ürün"],
     arrivalNotes: "Merkez teslimlerinde kış lastiği ve gündüz varış penceresi önerilir.",
   },
   {
@@ -676,7 +676,7 @@ const cities: Location[] = [
     distanceFromIzmirKm: 410,
     highway: "İzmir–Kütahya–Eskişehir D650",
     economy: ["sanayi", "ticaret"],
-    cargoTypes: ["makine", "gıda", "öğrenci/ev eşyası"],
+    cargoTypes: ["makine", "gıda", "e-ticaret koli"],
     arrivalNotes:
       "Tepebaşı OSB rampa teslimi ve Odunpazarı konut teslimlerinde kamyonet aktarması yapılır.",
   },
@@ -712,7 +712,7 @@ const cities: Location[] = [
     distanceFromIzmirKm: 1150,
     highway: "İzmir–Ankara–Samsun–Giresun sahil yolu",
     economy: ["tarim", "ticaret"],
-    cargoTypes: ["fındık", "gıda", "ev eşyası"],
+    cargoTypes: ["fındık", "gıda", "ticari ürün"],
     arrivalNotes: "Sahil D010 üzerindeki dar kesimlerde küçük kamyon teslimi tercih edilir.",
   },
   {
@@ -746,7 +746,7 @@ const cities: Location[] = [
     distanceFromIzmirKm: 1750,
     highway: "İzmir–Diyarbakır–Van–Hakkari doğu güzergâhı",
     economy: ["ticaret", "tarim"],
-    cargoTypes: ["gıda", "inşaat malzemesi", "ev eşyası"],
+    cargoTypes: ["gıda", "inşaat malzemesi", "ticari ürün"],
     arrivalNotes:
       "Yüksekova ve merkez teslimlerinde güvenlik ve hava durumu kaynaklı esnek planlama yapılır.",
   },
@@ -782,7 +782,7 @@ const cities: Location[] = [
     distanceFromIzmirKm: 370,
     highway: "İzmir–Uşak–Isparta veya Denizli–Isparta D330",
     economy: ["tarim", "ticaret"],
-    cargoTypes: ["tarım ürünü", "gıda", "öğrenci/ev eşyası"],
+    cargoTypes: ["tarım ürünü", "gıda", "e-ticaret koli"],
     arrivalNotes: "Merkez ve Eğirdir teslimlerinde sezonluk tarım yükü için kapalı kasa tercih edilir.",
   },
   {
@@ -817,7 +817,7 @@ const cities: Location[] = [
     distanceFromIzmirKm: 480,
     highway: "İzmir–O-5 Osmangazi–Gebze / İstanbul çevre yolları",
     economy: ["ticaret", "sanayi", "liman"],
-    cargoTypes: ["ithalat paleti", "e-ticaret kargo", "sanayi parçası", "ev eşyası"],
+    cargoTypes: ["ithalat paleti", "e-ticaret kargo", "sanayi parçası", "ticari ürün"],
     arrivalNotes:
       "Anadolu yakasında Tuzla-Pendik, Avrupa yakasında Hadımköy-Esenyurt depo teslimleri ayrı slotlanır.",
   },
@@ -835,7 +835,7 @@ const cities: Location[] = [
     distanceFromIzmirKm: 0,
     highway: "O-30 çevre yolu, O-5 kuzey, O-31 güney ve D300 doğu çıkışları",
     economy: ["liman", "sanayi", "tarim", "ticaret"],
-    cargoTypes: ["ihracat yükü", "sanayi paleti", "tarım ürünü", "ev eşyası"],
+    cargoTypes: ["ihracat yükü", "sanayi paleti", "tarım ürünü", "ticari ürün"],
     arrivalNotes:
       "Aliağa liman, Kemalpaşa OSB, Gaziemir serbest bölge ve Konak ticari teslimleri bölgeye göre ayrılır.",
   },
@@ -870,7 +870,7 @@ const cities: Location[] = [
     distanceFromIzmirKm: 850,
     highway: "İzmir–Ankara–Kastamonu D765",
     economy: ["tarim", "ticaret"],
-    cargoTypes: ["orman ürünü", "gıda", "ev eşyası"],
+    cargoTypes: ["orman ürünü", "gıda", "ticari ürün"],
     arrivalNotes: "Tosya ve merkez teslimlerinde dağ yolu kış şartları kontrol edilir.",
   },
   {
@@ -1053,7 +1053,7 @@ const cities: Location[] = [
     plateCode: "48",
     region: "Ege",
     description:
-      "Muğla, Bodrum-Marmaris-Fethiye sahil turizminin il merkezidir. İzmir hattında otel, restoran ve sezonluk ev eşyası yükü öne çıkar.",
+      "Muğla, Bodrum-Marmaris-Fethiye sahil turizminin il merkezidir. İzmir hattında otel, restoran ve sezonluk ticari ürün yükü öne çıkar.",
     popularDistricts: ["Menteşe", "Bodrum", "Marmaris", "Fethiye", "Milas"],
     type: "city",
     routeEndpoint: true,
@@ -1061,7 +1061,7 @@ const cities: Location[] = [
     distanceFromIzmirKm: 230,
     highway: "İzmir–Aydın–Milas–Muğla D330",
     economy: ["turizm", "tarim", "ticaret"],
-    cargoTypes: ["otel ekipmanı", "mobilya", "gıda", "ev eşyası"],
+    cargoTypes: ["otel ekipmanı", "mobilya", "gıda", "ticari ürün"],
     arrivalNotes:
       "Menteşe merkez ve Milas havalimanı aksında yaz sezonu randevulu teslim uygulanır.",
   },
@@ -1096,7 +1096,7 @@ const cities: Location[] = [
     distanceFromIzmirKm: 780,
     highway: "İzmir–Aksaray–Nevşehir D300/D765",
     economy: ["turizm", "tarim"],
-    cargoTypes: ["otel tedariki", "gıda", "ev eşyası"],
+    cargoTypes: ["otel tedariki", "gıda", "ticari ürün"],
     arrivalNotes:
       "Ürgüp-Avanos otel teslimlerinde dar cadde nedeniyle kamyonet aktarması yapılır.",
   },
@@ -1131,7 +1131,7 @@ const cities: Location[] = [
     distanceFromIzmirKm: 1100,
     highway: "İzmir–Ankara–Samsun–Ordu D010",
     economy: ["tarim", "ticaret"],
-    cargoTypes: ["fındık", "gıda", "ev eşyası"],
+    cargoTypes: ["fındık", "gıda", "ticari ürün"],
     arrivalNotes: "Ünye-Fatsa sahil teslimlerinde dar virajlar için kamyon boyu seçilir.",
   },
   {
@@ -1216,7 +1216,7 @@ const cities: Location[] = [
     distanceFromIzmirKm: 1050,
     highway: "İzmir–Ankara–Kastamonu–Sinop",
     economy: ["turizm", "tarim"],
-    cargoTypes: ["gıda", "turizm tedariki", "ev eşyası"],
+    cargoTypes: ["gıda", "turizm tedariki", "ticari ürün"],
     arrivalNotes: "Boyabat iç kesim ve merkez sahil teslimleri ayrı güzergâhla planlanır.",
   },
   {
@@ -1225,7 +1225,7 @@ const cities: Location[] = [
     plateCode: "58",
     region: "İç Anadolu",
     description:
-      "Sivas, demiryolu kavşağı ve İç Anadolu-Doğu geçiş ilidir. İzmir’den gıda, demir-çelik yan sanayi ve ev eşyası taşınır.",
+      "Sivas, demiryolu kavşağı ve İç Anadolu-Doğu geçiş ilidir. İzmir’den gıda, demir-çelik yan sanayi ve ticari ürün taşınır.",
     popularDistricts: ["Merkez", "Şarkışla", "Yıldızeli"],
     type: "city",
     routeEndpoint: true,
@@ -1233,7 +1233,7 @@ const cities: Location[] = [
     distanceFromIzmirKm: 1000,
     highway: "İzmir–Ankara–Yozgat–Sivas veya Kayseri–Sivas",
     economy: ["sanayi", "ticaret"],
-    cargoTypes: ["demir-çelik", "gıda", "ev eşyası"],
+    cargoTypes: ["demir-çelik", "gıda", "ticari ürün"],
     arrivalNotes: "Organize sanayi rampa teslimi ve kış aylarında geçit kontrolü yapılır.",
   },
   {
@@ -1268,7 +1268,7 @@ const cities: Location[] = [
     distanceFromIzmirKm: 1000,
     highway: "İzmir–Ankara–Tokat D180",
     economy: ["tarim", "ticaret"],
-    cargoTypes: ["gıda", "tarım ürünü", "ev eşyası"],
+    cargoTypes: ["gıda", "tarım ürünü", "ticari ürün"],
     arrivalNotes: "Turhal ve Erbaa tarım teslimlerinde kapalı kasa tercih edilir.",
   },
   {
@@ -1302,7 +1302,7 @@ const cities: Location[] = [
     distanceFromIzmirKm: 1300,
     highway: "İzmir–Elazığ–Tunceli karayolu",
     economy: ["tarim", "enerji"],
-    cargoTypes: ["gıda", "inşaat malzemesi", "ev eşyası"],
+    cargoTypes: ["gıda", "inşaat malzemesi", "ticari ürün"],
     arrivalNotes: "Vadi yollarında kamyonet veya küçük kamyon aktarması gerekebilir.",
   },
   {
@@ -1354,7 +1354,7 @@ const cities: Location[] = [
     distanceFromIzmirKm: 1650,
     highway: "İzmir–Malatya–Bitlis–Van veya Güney Güneydoğu koridoru",
     economy: ["ticaret", "tarim", "turizm"],
-    cargoTypes: ["gıda", "inşaat malzemesi", "ev eşyası", "tarım ürünü"],
+    cargoTypes: ["gıda", "inşaat malzemesi", "ticari ürün", "tarım ürünü"],
     arrivalNotes:
       "İpekyolu ticaret bölgesi ve Tuşba depolarında indirme; kışın Tendürek/Bitlis geçitleri izlenir.",
   },
@@ -1423,7 +1423,7 @@ const cities: Location[] = [
     distanceFromIzmirKm: 1350,
     highway: "İzmir–Erzurum–Bayburt veya Gümüşhane bağlantısı",
     economy: ["tarim", "ticaret"],
-    cargoTypes: ["gıda", "inşaat malzemesi", "ev eşyası"],
+    cargoTypes: ["gıda", "inşaat malzemesi", "ticari ürün"],
     arrivalNotes: "Merkez teslimlerinde kış geçitleri ve gündüz varış tercih edilir.",
   },
   {
@@ -1457,7 +1457,7 @@ const cities: Location[] = [
     distanceFromIzmirKm: 650,
     highway: "İzmir–Ankara–Kırıkkale D200",
     economy: ["sanayi", "ticaret"],
-    cargoTypes: ["sanayi paleti", "metal ürün", "ev eşyası"],
+    cargoTypes: ["sanayi paleti", "metal ürün", "ticari ürün"],
     arrivalNotes: "Yahşihan OSB rampa teslimi ve merkez şehir içi aktarma planlanır.",
   },
   {
@@ -1525,7 +1525,7 @@ const cities: Location[] = [
     distanceFromIzmirKm: 1650,
     highway: "İzmir–Erzurum–Kars–Ardahan",
     economy: ["tarim", "ticaret"],
-    cargoTypes: ["yem", "gıda", "ev eşyası"],
+    cargoTypes: ["yem", "gıda", "ticari ürün"],
     arrivalNotes: "Yayla ikliminde kış lastiği ve gündüz teslim penceresi uygulanır.",
   },
   {
@@ -1559,7 +1559,7 @@ const cities: Location[] = [
     distanceFromIzmirKm: 380,
     highway: "İzmir–O-5 Osmangazi–Yalova",
     economy: ["sanayi", "turizm"],
-    cargoTypes: ["gemi aksamı", "tesis ekipmanı", "ev eşyası"],
+    cargoTypes: ["gemi aksamı", "tesis ekipmanı", "ticari ürün"],
     arrivalNotes: "Altınova tersane sahası ve termal otel teslimleri ayrı araçla yapılır.",
   },
   {
@@ -1645,7 +1645,7 @@ const extraDestinations: Location[] = [
     plateCode: "48",
     region: "Ege",
     description:
-      "Bodrum, marina, otel ve yazlık konut lojistiğinin Ege yarımada üssüdür. İzmir–Bodrum hattında sezonluk ev eşyası ve otel tedariki yoğundur.",
+      "Bodrum, marina, otel ve yazlık konut lojistiğinin Ege yarımada üssüdür. İzmir–Bodrum hattında sezonluk ticari ürün ve otel tedariki yoğundur.",
     popularDistricts: ["Merkez", "Yalıkavak", "Turgutreis", "Bitez", "Ortakent"],
     type: "district",
     parentSlug: "mugla",
@@ -1654,7 +1654,7 @@ const extraDestinations: Location[] = [
     distanceFromIzmirKm: 240,
     highway: "İzmir–Aydın–Milas–Bodrum D330",
     economy: ["turizm", "ticaret"],
-    cargoTypes: ["yazlık ev eşyası", "otel ekipmanı", "restoran tedariki", "mobilya"],
+    cargoTypes: ["sezonluk ticari ürün", "otel ekipmanı", "restoran tedariki", "mobilya"],
     arrivalNotes:
       "Merkez ve Yalıkavak’ta yazın trafik ve site izni; kamyonet veya küçük kamyon teslimi yaygındır.",
   },
@@ -1673,7 +1673,7 @@ const extraDestinations: Location[] = [
     distanceFromIzmirKm: 280,
     highway: "İzmir–Aydın–Muğla–Marmaris D400",
     economy: ["turizm", "ticaret"],
-    cargoTypes: ["otel tedariki", "yat ekipmanı", "ev eşyası"],
+    cargoTypes: ["otel tedariki", "yat ekipmanı", "ticari ürün"],
     arrivalNotes: "Dar sahil yollarında kamyonet aktarması ve marina randevusu gerekir.",
   },
   {
@@ -1691,7 +1691,7 @@ const extraDestinations: Location[] = [
     distanceFromIzmirKm: 330,
     highway: "İzmir–Aydın–Muğla–Fethiye D400",
     economy: ["turizm", "tarim"],
-    cargoTypes: ["sera ürünü", "otel tedariki", "ev eşyası"],
+    cargoTypes: ["sera ürünü", "otel tedariki", "ticari ürün"],
     arrivalNotes: "Ölüdeniz-Hisarönü dar yollarında küçük araç; merkezde kamyon indirme yapılır.",
   },
   {
@@ -1709,7 +1709,7 @@ const extraDestinations: Location[] = [
     distanceFromIzmirKm: 90,
     highway: "İzmir–Selçuk–Kuşadası D515 / O-31 bağlantısı",
     economy: ["turizm", "ticaret"],
-    cargoTypes: ["yazlık ev eşyası", "otel tedariki", "perakende mal"],
+    cargoTypes: ["sezonluk ticari ürün", "otel tedariki", "perakende mal"],
     arrivalNotes: "Liman ve site teslimlerinde yaz trafiği için sabah penceresi tercih edilir.",
   },
   {
@@ -1727,7 +1727,7 @@ const extraDestinations: Location[] = [
     distanceFromIzmirKm: 90,
     highway: "İzmir–Çeşme O-32 otoyolu",
     economy: ["turizm", "ticaret"],
-    cargoTypes: ["yazlık ev eşyası", "restoran tedariki", "mobilya"],
+    cargoTypes: ["sezonluk ticari ürün", "restoran tedariki", "mobilya"],
     arrivalNotes: "Alaçatı taş sokaklarda kamyonet zorunlu olabilir; O-32 üzerinden hızlı çıkış yapılır.",
   },
   {
@@ -1763,7 +1763,7 @@ const extraDestinations: Location[] = [
     distanceFromIzmirKm: 160,
     highway: "İzmir–Söke–Didim D525",
     economy: ["turizm", "ticaret"],
-    cargoTypes: ["yazlık ev eşyası", "inşaat malzemesi", "mobilya"],
+    cargoTypes: ["sezonluk ticari ürün", "inşaat malzemesi", "mobilya"],
     arrivalNotes: "Altınkum site teslimlerinde yazın sabah saati ve kamyonet tercih edilir.",
   },
   {
@@ -1826,7 +1826,7 @@ const extraDestinations: Location[] = [
     distanceFromIzmirKm: 12,
     highway: "İzmir doğu çıkışı / Ankara asfaltı – Bornova",
     economy: ["ticaret", "sanayi"],
-    cargoTypes: ["depo paleti", "ticari mal", "ev eşyası"],
+    cargoTypes: ["depo paleti", "ticari mal", "ticari ürün"],
     arrivalNotes: "Işıkkent ve Pınarbaşı çevresinde tır parkı, depo rampası ve doğu istikameti yüklemesi planlanır.",
     industrialAreas: ["Işıkkent", "Pınarbaşı"],
     logisticsTier: 8,

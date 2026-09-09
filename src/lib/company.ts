@@ -35,8 +35,8 @@ function normalizeSiteUrl(value: string): string {
 }
 
 export const company = {
-  companyName: "RahaTaşın",
-  legalName: "RahaTaşın",
+  companyName: "RahaTaşı",
+  legalName: "RahaTaşı",
   phone: publicEnv.phone || DEFAULT_PHONE,
   whatsapp: publicEnv.whatsapp || DEFAULT_WHATSAPP,
   email: publicEnv.email,
@@ -47,13 +47,20 @@ export const company = {
   region: "Ege",
 } as const;
 
+export const platformCopy = {
+  role:
+    "RahaTaşı, ticari yük taleplerini toplayan ve ilgili yetkili işletmeye yönlendiren bir platformdur. Taşıma hizmeti vermez; taşıma organizatörü değildir.",
+  shortRole: "Ticari yük talep platformu",
+  formSuccess: "Talebiniz alındı. İlgili yetkili işletmeye yönlendirilecektir.",
+} as const;
+
 export const siteConfig = {
   name: company.companyName,
   url: company.url,
   locale: "tr_TR",
-  defaultTitle: "Nakliyat | Şehir İçi ve Şehirler Arası | RahaTaşın",
+  defaultTitle: "Nakliyat | Ticari Yük Talep Platformu | RahaTaşı",
   defaultDescription:
-    "Evinizi veya eşyalarınızı taşıtın. Şehir içi ve şehirler arası evden eve nakliyat, parça eşya ve öğrenci eşyası taşıma. Rotanızı seçin, teklif alın.",
+    "Ticari yük talebinizi iletin. RahaTaşı talepleri ilgili yetkili işletmeye yönlendirir; kendisi taşıma yapmaz.",
 } as const;
 
 export function hasPhone(): boolean {

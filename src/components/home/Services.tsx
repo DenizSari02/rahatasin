@@ -4,28 +4,40 @@ import { SERVICE_IMAGES } from "@/lib/media";
 
 const services = [
   {
-    title: "Evden eve nakliyat",
-    text: "Şehir içi ve şehirler arası taşınmalarda evinizin eşyası ihtiyacınıza uygun araçla planlanır.",
+    title: "Komple yük taşıma",
+    text: "Bir işletmenin yükünün uygun araçla tek sevkiyat olarak taşınması talebi.",
     image: SERVICE_IMAGES.komple,
-    alt: "Kolilenmiş ev eşyası ile evden eve nakliyat",
+    alt: "Komple ticari yük nakliyesi",
   },
   {
-    title: "Parça eşya taşıma",
-    text: "Birkaç parça mobilya, koli veya oda ölçeğinde eşya taşıma talepleriniz için kamyonet ve kamyon seçenekleri.",
+    title: "Parsiyel yük taşıma",
+    text: "Tam araç gerektirmeyen ticari yükler için parsiyel taşıma talebi.",
     image: SERVICE_IMAGES.parsiyel,
-    alt: "Parça ev eşyası ve kolilerin taşınması",
+    alt: "Parsiyel ticari yük taşıma",
   },
   {
-    title: "Öğrenci eşyası",
-    text: "Yurt, ev ve şehir değişiminde öğrenci eşyası taşıma. Hacme göre kamyonet öne çıkar.",
+    title: "Paletli yük taşıma",
+    text: "Paletli ticari ürün ve malzemeler için şehir içi / şehirler arası talep.",
     image: SERVICE_IMAGES.vehicles,
-    alt: "Öğrenci eşyası ve taşıma aracı",
+    alt: "Paletli ticari yük ve kamyon",
   },
   {
-    title: "İlçe ve şehirler arası",
-    text: "İlçeden ilçeye, ilden ilçeye ve iller arasında evden eve nakliyat. 81 il ve ilçeler seçicide yer alır.",
+    title: "Makine ve ekipman taşıma",
+    text: "İşletme ekipmanları, makineler ve ticari ekipmanlar için nakliye talebi.",
     image: SERVICE_IMAGES.intercity,
-    alt: "Şehirler arası evden eve nakliyat aracı",
+    alt: "Makine ve ekipman nakliyesi",
+  },
+  {
+    title: "Ticari ürün taşıma",
+    text: "Üretici, toptancı, mağaza ve diğer işletmelerin ürün sevkiyat talepleri.",
+    image: SERVICE_IMAGES.komple,
+    alt: "Ticari ürün sevkiyatı",
+  },
+  {
+    title: "Kamyon / kamyonet bilgisi",
+    text: "Formda araç tercihi belirtilebilir. Kesin araç tipi yetkili işletme tarafından değerlendirilir.",
+    image: SERVICE_IMAGES.vehicles,
+    alt: "Kamyon ve kamyonet nakliye",
   },
 ];
 
@@ -33,11 +45,11 @@ export function Services() {
   return (
     <Section id="hizmetler">
       <SectionHeading
-        eyebrow="Hizmetler"
-        title="Evden eve, parça eşya ve öğrenci eşyası"
-        description="Bireysel taşınma ihtiyaçlarınıza göre şehir içi ve şehirler arası nakliyat planlanır. Ofis taşıma hizmetimiz de vardır."
+        eyebrow="Talep türleri"
+        title="Hangi ticari yük talepleri alınır?"
+        description="Komple, parsiyel ve paletli yük bilgilerinizi paylaşın. RahaTaşı taşıma yapmaz; talebi ilgili yetkili işletmeye yönlendirir."
       />
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {services.map((item) => (
           <article
             key={item.title}

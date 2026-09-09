@@ -6,34 +6,34 @@ import type { RouteRecord } from "@/lib/routes";
 export function RouteServiceCards({ route, content }: { route: RouteRecord; content: RouteContent }) {
   const items = [
     {
-      title: "Evden eve",
+      title: "Komple yük",
       text: content.komple,
       image: SERVICE_IMAGES.komple,
-      alt: `${route.from.name} ${route.to.name} evden eve nakliyat`,
+      alt: `${route.from.name} ${route.to.name} komple yük taşıma`,
     },
     {
-      title: "Parça eşya",
+      title: "Parsiyel yük",
       text: content.parsiyel,
       image: SERVICE_IMAGES.parsiyel,
-      alt: `${route.from.name} ${route.to.name} parça eşya taşıma`,
+      alt: `${route.from.name} ${route.to.name} parsiyel yük taşıma`,
     },
     {
       title: "Kamyon",
       text: content.truckCopy,
       image: SERVICE_IMAGES.vehicles,
-      alt: `${route.from.name} ${route.to.name} kamyon ile evden eve nakliyat`,
+      alt: `${route.from.name} ${route.to.name} kamyon ile ticari nakliyat`,
     },
     {
       title: "Kamyonet",
       text: content.vanCopy,
       image: SERVICE_IMAGES.intercity,
-      alt: `${route.from.name} ${route.to.name} kamyonet ile parça eşya`,
+      alt: `${route.from.name} ${route.to.name} kamyonet ile ticari yük`,
     },
     {
-      title: "Şehirler arası evden eve",
+      title: "Şehirler arası nakliyat",
       text: content.intercityCopy,
       image: SERVICE_IMAGES.komple,
-      alt: `${route.from.name} ${route.to.name} şehirler arası evden eve nakliyat`,
+      alt: `${route.from.name} ${route.to.name} şehirler arası ticari nakliyat`,
     },
   ];
 

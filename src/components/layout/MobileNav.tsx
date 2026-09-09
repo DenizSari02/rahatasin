@@ -34,7 +34,7 @@ export function MobileNav({ phoneHref, phoneLabel, whatsappHref }: Props) {
               </Link>
             ))}
             <Link href="/teklif" onClick={() => setOpen(false)}>
-              Fiyat Al
+              Teklif Al
             </Link>
             {phoneHref ? (
               <TrackedCta href={phoneHref} event="phone_click" className="font-semibold">

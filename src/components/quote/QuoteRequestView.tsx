@@ -29,7 +29,7 @@ export function QuoteRequestView({
   const km = fromLoc && toLoc ? routeDistanceKm(fromLoc, toLoc) : 0;
   const media = toLoc ? getLocationMedia(toLoc) : { src: HOME_HERO_IMAGE, alt: "Nakliye" };
   const whatsapp = hasWhatsapp()
-    ? whatsappUrl(quoteWhatsappMessage({ name: "", fromName, toName, moveType: "Evden eve nakliyat", date: "" }))
+    ? whatsappUrl(quoteWhatsappMessage({ name: "", fromName, toName, cargoType: "", date: "" }))
     : "";
   const phone = hasPhone() ? phoneHref() : "";
   const samePlace = origin.id === destination.id;
@@ -48,7 +48,7 @@ export function QuoteRequestView({
         </div>
         <div className="relative mx-auto flex min-h-[70vh] max-w-7xl flex-col justify-end px-4 pb-20 pt-28 sm:min-h-[82vh] sm:px-6 lg:px-8">
           <p className="mb-6 text-[11px] font-semibold uppercase tracking-[0.22em] text-accent">
-            {samePlace ? "Şehir içi taşınma" : "Rotanıza özel"}
+            {samePlace ? "Şehir içi ticari nakliyat" : "Rotanıza özel"}
           </p>
           <h1 className="sr-only">{h1}</h1>
           <p className="max-w-3xl font-semibold tracking-tight" aria-hidden="true">
@@ -63,12 +63,12 @@ export function QuoteRequestView({
           </p>
           <p className="mt-6 max-w-xl text-base leading-7 text-white/82">
             {samePlace
-              ? `${fromName} içinde evden eve nakliyat, parça eşya ve öğrenci eşyası taşıma için ihtiyacınıza uygun seçenekleri görün.`
-              : `${fromName}’dan ${toName}’a evden eve nakliyat ve parça eşya taşıma için rotanıza uygun seçenekleri görün.`}
+              ? `${fromName} içinde ticari yük, paletli ürün ve ekipman talebinizi paylaşın; ilgili yetkili işletmeye yönlendirilir.`
+              : `${fromName}’dan ${toName}’a ticari yük talebinizi paylaşın; ilgili yetkili işletmeye yönlendirilir.`}
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
             <ButtonLink href="#teklif-form" variant="primary">
-              Fiyat Teklifi Al
+              Ücretsiz Teklif Al
             </ButtonLink>
             {whatsapp ? (
               <TrackedCta href={whatsapp} event="whatsapp_click" className="border-b border-white/40 pb-1 text-sm font-semibold text-white" external>
@@ -100,21 +100,21 @@ export function QuoteRequestView({
       <Section>
         <div className="grid gap-12 lg:grid-cols-3">
           <article>
-            <h2 className="text-lg font-semibold text-navy">Size özel fiyat</h2>
+            <h2 className="text-lg font-semibold text-navy">Fiyat nasıl çıkar</h2>
             <p className="mt-3 text-sm leading-7 text-muted">
-              Sabit tarife yayınlanmaz. Rota, eşya hacmi ve tarihe göre teklif çıkar.
+              Sabit tarife yayınlanmaz. Rota, yük hacmi ve tarih bilgisi yetkili işletmeye iletilir.
             </p>
           </article>
           <article>
-            <h2 className="text-lg font-semibold text-navy">Araç seçenekleri</h2>
+            <h2 className="text-lg font-semibold text-navy">Araç bilgisi</h2>
             <p className="mt-3 text-sm leading-7 text-muted">
-              Kamyon ve kamyonet ihtiyacı adrese ve eşya hacmine göre değerlendirilir.
+              Kamyon ve kamyonet tercihi formda belirtilebilir. Seçimi RahaTaşı yapmaz.
             </p>
           </article>
           <article>
             <h2 className="text-lg font-semibold text-navy">Taşıma tipi</h2>
             <p className="mt-3 text-sm leading-7 text-muted">
-              Evden eve veya parça eşya seçenekleri eşyanızın hacmine göre konuşulur.
+              Komple veya parsiyel tercih yükünüzün hacmine göre belirtilir.
             </p>
           </article>
         </div>
@@ -129,8 +129,8 @@ export function QuoteRequestView({
             <h2 className="editorial-title text-3xl text-navy">Rotanıza uygun taşıma</h2>
             <p className="mt-4 text-sm leading-7 text-muted">
               {samePlace
-                ? `${fromName} içinde evden eve ve parça eşya taleplerinde ihtiyacınıza uygun araç birlikte planlanır.`
-                : `${fromName} çıkışlı ${toName} varışlı evden eve ve parça eşya taleplerinde ihtiyacınıza uygun araç birlikte planlanır.`}
+                ? `${fromName} içinde komple ve parsiyel talep bilgisi yeterlidir. Araç seçimini RahaTaşı yapmaz.`
+                : `${fromName} çıkışlı ${toName} varışlı komple ve parsiyel talep bilgisi yeterlidir. Araç seçimini RahaTaşı yapmaz.`}
             </p>
           </div>
         </div>
@@ -142,19 +142,19 @@ export function QuoteRequestView({
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">Teklif</p>
             <h2 className="editorial-title mt-3 text-3xl text-navy">{h1}</h2>
             <p className="mt-4 text-sm leading-7 text-muted">
-              Eşya, tarih ve iletişim bilgisiyle size özel fiyat teklifi alın.
+              Yük, tarih ve iletişim bilgisiyle talebinizi iletin; ilgili yetkili işletmeye yönlendirilir.
             </p>
           </div>
-          <QuoteForm options={options} defaultFrom={origin.id} defaultTo={destination.id} submitLabel="Fiyat Teklifi İste" />
+          <QuoteForm options={options} defaultFrom={origin.id} defaultTo={destination.id} submitLabel="Ücretsiz Teklif Al" />
         </div>
       </Section>
 
       <Section className="bg-navy text-white">
-        <h2 className="editorial-title text-3xl sm:text-5xl">Eşyanız için fiyat alın</h2>
-        <p className="mt-4 max-w-xl text-white/75">Rotanıza uygun seçenekleri birlikte değerlendirelim.</p>
+        <h2 className="editorial-title text-3xl sm:text-5xl">Yük talebinizi iletin</h2>
+        <p className="mt-4 max-w-xl text-white/75">Talebiniz ilgili yetkili işletmeye yönlendirilir.</p>
         <div className="mt-8 flex flex-wrap items-center gap-6">
           <ButtonLink href="#teklif-form" variant="primary">
-            Fiyat Teklifi Al
+            Ücretsiz Teklif Al
           </ButtonLink>
           {whatsapp ? (
             <TrackedCta href={whatsapp} event="whatsapp_click" className="text-sm font-semibold text-white/80" external>

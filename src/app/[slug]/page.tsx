@@ -5,6 +5,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { buildRouteContent } from "@/lib/content";
 import { buildHubContent } from "@/lib/hub-content";
 import { getAllCityHubs, getCityHubBySlug } from "@/lib/hubs";
+import { company } from "@/lib/company";
 import { hubJsonLdGraph, routeJsonLdGraph } from "@/lib/jsonld";
 import { legacyDistrictCanonicalPath } from "@/lib/locations";
 import { getPlace } from "@/lib/places";
@@ -14,7 +15,6 @@ import { locationSelectOptions } from "@/lib/quote";
 import { getAllRoutes, getRouteBySlug } from "@/lib/routes";
 import {
   absoluteUrl,
-  brandedTitle,
   hubDescription,
   hubTitle,
   ogImageForMedia,
@@ -101,8 +101,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const pair = getProvincePairFromSlug(slug);
   if (pair) {
-    const title = brandedTitle(routeNakliyatHeading(pair.from.name, pair.to.name));
-    const description = `${routeNakliyatHeading(pair.from.name, pair.to.name)}: ${pair.from.name} çıkışlı ${pair.to.name} varışlı evden eve nakliyat, parça eşya ve öğrenci eşyası taşıma.`;
+    const title = `${routeNakliyatHeading(pair.from.name, pair.to.name)} | Yük Taşıma | ${company.companyName}`;
+    const description = `${routeNakliyatHeading(pair.from.name, pair.to.name)}: ${pair.from.name} çıkışlı ${pair.to.name} varışlı ticari yük taşıma, komple ve parsiyel nakliye.`;
     return {
       title: { absolute: title },
       description,

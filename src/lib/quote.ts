@@ -1,8 +1,8 @@
-import { elevatorOptions, floorOptions, homeTypes, moveTypes, needOptions } from "@/lib/constants";
+import { cargoTypes, loadingMethods, vehiclePreferences } from "@/lib/constants";
 import { getPlace, placeLabel } from "@/lib/places";
 import { parseRouteSlug } from "@/lib/route-slug";
 
-export { elevatorOptions, floorOptions, homeTypes, moveTypes, needOptions };
+export { cargoTypes, loadingMethods, vehiclePreferences };
 export type { LocationOption } from "@/lib/constants";
 export { locationSelectOptions } from "@/lib/places";
 
@@ -11,14 +11,12 @@ export type QuoteInput = {
   phone: string;
   from: string;
   to: string;
-  moveType: string;
-  homeType: string;
-  originFloor: string;
-  destFloor: string;
-  buildingElevator: string;
-  facadeLiftNeeded: string;
-  packingNeeded: string;
-  specialItems: string;
+  cargoType: string;
+  weight: string;
+  quantity: string;
+  vehiclePreference: string;
+  loadingMethod: string;
+  companyName: string;
   date: string;
   notes: string;
   routeSlug: string;
@@ -38,14 +36,12 @@ const ALLOWED_KEYS = new Set([
   "phone",
   "from",
   "to",
-  "moveType",
-  "homeType",
-  "originFloor",
-  "destFloor",
-  "buildingElevator",
-  "facadeLiftNeeded",
-  "packingNeeded",
-  "specialItems",
+  "cargoType",
+  "weight",
+  "quantity",
+  "vehiclePreference",
+  "loadingMethod",
+  "companyName",
   "date",
   "notes",
   "routeSlug",
@@ -123,14 +119,12 @@ export function validateQuote(body: unknown):
   const phone = isNonEmpty(input.phone) ? input.phone.trim() : "";
   const from = isNonEmpty(input.from) ? input.from.trim().toLowerCase() : "";
   const to = isNonEmpty(input.to) ? input.to.trim().toLowerCase() : "";
-  const moveType = isNonEmpty(input.moveType) ? stripTags(input.moveType) : "";
-  const homeType = isNonEmpty(input.homeType) ? stripTags(input.homeType) : "";
-  const originFloor = isNonEmpty(input.originFloor) ? stripTags(input.originFloor) : "";
-  const destFloor = isNonEmpty(input.destFloor) ? stripTags(input.destFloor) : "";
-  const buildingElevator = isNonEmpty(input.buildingElevator) ? stripTags(input.buildingElevator) : "";
-  const facadeLiftNeeded = isNonEmpty(input.facadeLiftNeeded) ? stripTags(input.facadeLiftNeeded) : "";
-  const packingNeeded = isNonEmpty(input.packingNeeded) ? stripTags(input.packingNeeded) : "";
-  const specialItems = isNonEmpty(input.specialItems) ? stripTags(input.specialItems) : "";
+  const cargoType = isNonEmpty(input.cargoType) ? stripTags(input.cargoType) : "";
+  const weight = isNonEmpty(input.weight) ? stripTags(input.weight) : "";
+  const quantity = isNonEmpty(input.quantity) ? stripTags(input.quantity) : "";
+  const vehiclePreference = isNonEmpty(input.vehiclePreference) ? stripTags(input.vehiclePreference) : "";
+  const loadingMethod = isNonEmpty(input.loadingMethod) ? stripTags(input.loadingMethod) : "";
+  const companyName = isNonEmpty(input.companyName) ? stripTags(input.companyName) : "";
   const date = isNonEmpty(input.date) ? input.date.trim() : "";
   const notes = isNonEmpty(input.notes) ? stripTags(input.notes) : "";
   const routeSlug = isNonEmpty(input.routeSlug) ? input.routeSlug.trim().toLowerCase() : "";
@@ -143,19 +137,13 @@ export function validateQuote(body: unknown):
   const toPlace = to ? getPlace(to) : undefined;
   if (from.length > 80 || !fromPlace) errors.from = "Geçerli bir çıkış noktası seçin.";
   if (to.length > 80 || !toPlace) errors.to = "Geçerli bir varış noktası seçin.";
-  if (!inList(moveTypes, moveType)) errors.moveType = "Taşınma türünü seçin.";
-  if (moveType === "Evden eve nakliyat") {
-    if (!inList(homeTypes, homeType)) errors.homeType = "Ev tipini seçin.";
-  } else if (homeType && !inList(homeTypes, homeType)) {
-    errors.homeType = "Geçerli bir ev tipi seçin.";
-  }
-  if (!inList(floorOptions, originFloor)) errors.originFloor = "Çıkış katını seçin.";
-  if (!inList(floorOptions, destFloor)) errors.destFloor = "Varış katını seçin.";
-  if (!inList(elevatorOptions, buildingElevator)) errors.buildingElevator = "Bina asansörü bilgisini seçin.";
-  if (!inList(needOptions, facadeLiftNeeded)) errors.facadeLiftNeeded = "Dış cephe asansör ihtiyacını seçin.";
-  if (!inList(needOptions, packingNeeded)) errors.packingNeeded = "Paketleme ihtiyacını seçin.";
-  if (specialItems.length > 500) errors.specialItems = "Özel eşyalar en fazla 500 karakter olabilir.";
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) errors.date = "Taşınma tarihi seçin.";
+  if (!inList(cargoTypes, cargoType)) errors.cargoType = "Yük türünü seçin.";
+  if (weight.length > 80) errors.weight = "Ağırlık en fazla 80 karakter olabilir.";
+  if (quantity.length > 80) errors.quantity = "Yük miktarı en fazla 80 karakter olabilir.";
+  if (!inList(vehiclePreferences, vehiclePreference)) errors.vehiclePreference = "Araç tercihini seçin.";
+  if (!inList(loadingMethods, loadingMethod)) errors.loadingMethod = "Yükleme şeklini seçin.";
+  if (companyName.length > 80) errors.companyName = "Firma adı en fazla 80 karakter olabilir.";
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) errors.date = "Yükleme tarihi seçin.";
   if (notes.length > 2000) errors.notes = "Açıklama en fazla 2000 karakter olabilir.";
   if (routeSlug && (!parseRouteSlug(routeSlug) || routeSlug.length > 80)) errors.routeSlug = "Geçersiz rota.";
   if (!Number.isFinite(startedAt)) errors.form = "Form yeniden yüklenip tekrar gönderilmeli.";
@@ -172,14 +160,12 @@ export function validateQuote(body: unknown):
       phone,
       from: fromPlace.id,
       to: toPlace.id,
-      moveType,
-      homeType,
-      originFloor,
-      destFloor,
-      buildingElevator,
-      facadeLiftNeeded,
-      packingNeeded,
-      specialItems,
+      cargoType,
+      weight,
+      quantity,
+      vehiclePreference,
+      loadingMethod,
+      companyName,
       date,
       notes,
       routeSlug,

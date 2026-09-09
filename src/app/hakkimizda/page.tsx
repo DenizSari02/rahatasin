@@ -4,9 +4,9 @@ import { aboutJsonLdGraph } from "@/lib/jsonld";
 import { absoluteUrl } from "@/lib/seo";
 import type { Metadata } from "next";
 
-const title = "Hakkımızda | RahaTaşın";
+const title = "Hakkımızda | RahaTaşı";
 const description =
-  "RahaTaşın'ı tanıyın. Şehir içi ve şehirler arası evden eve nakliyat, parça eşya ve öğrenci eşyası taşıma.";
+  "RahaTaşı, ticari yük taleplerini toplayan ve ilgili yetkili işletmeye yönlendiren bir platformdur. Taşıma hizmeti vermez; taşıma organizatörü değildir.";
 
 export const metadata: Metadata = {
   title: { absolute: title },

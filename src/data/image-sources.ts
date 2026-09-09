@@ -1561,7 +1561,7 @@ export const locationImages: LocationImageRecord[] = [
   {
     slug: "service-komple",
     kind: "shared",
-    name: "Komple evden eve",
+    name: "Komple ticari yük",
     
     file: "/images/services/komple.webp",
     originalSource: "legacy stock (Unsplash/Pexels)",
@@ -1575,7 +1575,7 @@ export const locationImages: LocationImageRecord[] = [
   {
     slug: "service-parsiyel",
     kind: "shared",
-    name: "Parça eşya",
+    name: "Parsiyel yük",
     
     file: "/images/services/parsiyel.webp",
     originalSource: "legacy stock (Unsplash/Pexels)",

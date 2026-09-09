@@ -1,16 +1,16 @@
 # SEO full audit
 
-Oluşturulma: 2026-08-23T13:41:17.051Z
+Oluşturulma: 2026-09-09T06:42:45.434Z
 
 ## Özet
 
 1. Toplam rota: **634**
-2. Indexable rota (TIER 1): **100**
-3. TIER 2 / TIER 3: **310** / **224**
+2. Indexable rota (TIER 1): **180**
+3. TIER 2 / TIER 3: **232** / **222**
 4. Priority money route: **15** (15 kayıtlı)
 5. Unique title oranı: **100%** (0 tekrar kaydı)
 6. Unique description oranı: **100%** (0 tekrar kaydı)
-7. Critical content similarity: **3**
+7. Critical content similarity: **0**
 8. Internal link problemi: **0**
 9. Eksik breadcrumb: **0**
 10. Eksik/yanlış canonical (JSON-LD URL): **0**
@@ -37,9 +37,7 @@ Oluşturulma: 2026-08-23T13:41:17.051Z
 
 ## CRITICAL similarity
 
-- `/istanbul-ankara-nakliyat` ↔ `/istanbul-antalya-nakliyat` (0.901)
-- `/istanbul-ankara-nakliyat` ↔ `/istanbul-bodrum-nakliyat` (0.901)
-- `/istanbul-antalya-nakliyat` ↔ `/istanbul-bodrum-nakliyat` (0.901)
+- Yok
 
 ## Tekrarlayan title (varsa)
 

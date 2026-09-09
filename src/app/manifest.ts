@@ -4,7 +4,7 @@ import { company, siteConfig } from "@/lib/company";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: company.companyName,
-    short_name: "RahaTaşın",
+    short_name: "RahaTaşı",
     description: siteConfig.defaultDescription,
     start_url: "/",
     display: "browser",

@@ -9,34 +9,36 @@ export function whatsappUrl(message: string, utm?: UtmParams): string {
 }
 
 export function routeWhatsappMessage(fromName: string, toName: string): string {
-  return `Merhaba, ${fromName} → ${toName} nakliyat için fiyat almak istiyorum.`;
+  return `Merhaba, ${fromName} → ${toName} ticari yük nakliyesi için teklif almak istiyorum.`;
 }
 
 export function generalWhatsappMessage(): string {
-  return "Merhaba, nakliyat için ücretsiz fiyat teklifi almak istiyorum.";
+  return "Merhaba, işletme yükümüz için nakliye teklifi almak istiyorum.";
 }
 
 export function quoteWhatsappMessage(input: {
   name: string;
   fromName: string;
   toName: string;
-  moveType?: string;
-  homeType?: string;
-  originFloor?: string;
-  destFloor?: string;
+  cargoType?: string;
+  weight?: string;
+  quantity?: string;
+  vehiclePreference?: string;
+  loadingMethod?: string;
+  companyName?: string;
   date?: string;
-  specialItems?: string;
   notes?: string;
 }): string {
   const lines = [
-    `Merhaba, ${input.fromName} → ${input.toName} nakliyat için fiyat almak istiyorum.`,
+    `Merhaba, ${input.fromName} → ${input.toName} ticari yük nakliyesi için teklif almak istiyorum.`,
+    input.companyName ? `Firma: ${input.companyName}` : "",
     input.name ? `Ad: ${input.name}` : "",
-    input.moveType ? `Taşınma: ${input.moveType}` : "",
-    input.homeType ? `Ev tipi: ${input.homeType}` : "",
-    input.originFloor ? `Çıkış katı: ${input.originFloor}` : "",
-    input.destFloor ? `Varış katı: ${input.destFloor}` : "",
-    input.date ? `Tarih: ${input.date}` : "",
-    input.specialItems ? `Özel eşya: ${input.specialItems}` : "",
+    input.cargoType ? `Yük türü: ${input.cargoType}` : "",
+    input.weight ? `Ağırlık: ${input.weight}` : "",
+    input.quantity ? `Miktar: ${input.quantity}` : "",
+    input.vehiclePreference ? `Araç: ${input.vehiclePreference}` : "",
+    input.loadingMethod ? `Yükleme: ${input.loadingMethod}` : "",
+    input.date ? `Yükleme tarihi: ${input.date}` : "",
     input.notes ? `Not: ${input.notes}` : "",
   ];
   return lines.filter(Boolean).join("\n");

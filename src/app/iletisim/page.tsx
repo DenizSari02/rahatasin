@@ -19,7 +19,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "İletişim",
-  description: `${company.companyName} iletişim ve evden eve nakliyat teklif formu.`,
+  description: `${company.companyName} iletişim ve ticari yük talep formu. Talepler ilgili yetkili işletmeye yönlendirilir.`,
   alternates: { canonical: "/iletisim" },
 };
 
@@ -36,8 +36,8 @@ export default function ContactPage() {
         <div>
           <h1 className="text-3xl font-bold text-navy">İletişim</h1>
           <p className="mt-3 text-sm leading-7 text-muted">
-            {company.city} merkezli nakliyat talepleriniz için formu kullanabilirsiniz. Evden eve, parça eşya ve
-            öğrenci eşyası taşıma talebi bırakabilirsiniz.
+            {company.city} merkezli ticari yük talepleriniz için formu kullanabilirsiniz. Komple, parsiyel ve paletli
+            yük taşıma talebi bırakabilirsiniz.
           </p>
           <ul className="mt-6 space-y-3 text-sm text-navy">
             <li>

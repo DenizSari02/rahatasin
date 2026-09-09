@@ -15,7 +15,7 @@ export function BrandLogo({ light = false }: { light?: boolean }) {
         <span className={`block text-sm font-bold tracking-tight ${light ? "text-white" : "text-navy"}`}>
           {company.companyName}
         </span>
-        <span className={`block text-[11px] ${light ? "text-white/70" : "text-muted"}`}>Evden Eve Nakliyat</span>
+        <span className={`block text-[11px] ${light ? "text-white/70" : "text-muted"}`}>Ticari Yük Talep Platformu</span>
       </span>
     </Link>
   );

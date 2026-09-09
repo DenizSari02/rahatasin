@@ -1,16 +1,22 @@
-import { company, hasAddress, hasEmail, hasPhone, hasWorkingHours, siteConfig } from "@/lib/company";
+import { company, hasAddress, hasEmail, hasPhone, platformCopy, siteConfig } from "@/lib/company";
 import type { BreadcrumbItem } from "@/lib/breadcrumbs";
 import { aboutBreadcrumbs, hubBreadcrumbs, routeBreadcrumbs } from "@/lib/breadcrumbs";
 import { absoluteUrl } from "@/lib/seo";
 import type { RouteRecord } from "@/lib/routes";
 
-export function localBusinessJsonLd() {
+const organizationId = `${siteConfig.url}/#organization`;
+const websiteId = `${siteConfig.url}/#website`;
+
+export function organizationJsonLd() {
   const data: Record<string, unknown> = {
     "@context": "https://schema.org",
-    "@type": ["Organization", "MovingCompany", "LocalBusiness"],
-    "@id": `${siteConfig.url}/#business`,
+    "@type": "Organization",
+    "@id": organizationId,
     name: company.companyName,
+    legalName: company.legalName,
+    description: platformCopy.role,
     image: absoluteUrl("/logo.svg"),
+    logo: absoluteUrl("/logo.svg"),
     url: siteConfig.url,
     address: {
       "@type": "PostalAddress",
@@ -27,23 +33,47 @@ export function localBusinessJsonLd() {
 
   if (hasPhone()) data.telephone = company.phone;
   if (hasEmail()) data.email = company.email;
-  if (hasWorkingHours()) data.openingHours = company.workingHours;
 
   return data;
 }
 
-export function serviceJsonLd(route: {
-  from: { name: string };
-  to: { name: string };
-  slug: string;
-}, description: string) {
+export function websiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": websiteId,
+    name: company.companyName,
+    url: siteConfig.url,
+    description: platformCopy.role,
+    inLanguage: "tr-TR",
+    publisher: {
+      "@id": organizationId,
+    },
+  };
+}
+
+export function homeJsonLdGraph() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [organizationJsonLd(), websiteJsonLd(), homeBreadcrumbJsonLd()],
+  };
+}
+
+export function serviceJsonLd(
+  route: {
+    from: { name: string };
+    to: { name: string };
+    slug: string;
+  },
+  description: string,
+) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: `${route.from.name} ${route.to.name} Nakliyat`,
-    serviceType: "Evden eve nakliyat",
+    name: `${route.from.name} ${route.to.name} ticari yük talebi`,
+    serviceType: "Ticari yük talebi yönlendirme",
     provider: {
-      "@id": `${siteConfig.url}/#business`,
+      "@id": organizationId,
     },
     areaServed: [
       { "@type": "City", name: route.from.name },
@@ -78,7 +108,7 @@ export function routeJsonLdGraph(
 ) {
   return {
     "@context": "https://schema.org",
-    "@graph": [localBusinessJsonLd(), serviceJsonLd(route, description), breadcrumbJsonLd(crumbs)],
+    "@graph": [organizationJsonLd(), serviceJsonLd(route, description), breadcrumbJsonLd(crumbs)],
   };
 }
 
@@ -90,12 +120,12 @@ export function hubJsonLdGraph(
   return {
     "@context": "https://schema.org",
     "@graph": [
-      localBusinessJsonLd(),
+      organizationJsonLd(),
       {
         "@type": "Service",
-        name: `${hub.location.name} Nakliyat`,
-        serviceType: "Evden eve nakliyat",
-        provider: { "@id": `${siteConfig.url}/#business` },
+        name: `${hub.location.name} ticari yük talebi`,
+        serviceType: "Ticari yük talebi yönlendirme",
+        provider: { "@id": organizationId },
         areaServed: { "@type": "City", name: hub.location.name },
         description,
         url: absoluteUrl(hub.slug.startsWith("/") ? hub.slug : `/${hub.slug}`),
@@ -112,7 +142,7 @@ export function contactJsonLd() {
     name: "İletişim",
     url: absoluteUrl("/iletisim"),
     mainEntity: {
-      "@id": `${siteConfig.url}/#business`,
+      "@id": organizationId,
     },
   };
 }
@@ -121,15 +151,14 @@ export function aboutJsonLdGraph() {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      localBusinessJsonLd(),
+      organizationJsonLd(),
       {
         "@type": "AboutPage",
         name: "Hakkımızda",
         url: absoluteUrl("/hakkimizda"),
-        description:
-          "RahaTaşın'ı tanıyın. Şehir içi ve şehirler arası evden eve nakliyat, parça eşya ve öğrenci eşyası taşıma.",
+        description: platformCopy.role,
         mainEntity: {
-          "@id": `${siteConfig.url}/#business`,
+          "@id": organizationId,
         },
       },
       breadcrumbJsonLd(aboutBreadcrumbs()),

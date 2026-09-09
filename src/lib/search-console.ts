@@ -113,11 +113,11 @@ export function gscImpressionsForRoute(slug: string): number {
 }
 
 export function suggestedTitle(currentTitle: string, h1: string): string {
-  if (currentTitle.includes("RahaTaşın")) return currentTitle;
-  if (h1.length <= 48) return `${h1} | RahaTaşın`;
+  if (currentTitle.includes("RahaTaşı")) return currentTitle;
+  if (h1.length <= 48) return `${h1} | RahaTaşı`;
   return h1;
 }
 
 export function suggestedDescription(h1: string, from: string, to: string): string {
-  return `${from} çıkışlı ${to} evden eve nakliyat ve parça eşya taşıma. Rotanıza uygun kamyon ve kamyonet seçenekleri için size özel fiyat alın.`;
+  return `${from} çıkışlı ${to} ticari yük taşıma. Rotanıza uygun kamyon ve kamyonet seçenekleri için nakliye teklifi alın.`;
 }

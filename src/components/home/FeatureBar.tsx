@@ -1,10 +1,10 @@
 import { Reveal } from "@/components/motion/Reveal";
 
 const items = [
-  { title: "Ücretsiz fiyat teklifi", text: "Rotanızı ve eşya bilginizi iletin, size özel teklif talebi oluşturalım." },
-  { title: "Hızlı fiyat al", text: "Form veya WhatsApp ile aynı gün dönüş hedeflenir." },
-  { title: "Uygun araç seçenekleri", text: "Kamyonet ve kamyon ev eşyanıza göre değerlendirilir." },
-  { title: "Türkiye geneli taşınma", text: "Şehir içi ve şehirler arası evden eve nakliyat talepleri alınır." },
+  { title: "Ücretsiz talep iletin", text: "Rotanızı ve yük bilginizi paylaşın; talep yetkili işletmeye yönlendirilir." },
+  { title: "Teklif odaklı süreç", text: "Form veya WhatsApp ile aynı gün dönüş hedeflenir." },
+  { title: "Yük bilgisi yeterlidir", text: "Kamyonet veya kamyon tercihi formda belirtilebilir; seçimi RahaTaşı yapmaz." },
+  { title: "Türkiye geneli ticari talep", text: "Şehir içi ve şehirler arası yük talepleri alınır." },
 ];
 
 export function FeatureBar() {

@@ -89,7 +89,7 @@ export function HubPageView({ hub, content, options, catalogSlugs, district }: P
           </p>
           <div className="hero-stagger mt-10" style={{ ["--d" as string]: "0.28s" }}>
             <ButtonLink href="#teklif" variant="primary">
-              Fiyat Teklifi Al
+              Ücretsiz Teklif Al
             </ButtonLink>
           </div>
         </div>
@@ -99,7 +99,7 @@ export function HubPageView({ hub, content, options, catalogSlugs, district }: P
         <div className="max-w-3xl">
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">Varış seçimi</p>
           <h2 className="editorial-title mt-3 text-3xl text-navy sm:text-5xl">
-            {scopeName}’dan nereye taşımak istiyorsunuz?
+          {scopeName}’dan nereye göndermek istiyorsunuz?
           </h2>
         </div>
         <div className="mt-8 max-w-2xl border-t border-navy/10 pt-6">
@@ -181,23 +181,22 @@ export function HubPageView({ hub, content, options, catalogSlugs, district }: P
       </Section>
 
       <Section>
-        <h2 className="editorial-title max-w-2xl text-3xl text-navy">Evden eve ve parça eşya</h2>
+        <h2 className="editorial-title max-w-2xl text-3xl text-navy">Komple ve parsiyel yük</h2>
         <p className="mt-4 max-w-3xl text-sm leading-7 text-muted">
-          {scopeName} çıkışlı ve varışlı taleplerde evden eve nakliyat, parça eşya, öğrenci eşyası ve ihtiyaç halinde
-          ofis taşıma değerlendirilir. Paketleme, sigorta, montaj veya dış cephe asansörü ihtiyacı formda sorulur;
-          bu sayfada vaat edilmez.
+          {scopeName} çıkışlı ve varışlı taleplerde komple yük, parsiyel yük, paletli ürün ve ihtiyaç halinde makine
+          veya ticari ürün taşıma değerlendirilir. Özel yetki gerektiren taşımalar bu sayfada vaat edilmez.
         </p>
         <div className="mt-12 grid gap-12 lg:grid-cols-2">
           <article>
-            <h3 className="text-lg font-semibold text-navy">Evden eve</h3>
+            <h3 className="text-lg font-semibold text-navy">Komple yük</h3>
             <p className="mt-3 text-sm leading-7 text-muted">{content.komple}</p>
           </article>
           <article>
-            <h3 className="text-lg font-semibold text-navy">Parça eşya</h3>
+            <h3 className="text-lg font-semibold text-navy">Parsiyel yük</h3>
             <p className="mt-3 text-sm leading-7 text-muted">{content.parsiyel}</p>
           </article>
         </div>
-        <h3 className="mt-12 text-lg font-semibold text-navy">Ofis taşıma ve ek ihtiyaçlar</h3>
+        <h3 className="mt-12 text-lg font-semibold text-navy">Hangi yükler taşınabilir?</h3>
         <p className="mt-3 max-w-3xl text-sm leading-7 text-muted">{content.commercial}</p>
       </Section>
 
@@ -226,12 +225,12 @@ export function HubPageView({ hub, content, options, catalogSlugs, district }: P
       <Section id="teklif" className="bg-sand">
         <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
           <div>
-            <h2 className="editorial-title text-3xl text-navy">{scopeName} nakliyat fiyatı alın</h2>
+            <h2 className="editorial-title text-3xl text-navy">{scopeName} nakliyat teklifi alın</h2>
             <p className="mt-4 text-sm leading-7 text-muted">
-              Yük, adres ve tarih bilgisiyle size özel teklif hazırlanır. Sabit tarife yayınlanmaz.
+              Yük, adres ve tarih bilgisiyle talebinizi iletin. Talebiniz ilgili yetkili işletmeye yönlendirilir.
             </p>
           </div>
-          <QuoteForm options={options} defaultFrom={originId} submitLabel="Fiyat Teklifi İste" />
+          <QuoteForm options={options} defaultFrom={originId} submitLabel="Ücretsiz Teklif Al" />
         </div>
       </Section>
     </>

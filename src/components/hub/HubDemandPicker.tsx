@@ -24,7 +24,7 @@ export function HubDemandPicker({
   function submit(event: React.FormEvent) {
     event.preventDefault();
     if (!to) {
-      setError("Varış noktası seçin. Şehir içi taşınma için aynı ili seçebilirsiniz.");
+      setError("Varış noktası seçin. Şehir içi sevkiyat için aynı ili seçebilirsiniz.");
       return;
     }
     const href = buildDemandHref(originId, to, catalogSlugs);
@@ -48,7 +48,7 @@ export function HubDemandPicker({
         type="submit"
         className="btn-premium inline-flex items-center justify-center bg-accent px-6 py-3 text-sm font-bold uppercase tracking-wide text-navy hover:bg-accent-hover"
       >
-        Fiyat Gör
+        Teklif Al
         <span className="btn-arrow ml-1" aria-hidden="true">
           →
         </span>

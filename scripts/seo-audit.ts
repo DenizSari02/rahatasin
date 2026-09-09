@@ -20,7 +20,6 @@ import {
   getRouteBySlug,
 } from "@/lib/routes";
 import {
-  brandedTitle,
   districtTitle,
   hubDescription,
   hubTitle,
@@ -102,13 +101,13 @@ function assertNakliyatPrimary(
   h1: string,
   title: string,
   expectedH1: string,
+  expectedTitle: string,
 ) {
   if (h1 !== expectedH1) {
     add(findings, "critical", "h1-primary", url, `H1 “${h1}”; beklenen “${expectedH1}”`);
   } else {
     add(findings, "passed", "h1-primary", url, h1);
   }
-  const expectedTitle = brandedTitle(expectedH1);
   if (title !== expectedTitle) {
     add(findings, "critical", "title-primary", url, `Title “${title}”; beklenen “${expectedTitle}”`);
   } else {
@@ -191,7 +190,14 @@ async function main() {
 
     if (!content.h1.trim()) add(local, "critical", "h1", url, "H1 boş");
     else add(local, "passed", "h1", url, `Şablon tek H1: ${content.h1}`);
-    assertNakliyatPrimary(local, url, content.h1, title, routeNakliyatHeading(route.from.name, route.to.name));
+    assertNakliyatPrimary(
+      local,
+      url,
+      content.h1,
+      title,
+      routeNakliyatHeading(route.from.name, route.to.name),
+      routeTitle(route),
+    );
 
     if (!title) add(local, "critical", "title", url, "Title boş");
     if (!description || description.length < 50) add(local, "warning", "meta-description", url, "Description kısa");
@@ -209,7 +215,7 @@ async function main() {
 
     const forbidden = jsonLdForbidden(jsonld);
     if (forbidden.length) add(local, "critical", "jsonld", url, `Sahte/uygunsuz alan: ${forbidden.join(", ")}`);
-    else add(local, "passed", "jsonld", url, "LocalBusiness/Service/BreadcrumbList; review/offer yok");
+    else add(local, "passed", "jsonld", url, "Organization/Service/BreadcrumbList; review/offer yok");
 
     if (content.summary.length < 280) add(local, "warning", "thin-content", url, `Özet kısa (${content.summary.length} karakter)`);
 
@@ -258,7 +264,7 @@ async function main() {
     canonicals.set(url, [...(canonicals.get(url) ?? []), path]);
 
     if (!content.h1) add(local, "critical", "h1", url, "H1 boş");
-    assertNakliyatPrimary(local, url, content.h1, title, `${hub.location.name} Nakliyat`);
+    assertNakliyatPrimary(local, url, content.h1, title, `${hub.location.name} Nakliyat`, hubTitle(hub));
     if (!sitemap.has(url)) add(local, "critical", "sitemap", url, "Indexable hub sitemap'te yok");
     const forbidden = jsonLdForbidden(jsonld);
     if (forbidden.length) add(local, "critical", "jsonld", url, forbidden.join(", "));
@@ -291,7 +297,14 @@ async function main() {
     const title = districtTitle(landing.place.name);
     const canonical = `${siteConfig.url}${landing.path}`;
     canonicals.set(canonical, [...(canonicals.get(canonical) ?? []), landing.path]);
-    assertNakliyatPrimary(local, url, content.h1, title, `${landing.place.name} Nakliyat`);
+    assertNakliyatPrimary(
+      local,
+      url,
+      content.h1,
+      title,
+      `${landing.place.name} Nakliyat`,
+      districtTitle(landing.place.name),
+    );
     if (!canonical.startsWith(siteConfig.url)) {
       add(local, "critical", "canonical-domain", url, `Canonical production domaininde değil: ${canonical}`);
     } else {

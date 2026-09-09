@@ -28,8 +28,8 @@ export function Footer() {
         <div className="lg:col-span-2">
           <BrandLogo light />
           <p className="route-copy mt-4 text-sm text-white/70">
-            {company.city} merkezli evden eve nakliyat. Şehir içi, ilçeler arası ve Türkiye illeri arasında parça eşya
-            ve öğrenci eşyası taşıma talepleri alınır.
+            {company.city} merkezli ticari yük talep platformu. Şehir içi, ilçeler arası ve Türkiye illeri arasında komple,
+            parsiyel ve paletli yük talepleri toplanır ve ilgili yetkili işletmeye yönlendirilir.
           </p>
         </div>
         <div>

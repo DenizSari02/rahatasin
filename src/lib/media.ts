@@ -30,8 +30,8 @@ function sharedFile(slug: string, fallback: string): string {
 }
 
 export const FALLBACK_IMAGE = sharedFile("fallback-truck", "/images/fallback-truck.webp");
-export const HOME_HERO_IMAGE = sharedFile("home-hero", "/images/home-hero.webp");
-export const WHY_US_IMAGE = sharedFile("why-us", "/images/why-us.webp");
+export const HOME_HERO_IMAGE = sharedFile("fallback-truck", "/images/fallback-truck.webp");
+export const WHY_US_IMAGE = sharedFile("service-vehicles", "/images/services/vehicles.webp");
 export const CONTENT_LOADING_IMAGE = sharedFile("content-loading", "/images/content-loading.webp");
 
 export const SERVICE_IMAGES = {
@@ -107,7 +107,7 @@ export function getLocationMedia(
 
   return {
     src: FALLBACK_IMAGE,
-    alt: location.imageAlt?.trim() || "Şehirler arası evden eve nakliyat",
+    alt: location.imageAlt?.trim() || "Şehirler arası ticari yük nakliyesi",
     source: "fallback",
   };
 }
@@ -116,7 +116,7 @@ export function getRouteHeroMedia(from: Location, to: Location): LocationMedia {
   const media = getLocationMedia(to);
   return {
     ...media,
-    alt: `${from.name} ${to.name} evden eve nakliyat için ${to.name} şehir görünümü`,
+    alt: `${from.name} ${to.name} ticari nakliyat için ${to.name} şehir görünümü`,
   };
 }
 

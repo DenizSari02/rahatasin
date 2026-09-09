@@ -23,7 +23,7 @@ export function routePairLabel(route: RouteRecord): string {
 }
 
 export function routeTitle(route: RouteRecord): string {
-  return brandedTitle(routePairLabel(route));
+  return `${routePairLabel(route)} | Yük Taşıma | ${company.companyName}`;
 }
 
 export function routeDescription(route: RouteRecord): string {
@@ -32,21 +32,22 @@ export function routeDescription(route: RouteRecord): string {
   const km = routeDistanceKm(origin, dest);
   const haul = haulBand(km);
   const district = dest.popularDistricts[0] ?? dest.name;
+  const originDistrict = origin.popularDistricts[0] ?? origin.name;
   const v = variantIndex(`${route.slug}-desc`, 3);
   const primary = routePairLabel(route);
   const fromTo = `${den(origin.name)} ${aTo(dest.name)}`;
 
   if (v === 0) {
-    return `${primary}: ${fromTo} evden eve nakliyat, parça eşya ve öğrenci eşyası taşıma. Yaklaşık ${km} km ${origin.region}–${dest.region} hattında şehirler arası taşınma için size özel fiyat alın.`;
+    return `${primary}: ${fromTo} ticari yük taşıma. Yaklaşık ${km} km ${origin.region}–${dest.region} hattında komple, parsiyel ve paletli yük için nakliye teklifi alın.`;
   }
   if (v === 1) {
-    return `${primary} sayfasında yükleme ${origin.popularDistricts[0] ?? origin.name}, teslim ${district} planına göre çıkar. Evden eve nakliyat ve eşya taşımada süre ${haul === "long" ? "uzun mesafede" : "bu hatta"} trafik koşullarına göre değişir; sabit tarife yayınlanmaz.`;
+    return `${primary} sayfasında yükleme ${originDistrict}, teslim ${district} planına göre değerlendirilir. ${haul === "long" ? "Uzun mesafede" : "Bu hatta"} şehirler arası yük taşıma süresi trafik koşullarına göre değişir; sabit tarife yayınlanmaz.`;
   }
-  return `${primary}: evden eve nakliyat ve parça eşya taşıma. ${origin.name} çıkışlı ${dest.region} varışında ev tipi ve kat bilgisiyle güncel fiyat alın.`;
+  return `${primary}: ticari nakliyat ve yük taşıma. ${origin.name} çıkışlı ${dest.region} varışında yük bilgilerinizi paylaşın; talep ilgili yetkili işletmeye yönlendirilir.`;
 }
 
 export function hubTitle(hub: { location: { name: string } }): string {
-  return brandedTitle(locationNakliyatHeading(hub.location.name));
+  return `${locationNakliyatHeading(hub.location.name)} | Ticari Yük Taşıma | ${company.companyName}`;
 }
 
 export function hubDescription(hub: {
@@ -56,17 +57,17 @@ export function hubDescription(hub: {
   const district = hub.location.popularDistricts[0];
   const primary = locationNakliyatHeading(name);
   if (name === "İzmir") {
-    return `${primary}: şehir içi, ilçeler arası ve şehirler arası evden eve nakliyat, parça eşya ve eşya taşıma. Rotanızı seçin, teklif alın.`;
+    return `${primary}: İzmir çıkışlı veya varışlı ticari yük talebinizi iletin. Komple, parsiyel ve paletli yük bilgisi yeterlidir; talep ilgili yetkili işletmeye yönlendirilir.`;
   }
-  return `${primary}: şehir içi taşınma ve ${name} çıkışlı/varışlı şehirler arası evden eve nakliyat. ${hub.location.region} bölgesinde${district ? ` ${district} ve çevresi` : ""} teslim planı. Rotanızı seçin, teklif alın.`;
+  return `${primary}: ${name} çıkışlı veya varışlı ticari yük taşıma. ${hub.location.region} bölgesinde${district ? ` ${district} ve çevresi` : ""} yükleriniz için komple ve parsiyel nakliye teklifi alın.`;
 }
 
 export function districtTitle(districtName: string): string {
-  return brandedTitle(locationNakliyatHeading(districtName));
+  return `${locationNakliyatHeading(districtName)} | Ticari Yük Taşıma | ${company.companyName}`;
 }
 
 export function districtDescription(districtName: string, provinceName: string): string {
-  return `${locationNakliyatHeading(districtName)}: ${provinceName} içinde ${districtName} çıkışlı ve varışlı şehir içi, ilçeler arası ve şehirler arası evden eve nakliyat, parça eşya ve eşya taşıma için teklif alın.`;
+  return `${locationNakliyatHeading(districtName)}: ${provinceName} içinde ${districtName} çıkışlı ve varışlı ticari yük, paletli ürün ve ekipman nakliyesi için teklif alın.`;
 }
 
 export function absoluteUrl(path = "/"): string {
@@ -90,13 +91,13 @@ export function homeMetadata(): Metadata {
       siteName: company.companyName,
       locale: siteConfig.locale,
       type: "website",
-      images: [{ url: "/images/home-hero.webp", alt: "Evden eve nakliyat", width: 1200, height: 800 }],
+      images: [{ url: "/images/fallback-truck.webp", alt: "Ticari yük nakliyesi", width: 1200, height: 800 }],
     },
     twitter: {
       card: "summary_large_image",
       title: siteConfig.defaultTitle,
       description: siteConfig.defaultDescription,
-      images: ["/images/home-hero.webp"],
+      images: ["/images/fallback-truck.webp"],
     },
   };
 }

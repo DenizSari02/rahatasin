@@ -11,98 +11,89 @@ import { whatsappUrl } from "@/lib/whatsapp";
 
 const cargoCards = [
   {
-    title: "Evden eve nakliyat",
-    text: "Şehir içi ve şehirler arası taşınmalarda evinizin eşyası ihtiyacınıza uygun araçla planlanır.",
-    image: ABOUT_IMAGES.household,
-    alt: "Ev eşyalarının kamyona yüklenmesi",
-  },
-  {
-    title: "Parça eşya taşıma",
-    text: "Birkaç parça mobilya, koli veya oda ölçeğinde eşya taşıma talepleri için kamyonet ve kamyon seçenekleri.",
-    image: ABOUT_IMAGES.partial,
-    alt: "Parça eşya taşıma",
-  },
-  {
-    title: "Öğrenci eşyası",
-    text: "Yurt, ev ve şehir değişiminde öğrenci eşyası taşıma. Hacme göre kamyonet öne çıkar.",
+    title: "Komple yük taşıma",
+    text: "Bir işletmenin yükünün uygun araçla tek sevkiyat olarak taşınması.",
     image: ABOUT_IMAGES.fullLoad,
-    alt: "Öğrenci eşyası taşıma",
+    alt: "Komple ticari yük nakliyesi",
   },
   {
-    title: "İlçeden ilçeye taşınma",
-    text: "Aynı il içinde veya iller arasında ilçeden ilçeye evden eve nakliyat talepleri alınır.",
+    title: "Parsiyel yük taşıma",
+    text: "Tam araç gerektirmeyen ticari yükler için parsiyel taşıma talebi.",
+    image: ABOUT_IMAGES.partial,
+    alt: "Parsiyel ticari yük",
+  },
+  {
+    title: "Paletli yük taşıma",
+    text: "Paletli ticari ürün ve malzemelerin şehir içi / şehirler arası taşınması.",
     image: ABOUT_IMAGES.commercial,
-    alt: "İlçeler arası evden eve nakliyat",
+    alt: "Paletli ticari yükleme",
   },
   {
-    title: "Ofis taşıma",
-    text: "Ofis ve iş yeri eşyası taşıma hizmetimiz de vardır. Montaj veya paketleme vaat edilmez; ihtiyacınız formda sorulur.",
-    image: ABOUT_IMAGES.household,
-    alt: "Ofis eşyası taşıma",
+    title: "Makine ve ekipman",
+    text: "İşletme ekipmanları ve makineler için nakliye talepleri alınır.",
+    image: ABOUT_IMAGES.mission,
+    alt: "Makine ve ekipman nakliyesi",
+  },
+  {
+    title: "Ticari ürün taşıma",
+    text: "Üretici, toptancı, mağaza ve e-ticaret işletmelerinin ürün sevkiyatları.",
+    image: ABOUT_IMAGES.vision,
+    alt: "Ticari ürün sevkiyatı",
   },
   {
     title: "Kamyon / kamyonet",
-    text: "Eşya hacmine ve teslim adresine göre kamyon veya kamyonet seçenekleri değerlendirilir.",
-    image: ABOUT_IMAGES.mission,
-    alt: "Kamyon ve kamyonet ile evden eve nakliyat",
+    text: "Formda araç tercihi belirtilebilir. Kesin araç tipi yetkili işletme tarafından değerlendirilir.",
+    image: ABOUT_IMAGES.household,
+    alt: "Kamyon ve kamyonet nakliye",
   },
 ];
 
 const steps = [
   {
-    title: "Rota",
-    text: "Eşyanızın nereden alınacağını ve nereye taşınacağını belirtin. Şehir içi de seçilebilir.",
+    title: "Yük bilgilerini paylaş",
+    text: "Nereden nereye gideceğini ve yük detaylarını belirtin.",
   },
   {
-    title: "Ev bilgisi",
-    text: "Ev tipi, kat, asansör ve taşınma tarihini paylaşın. Paketleme veya dış cephe asansörü ihtiyacı varsa belirtin.",
+    title: "Talep yönlendirilsin",
+    text: "Talebiniz ilgili yetkili işletmeye iletilir. RahaTaşı araç seçmez, taşıma yapmaz.",
   },
   {
-    title: "Araç seçeneği",
-    text: "Kamyon veya kamyonet ihtiyacı eşya hacmine ve adrese göre değerlendirilir.",
-  },
-  {
-    title: "Teklif",
-    text: "Size özel fiyat teklifi hazırlanır. Sabit tarife yayınlanmaz.",
-  },
-  {
-    title: "Taşınma",
-    text: "Anlaşılan plana göre eşya çıkış adresinden varış adresine taşınır.",
+    title: "Yetkili işletmeyle devam edin",
+    text: "Taşıma koşulları ve teklif, yönlendirilen yetkili işletme üzerinden konuşulur.",
   },
 ];
 
 const reasons = [
   {
-    title: "Türkiye geneli taşınma",
-    text: "81 il ve ilçeler arasında şehir içi, ilçeden ilçeye ve şehirler arası evden eve nakliyat.",
+    title: "Talep yönlendirme",
+    text: "Ticari yük talebiniz toplanır ve ilgili yetkili işletmeye iletilir.",
   },
   {
-    title: "Eşyanıza uygun araç",
-    text: "Hacme ve teslim adresine göre kamyon veya kamyonet değerlendirilir.",
+    title: "Şehirler arası rota ağı",
+    text: "81 il ve ilçeler arasında ticari yük talepleri alınır.",
   },
   {
-    title: "Evden eve ve parça eşya",
-    text: "Tüm ev taşınması veya birkaç parça / öğrenci eşyası ayrı planlanır.",
+    title: "Teklif odaklı süreç",
+    text: "Yük bilgisiyle teklif talebi oluşur. Sabit tarife yayınlanmaz.",
   },
   {
-    title: "Size özel fiyat",
-    text: "Rota, eşya hacmi ve araç ihtiyacına göre teklif alınır. Sabit tarife yayınlanmaz.",
+    title: "İşletme yük talepleri",
+    text: "Üretici, toptancı, mağaza ve e-ticaret sevkiyat talepleri sade bir formda toplanır.",
   },
   {
-    title: "Telefon / WhatsApp",
-    text: "Teklif sonrası telefon veya WhatsApp üzerinden süreç netleştirilir.",
+    title: "Komple ve parsiyel talep türleri",
+    text: "Tam araç veya daha küçük ticari gönderiler ayrı belirtilir.",
   },
 ];
 
 const trustItems = [
-  "Rota bazlı değerlendirme",
-  "Eşyanıza uygun araç seçenekleri",
-  "Taşınma öncesi fiyat talebi",
-  "Telefon ve WhatsApp iletişimi",
+  "Talep yönlendirme",
+  "Şehirler arası geniş rota ağı",
+  "Teklif odaklı hızlı süreç",
+  "Komple ve parsiyel talep türleri",
 ];
 
-const aboutWhatsappMessage =
-  "Merhaba, evden eve nakliyat için fiyat teklifi almak istiyorum.";
+const aboutWhatsappMessage = "Merhaba, işletme yükümüz için nakliye teklifi almak istiyorum.";
 
 export function AboutPageView() {
   const whatsapp = hasWhatsapp() ? whatsappUrl(aboutWhatsappMessage) : "";
@@ -115,7 +106,7 @@ export function AboutPageView() {
         <div className="hero-parallax-layer absolute inset-0">
           <CoverImage
             src={ABOUT_IMAGES.hero}
-            alt="Şehirler arası evden eve nakliyat"
+            alt="Ticari yük nakliyesi ve lojistik operasyon"
             priority
             sizes="100vw"
             motion="hero"
@@ -129,24 +120,24 @@ export function AboutPageView() {
             className="hero-stagger mb-4 inline-flex w-fit rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-accent"
             style={{ ["--d" as string]: "0.06s" }}
           >
-            RahaTaşın
+            {company.companyName}
           </p>
           <h1
             className="hero-stagger max-w-4xl text-[2.15rem] font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl"
             style={{ ["--d" as string]: "0.14s" }}
           >
-            Evinizi veya Eşyalarınızı Taşıyoruz
+            İşletmenizin yük talebini yetkili işletmeye yönlendiren platform
           </h1>
           <p
             className="hero-stagger mt-5 max-w-2xl text-base leading-7 text-white/85 sm:text-lg"
             style={{ ["--d" as string]: "0.22s" }}
           >
-            Şehir içi ve şehirler arası evden eve nakliyatta, parça eşya ve öğrenci eşyası için ihtiyacınıza uygun
-            araç seçenekleriyle yanınızdayız.
+            RahaTaşı, ticari yük taleplerini toplayan ve ilgili yetkili işletmeye yönlendiren bir platformdur. Taşıma
+            hizmeti vermez; taşıma organizatörü değildir.
           </p>
           <div className="hero-stagger mt-8 flex flex-wrap gap-3" style={{ ["--d" as string]: "0.3s" }}>
             <ButtonLink href="/teklif" variant="primary">
-              Nakliye Fiyatı Al
+              Ücretsiz Teklif Al
             </ButtonLink>
             {whatsapp ? (
               <TrackedCta
@@ -155,7 +146,7 @@ export function AboutPageView() {
                 className="btn-premium inline-flex items-center justify-center rounded-lg border border-white/35 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur-sm hover:bg-white/20"
                 external
               >
-                WhatsApp’tan Ulaş
+                WhatsApp’tan Sor
               </TrackedCta>
             ) : null}
           </div>
@@ -165,23 +156,19 @@ export function AboutPageView() {
       <Section>
         <div className="mx-auto max-w-3xl">
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">Hakkımızda</p>
-          <h2 className="editorial-title mt-3 text-3xl text-navy sm:text-4xl">Biz Kimiz</h2>
+          <h2 className="editorial-title mt-3 text-3xl text-navy sm:text-4xl">RahaTaşı ne yapar?</h2>
           <div className="route-copy mt-6 space-y-4 text-muted">
             <p>
-              RahaTaşın, evini veya eşyalarını taşımak isteyen bireysel müşteriler için şehir içi ve şehirler
-              arası evden eve nakliyat sunmak üzere kurulmuş bir nakliye markasıdır.
+              RahaTaşı, ticari yük taleplerini toplayan ve ilgili yetkili işletmeye yönlendiren bir platformdur. Taşıma
+              hizmeti vermez; taşıma organizatörü değildir.
             </p>
             <p>
-              İster tüm evinizi, ister birkaç parça eşyanızı, ister öğrenci eşyanızı başka bir ilçeye veya şehre
-              taşımak isteyin; eşyanıza ve rotanıza uygun araç seçeneklerini belirlemeyi hedefliyoruz.
+              Üreticiler, fabrikalar, toptancılar, mağazalar, e-ticaret işletmeleri ve düzenli sevkiyat yapan firmalar
+              yük bilgilerini paylaşarak komple, parsiyel veya paletli taşıma talebi bırakabilir.
             </p>
             <p>
-              İzmir’den İstanbul’a, aynı il içinde ilçeden ilçeye veya Türkiye’nin farklı iki noktası arasında
-              taşınma ihtiyacınız olduğunda rota ve eşya bilgilerinizi bize iletebilirsiniz.
-            </p>
-            <p>
-              Evden eve ve parça eşya taşıma seçenekleriyle kamyon, kamyonet ve eşyanızın niteliğine uygun araç
-              alternatiflerini değerlendiriyoruz. Ofis taşıma hizmetimiz de vardır.
+              Amaç bireysel ev nakliyesi veya taşıma organizasyonu sunmak değil; ticari yük talebini toplayıp ilgili
+              yetkili işletmeye iletmektir.
             </p>
           </div>
         </div>
@@ -189,8 +176,8 @@ export function AboutPageView() {
 
       <Section className="bg-sand">
         <SectionHeading
-          title="Ne Taşıyoruz?"
-          description="Evden eve nakliyat, parça eşya, öğrenci eşyası ve ihtiyaç halinde ofis taşıma için rota ve araç seçeneklerini değerlendiriyoruz."
+          title="Hangi yük talepleri alınır?"
+          description="Komple, parsiyel, paletli yük ve ekipman taleplerini tek formda toplayın. RahaTaşı taşıma yapmaz."
         />
         <div className="grid gap-5 sm:grid-cols-2">
           {cargoCards.map((card) => (
@@ -208,8 +195,8 @@ export function AboutPageView() {
       </Section>
 
       <Section>
-          <SectionHeading title="Nasıl Çalışıyoruz?" />
-        <ol className="about-timeline grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+        <SectionHeading title="Nasıl çalışır?" />
+        <ol className="about-timeline grid gap-6 sm:grid-cols-3">
           {steps.map((step, index) => (
             <li key={step.title}>
               <Reveal className="h-full rounded-2xl border border-navy/10 bg-white p-6">
@@ -229,7 +216,7 @@ export function AboutPageView() {
           <div className="relative min-h-[280px] lg:min-h-[460px]">
             <CoverImage
               src={ABOUT_IMAGES.vision}
-              alt="Şehirler arası evden eve nakliyat için taşıma aracı"
+              alt="Şehirler arası ticari yük nakliyesi"
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover object-center"
             />
@@ -238,13 +225,12 @@ export function AboutPageView() {
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">Yön</p>
             <h2 className="editorial-title mt-3 text-3xl text-navy sm:text-4xl">Vizyonumuz</h2>
             <p className="route-copy mt-4 text-muted">
-              Şehirler arası nakliye ihtiyacını karmaşık telefon görüşmeleri ve belirsiz süreçlerden çıkararak,
-              müşterinin rotasını ve eşyasını kolayca belirtebildiği, hızlı şekilde taşınma seçeneğine ulaşabildiği
-              modern bir nakliyat deneyimine dönüştürmek.
+              İşletmelerin ticari yük talebini karmaşık süreçlerden çıkararak ilgili yetkili işletmeye sade biçimde
+              iletebildiği bir deneyim sunmak.
             </p>
             <p className="route-copy mt-4 text-muted">
-              Hedefimiz, Türkiye’nin farklı noktaları arasındaki evden eve taşınma ihtiyaçlarında erişilebilir, anlaşılır ve
-              güvenilir bir nakliyat deneyimi sunmaktır.
+              Hedefimiz, Türkiye’nin farklı noktaları arasındaki ticari sevkiyatlarda anlaşılır ve erişilebilir bir
+              teklif süreci sağlamaktır.
             </p>
           </div>
         </div>
@@ -256,19 +242,18 @@ export function AboutPageView() {
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">Yaklaşım</p>
             <h2 className="editorial-title mt-3 text-3xl text-navy sm:text-4xl">Misyonumuz</h2>
             <p className="route-copy mt-4 text-muted">
-              Her taşınmanın aynı olmadığını biliyoruz. Birkaç parça eşya ile tüm evin, şehir içi kısa bir rota ile
-              şehirler arası uzun bir hattın ihtiyaçları birbirinden farklıdır.
+              Her yük aynı değildir. Paletli ürün, koli, makine veya komple ticari mal; şehir içi kısa hat ile şehirler
+              arası uzun hat farklı planlanır.
             </p>
             <p className="route-copy mt-4 text-muted">
-              Bu nedenle amacımız; eşyanın niteliğini, hacmini, rotasını ve taşıma zamanını değerlendirerek
-              müşteriye ihtiyacına uygun taşıma seçenekleri sunmak ve süreci mümkün olduğunca kolay hale
-              getirmektir.
+              Amacımız; yükün niteliğini, miktarını, rotasını ve zamanını toplayarak talebi ilgili yetkili işletmeye
+              yönlendirmektir. RahaTaşı taşıma yapmaz.
             </p>
           </div>
           <div className="relative order-1 min-h-[280px] lg:order-2 lg:min-h-[460px]">
             <CoverImage
               src={ABOUT_IMAGES.mission}
-              alt="Yeni eve taşınmada kamyonet ile ev eşyası"
+              alt="Kamyon ile ticari yük nakliyesi"
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover object-center"
             />
@@ -279,7 +264,7 @@ export function AboutPageView() {
       <section className="bg-navy py-16 text-white lg:py-24">
         <Reveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">Güven</p>
-          <h2 className="editorial-title mt-3 text-center text-3xl sm:text-4xl">Neden RahaTaşın?</h2>
+          <h2 className="editorial-title mt-3 text-center text-3xl sm:text-4xl">Neden {company.companyName}?</h2>
           <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {reasons.map((item) => (
               <article key={item.title} className="rounded-2xl border border-white/12 bg-white/6 p-6">
@@ -298,10 +283,10 @@ export function AboutPageView() {
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">Kapsam</p>
               <h2 className="editorial-title mt-3 text-3xl sm:text-4xl">Türkiye Geneli</h2>
               <p className="mt-4 max-w-xl text-sm leading-7 text-white/80 sm:text-base">
-              Türkiye’nin 81 ili ve ilçeleri arasında evden eve nakliyat ve parça eşya talebi oluşturabilirsiniz.
+                Türkiye’nin 81 ili ve ilçeleri arasında ticari yük ve parsiyel nakliye talebi oluşturabilirsiniz.
               </p>
               <p className="mt-4 max-w-xl text-sm leading-7 text-white/80 sm:text-base">
-                Nereden ve nereye taşıma yapmak istediğinizi belirtin; rotanıza uygun seçenekleri değerlendirelim.
+                Nereden ve nereye göndermek istediğinizi belirtin; talebiniz ilgili yetkili işletmeye yönlendirilir.
               </p>
             </div>
             <TurkeyCoverage />
@@ -311,11 +296,10 @@ export function AboutPageView() {
 
       <Section>
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="editorial-title text-3xl text-navy sm:text-4xl">Taşıma Başlamadan Önce Ne Olacağını Bilin</h2>
+          <h2 className="editorial-title text-3xl text-navy sm:text-4xl">Teklif almadan önce ne gerekir?</h2>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-muted sm:text-base">
-            Nakliye kararında yalnızca fiyat değil, doğru araç ve doğru taşıma planı da önemlidir. Bu nedenle teklif
-            talebinde rota, ev tipi, kat ve taşınma tarihi gibi bilgileri alarak ihtiyacı daha doğru
-            değerlendirmeyi amaçlıyoruz.
+            Talebin doğru işletmeye iletilmesi için rota, yük türü, miktar ve yükleme tarihi gibi bilgiler yeterlidir.
+            Araç seçimini RahaTaşı yapmaz.
           </p>
           <ul className="mt-8 grid gap-3 text-left sm:grid-cols-2">
             {trustItems.map((item) => (
@@ -329,19 +313,16 @@ export function AboutPageView() {
 
       <Section className="bg-sand">
         <div className="surface-glow rounded-2xl bg-navy px-6 py-12 text-center text-white sm:px-10 sm:py-16">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">
-            Taşıma talebinizi oluşturun
-          </p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">Yük talebinizi oluşturun</p>
           <h2 className="editorial-title mx-auto mt-4 max-w-3xl text-3xl sm:text-4xl lg:text-5xl">
-            Size Özel Fiyat
+            Ücretsiz Teklif Alın
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-white/80 sm:text-base">
-            Çıkış ve varış noktanızı belirtin, taşıma detaylarınızı paylaşın ve rotanıza özel fiyat teklifinizi
-            isteyin.
+            Çıkış ve varış noktanızı belirtin, yük detaylarınızı paylaşın. Talebiniz ilgili yetkili işletmeye yönlendirilir.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <ButtonLink href="/teklif" variant="primary">
-              Nakliye Fiyatı Al
+              Ücretsiz Teklif Al
             </ButtonLink>
             {whatsapp ? (
               <TrackedCta
@@ -350,7 +331,7 @@ export function AboutPageView() {
                 className="btn-premium inline-flex items-center justify-center rounded-lg border border-white/35 bg-white/10 px-5 py-3 text-sm font-semibold text-white hover:bg-white/20"
                 external
               >
-                WhatsApp’tan Fiyat Sor
+                WhatsApp’tan Sor
               </TrackedCta>
             ) : null}
             {phone ? (

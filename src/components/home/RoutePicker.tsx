@@ -76,7 +76,7 @@ export function RoutePicker({
             ready ? "opacity-100" : "opacity-80"
           }`}
         >
-          Fiyat Gör
+          Teklif Al
           <span className="btn-arrow ml-1" aria-hidden="true">
             →
           </span>

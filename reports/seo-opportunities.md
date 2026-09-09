@@ -1,6 +1,6 @@
 # SEO opportunities
 
-Oluşturulma: 2026-08-23T13:41:13.559Z
+Oluşturulma: 2026-09-09T06:42:37.363Z
 
 No Search Console data available
 

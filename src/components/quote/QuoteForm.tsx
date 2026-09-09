@@ -5,15 +5,13 @@ import { TrackedCta } from "@/components/analytics/TrackedCta";
 import { TurnstileField, hasTurnstileSiteKey } from "@/components/quote/TurnstileField";
 import { LocationField } from "@/components/ui/LocationField";
 import { trackAdsConversion, trackEvent } from "@/lib/analytics";
-import { hasPhone, hasWhatsapp, phoneHref } from "@/lib/company";
+import { hasPhone, hasWhatsapp, phoneHref, platformCopy } from "@/lib/company";
 import {
-  elevatorOptions,
-  floorOptions,
-  homeTypes,
+  cargoTypes,
   HUB_SLUG,
-  moveTypes,
-  needOptions,
+  loadingMethods,
   type LocationOption,
+  vehiclePreferences,
 } from "@/lib/constants";
 import { utmFromLocation } from "@/lib/utm";
 import { quoteWhatsappMessage, whatsappUrl } from "@/lib/whatsapp";
@@ -35,14 +33,12 @@ const initial = {
   phone: "",
   from: HUB_SLUG,
   to: "",
-  moveType: "Evden eve nakliyat",
-  homeType: "",
-  originFloor: "",
-  destFloor: "",
-  buildingElevator: "",
-  facadeLiftNeeded: "",
-  packingNeeded: "",
-  specialItems: "",
+  cargoType: "",
+  weight: "",
+  quantity: "",
+  vehiclePreference: "Bilmiyorum / belirtmek istemiyorum",
+  loadingMethod: "Diğer / bilmiyorum",
+  companyName: "",
   date: "",
   notes: "",
   website: "",
@@ -55,7 +51,7 @@ export function QuoteForm({
   routeSlug = "",
   heading,
   lead,
-  submitLabel = "Fiyat Teklifi İste",
+  submitLabel = "Ücretsiz Teklif Al",
 }: Props) {
   const startedAt = useRef(Date.now());
   const startedTracked = useRef(false);
@@ -65,7 +61,6 @@ export function QuoteForm({
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState<typeof form | null>(null);
   const [turnstileToken, setTurnstileToken] = useState("");
-  const showHomeType = form.moveType === "Evden eve nakliyat";
 
   function update(field: keyof typeof form, value: string) {
     if (!startedTracked.current) {
@@ -104,14 +99,12 @@ export function QuoteForm({
           phone: form.phone,
           from: form.from,
           to: form.to,
-          moveType: form.moveType,
-          homeType: showHomeType ? form.homeType : "",
-          originFloor: form.originFloor,
-          destFloor: form.destFloor,
-          buildingElevator: form.buildingElevator,
-          facadeLiftNeeded: form.facadeLiftNeeded,
-          packingNeeded: form.packingNeeded,
-          specialItems: form.specialItems,
+          cargoType: form.cargoType,
+          weight: form.weight,
+          quantity: form.quantity,
+          vehiclePreference: form.vehiclePreference,
+          loadingMethod: form.loadingMethod,
+          companyName: form.companyName,
           date: form.date,
           notes: form.notes,
           website: form.website,
@@ -174,7 +167,7 @@ export function QuoteForm({
       trackAdsConversion();
       setSubmitted(form);
       setStatus("ok");
-      setMessage(payload.message ?? "Talebiniz alındı.");
+      setMessage(payload.message ?? platformCopy.formSuccess);
       setForm({ ...initial, from: defaultFrom, to: defaultTo });
       setTurnstileToken("");
       startedAt.current = Date.now();
@@ -193,12 +186,13 @@ export function QuoteForm({
         name: data.name,
         fromName,
         toName,
-        moveType: data.moveType,
-        homeType: data.homeType,
-        originFloor: data.originFloor,
-        destFloor: data.destFloor,
+        cargoType: data.cargoType,
+        weight: data.weight,
+        quantity: data.quantity,
+        vehiclePreference: data.vehiclePreference,
+        loadingMethod: data.loadingMethod,
+        companyName: data.companyName,
         date: data.date,
-        specialItems: data.specialItems,
         notes: data.notes,
       }),
     );
@@ -313,99 +307,69 @@ export function QuoteForm({
           />
           {errors.to ? <p className="mt-1 text-xs text-red-600">{errors.to}</p> : null}
         </div>
-        <Field label="Taşınma türü" error={errors.moveType}>
-          <select value={form.moveType} onChange={(e) => update("moveType", e.target.value)} className={inputClass}>
-            {moveTypes.map((item) => (
+        <Field label="Yük türü" error={errors.cargoType}>
+          <select required value={form.cargoType} onChange={(e) => update("cargoType", e.target.value)} className={inputClass}>
+            <option value="">Seçin</option>
+            {cargoTypes.map((item) => (
               <option key={item} value={item}>
                 {item}
               </option>
             ))}
           </select>
         </Field>
-        {showHomeType ? (
-          <Field label="Ev tipi" error={errors.homeType}>
-            <select value={form.homeType} onChange={(e) => update("homeType", e.target.value)} className={inputClass}>
-              <option value="">Seçin</option>
-              {homeTypes.map((item) => (
-                <option key={item} value={item}>
-                  {item}
-                </option>
-              ))}
-            </select>
-          </Field>
-        ) : null}
-        <Field label="Çıkış katı" error={errors.originFloor}>
-          <select value={form.originFloor} onChange={(e) => update("originFloor", e.target.value)} className={inputClass}>
-            <option value="">Seçin</option>
-            {floorOptions.map((item) => (
-              <option key={`from-${item}`} value={item}>
-                {item}
-              </option>
-            ))}
-          </select>
+        <Field label="Yaklaşık ağırlık" error={errors.weight}>
+          <input
+            value={form.weight}
+            onChange={(e) => update("weight", e.target.value)}
+            className={inputClass}
+            placeholder="Örn. 800 kg veya 2 ton"
+          />
         </Field>
-        <Field label="Varış katı" error={errors.destFloor}>
-          <select value={form.destFloor} onChange={(e) => update("destFloor", e.target.value)} className={inputClass}>
-            <option value="">Seçin</option>
-            {floorOptions.map((item) => (
-              <option key={`to-${item}`} value={item}>
-                {item}
-              </option>
-            ))}
-          </select>
+        <Field label="Yük miktarı" error={errors.quantity}>
+          <input
+            value={form.quantity}
+            onChange={(e) => update("quantity", e.target.value)}
+            className={inputClass}
+            placeholder="Örn. 4 palet, 20 koli"
+          />
         </Field>
-        <Field label="Bina asansörü" error={errors.buildingElevator}>
+        <Field label="Tercih edilen araç" error={errors.vehiclePreference}>
           <select
-            value={form.buildingElevator}
-            onChange={(e) => update("buildingElevator", e.target.value)}
+            value={form.vehiclePreference}
+            onChange={(e) => update("vehiclePreference", e.target.value)}
             className={inputClass}
           >
-            <option value="">Seçin</option>
-            {elevatorOptions.map((item) => (
+            {vehiclePreferences.map((item) => (
               <option key={item} value={item}>
                 {item}
               </option>
             ))}
           </select>
         </Field>
-        <Field label="Dış cephe taşıma asansörü ihtiyacı" error={errors.facadeLiftNeeded}>
-          <select
-            value={form.facadeLiftNeeded}
-            onChange={(e) => update("facadeLiftNeeded", e.target.value)}
-            className={inputClass}
-          >
-            <option value="">Seçin</option>
-            {needOptions.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
-            ))}
-          </select>
-        </Field>
-        <Field label="Paketleme ihtiyacı" error={errors.packingNeeded}>
-          <select value={form.packingNeeded} onChange={(e) => update("packingNeeded", e.target.value)} className={inputClass}>
-            <option value="">Seçin</option>
-            {needOptions.map((item) => (
-              <option key={`pack-${item}`} value={item}>
-                {item}
-              </option>
-            ))}
-          </select>
-        </Field>
-        <Field label="Taşınma tarihi" error={errors.date}>
+        <Field label="Yükleme tarihi" error={errors.date}>
           <input required type="date" value={form.date} onChange={(e) => update("date", e.target.value)} className={inputClass} />
         </Field>
+        <Field label="Yükleme şekli" error={errors.loadingMethod}>
+          <select
+            value={form.loadingMethod}
+            onChange={(e) => update("loadingMethod", e.target.value)}
+            className={inputClass}
+          >
+            {loadingMethods.map((item) => (
+              <option key={item} value={item}>
+                {item}
+              </option>
+            ))}
+          </select>
+        </Field>
       </div>
-      <p className="text-xs leading-5 text-muted">
-        Dış cephe asansörü, paketleme, sigorta veya montaj ihtiyacı formda bilgi olarak alınır. Bu sayfada bu hizmetler
-        için kesin vaat verilmez.
-      </p>
-      <Field label="Özel eşyalar" error={errors.specialItems}>
-        <textarea
-          value={form.specialItems}
-          onChange={(e) => update("specialItems", e.target.value)}
-          className={`${inputClass} min-h-20`}
-          placeholder="Piyano, antika, akvaryum, büyük dolap vb. varsa yazın"
+      <Field label="Firma adı (opsiyonel)" error={errors.companyName}>
+        <input
+          autoComplete="organization"
+          value={form.companyName}
+          onChange={(e) => update("companyName", e.target.value)}
+          className={inputClass}
+          placeholder="İşletme adı"
         />
       </Field>
       <div className="grid gap-4 sm:grid-cols-2">
@@ -431,12 +395,12 @@ export function QuoteForm({
           />
         </Field>
       </div>
-      <Field label="Ek not" error={errors.notes}>
+      <Field label="Ek açıklama" error={errors.notes}>
         <textarea
           value={form.notes}
           onChange={(e) => update("notes", e.target.value)}
           className={`${inputClass} min-h-20`}
-          placeholder="Site girişi, dar merdiven, tercih ettiğiniz saat aralığı"
+          placeholder="Yük ölçüleri, rampa/forklift, tercih ettiğiniz saat aralığı"
         />
       </Field>
       {errors.form ? <p className="text-sm text-red-600">{errors.form}</p> : null}

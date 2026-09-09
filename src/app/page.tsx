@@ -12,7 +12,7 @@ import { QuoteForm } from "@/components/quote/QuoteForm";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Section } from "@/components/ui/Section";
 import { homeFaqs } from "@/lib/content";
-import { homeBreadcrumbJsonLd, localBusinessJsonLd } from "@/lib/jsonld";
+import { homeJsonLdGraph } from "@/lib/jsonld";
 import { homeMarketing } from "@/lib/marketing";
 import { getAllRoutes } from "@/lib/routes";
 import { locationSelectOptions } from "@/lib/quote";
@@ -27,8 +27,7 @@ export default function HomePage() {
 
   return (
     <>
-      <JsonLd data={localBusinessJsonLd()} />
-      <JsonLd data={homeBreadcrumbJsonLd()} />
+      <JsonLd data={homeJsonLdGraph()} />
       <Hero options={options} catalogSlugs={catalogSlugs} />
       <CampaignBanner routeSlug="home" />
       <FeatureBar />

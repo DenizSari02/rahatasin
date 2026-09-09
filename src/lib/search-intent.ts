@@ -34,20 +34,20 @@ export function buildSearchIntent(route: RouteRecord): SearchIntent {
   const pair = `${from.name} ${to.name}`;
 
   const secondary = [
-    kw(from, to, "evden eve nakliyat"),
-    kw(from, to, "şehirler arası evden eve nakliyat"),
-    kw(from, to, "eşya taşıma"),
-    kw(from, to, "parça eşya taşıma"),
+    kw(from, to, "nakliyat"),
+    kw(from, to, "yük taşıma"),
+    kw(from, to, "ticari nakliyat"),
+    kw(from, to, "şehirler arası yük taşıma"),
     kw(from, to, "nakliye"),
   ];
-  secondary.push(kw(from, to, "parça eşya"), kw(from, to, "öğrenci eşyası"));
+  secondary.push(kw(from, to, "parsiyel yük"), kw(from, to, "komple yük"));
   if (haul !== "short") secondary.push(kw(from, to, "kamyon"), kw(from, to, "kamyonet"));
 
   const questions = [
     `${pair} nakliyat ne kadar?`,
-    `${pair} evden eve nakliye kaç saat sürer?`,
+    `${pair} yük taşıma kaç saat sürer?`,
     "Hangi araç uygundur?",
-    "Parça eşya taşınır mı?",
+    "Parsiyel yük taşınır mı?",
     "Dönüş seferi nasıl bulunur?",
   ];
 
@@ -56,8 +56,8 @@ export function buildSearchIntent(route: RouteRecord): SearchIntent {
     secondaryKeywords: [...new Set(secondary)],
     commercialKeywords: [
       kw(from, to, "nakliyat fiyatları"),
-      kw(from, to, "evden eve fiyat"),
-      kw(from, to, "eşya taşıma fiyatı"),
+      kw(from, to, "ticari yük fiyat"),
+      kw(from, to, "yük taşıma fiyatı"),
     ],
     questionKeywords: questions,
   };

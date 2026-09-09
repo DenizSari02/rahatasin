@@ -14,8 +14,8 @@ export default function TermsPage() {
       <article className="mx-auto max-w-3xl space-y-4 text-sm leading-7 text-muted">
         <h1 className="text-3xl font-bold text-navy">Kullanım koşulları</h1>
         <p>
-          Bu site, {company.companyName} tarafından {company.city} merkezli kara nakliyat hizmetleri hakkında bilgi
-          vermek ve teklif talebi toplamak için sunulur.
+          Bu site, {company.companyName} tarafından ticari yük talebi toplamak ve ilgili yetkili işletmeye yönlendirmek
+          için sunulur. {company.companyName} taşıma hizmeti vermez; taşıma organizatörü değildir.
         </p>
         <p>
           Rota sayfalarındaki mesafe, süre ve güzergâh bilgileri yaklaşıktır; rota ve trafik koşullarına göre

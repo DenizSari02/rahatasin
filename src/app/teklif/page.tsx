@@ -23,16 +23,16 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
     return {
       title: { absolute: title },
       description: same
-        ? `${from} içinde evden eve nakliyat ve parça eşya taşıma için teklif alın.`
-        : `${from} çıkışlı ${to} varışlı evden eve nakliyat ve parça eşya taşıma için teklif alın.`,
+        ? `${from} içinde ticari yük talebinizi iletin; ilgili yetkili işletmeye yönlendirilir.`
+        : `${from} çıkışlı ${to} varışlı ticari yük talebinizi iletin; ilgili yetkili işletmeye yönlendirilir.`,
       alternates: { canonical: "/teklif" },
       robots: { index: false, follow: true },
     };
   }
   return {
-    title: brandedTitle("Nakliyat Fiyatı Alın"),
+    title: brandedTitle("Nakliye Teklifi Alın"),
     description:
-      "Nereden, nereye, ev tipi ve kat bilgisiyle ücretsiz fiyat teklifi alın. Şehir içi ve şehirler arası evden eve nakliyat talebi bırakabilirsiniz.",
+      "Nereden, nereye ve yük bilgilerinizle ticari yük talebi bırakın. RahaTaşı taşıma yapmaz; ilgili yetkili işletmeye yönlendirir.",
     alternates: { canonical: "/teklif" },
     robots: { index: true, follow: true },
   };

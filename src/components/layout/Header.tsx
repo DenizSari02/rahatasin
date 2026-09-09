@@ -41,7 +41,7 @@ export function Header() {
             </TrackedCta>
           ) : null}
           <ButtonLink href="/teklif" variant="primary" className="px-4 py-2.5">
-            Fiyat Al
+            Teklif Al
           </ButtonLink>
         </div>
 

@@ -205,7 +205,7 @@ export function RoutePageView({ route, content, options, quoteFrom, quoteTo }: P
         <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">Hizmetler</p>
         <h2 className="editorial-title mt-3 text-3xl text-navy sm:text-4xl">{content.headings.service}</h2>
         <p className="route-copy mt-4 max-w-3xl text-muted">
-          {route.from.name} {route.to.name} evden eve nakliyat hattında parça eşya ve öğrenci eşyası da
+          {route.from.name} {route.to.name} ticari yük taşıma hattında komple ve parsiyel seçenekler de
           değerlendirilir.
         </p>
         <RouteServiceCards route={route} content={content} />
@@ -215,7 +215,7 @@ export function RoutePageView({ route, content, options, quoteFrom, quoteTo }: P
 
       {content.showParsiyelBlock ? (
         <Section className="bg-sand">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">Parça eşya</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">Parsiyel yük</p>
           <h2 className="editorial-title mt-3 max-w-2xl text-3xl text-navy sm:text-4xl">{content.parsiyelTitle}</h2>
           <p className="route-copy mt-4 max-w-3xl text-muted">{content.parsiyelLead}</p>
           <div className="mt-10 grid gap-10 sm:grid-cols-2">

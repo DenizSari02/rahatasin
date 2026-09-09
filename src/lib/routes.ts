@@ -196,9 +196,9 @@ function uniquePush(target: RouteRecord[], seen: Set<string>, items: RouteRecord
 
 export function relatedAnchor(seed: string, target: RouteRecord): string {
   const variants = [
-    `${target.from.name} ${target.to.name} evden eve nakliyat`,
-    `${den(target.from.name)} ${aTo(target.to.name)} evden eve`,
-    `${target.to.name} yönü eşya taşıma`,
+    `${target.from.name} ${target.to.name} Nakliyat`,
+    `${den(target.from.name)} ${aTo(target.to.name)} ticari nakliyat`,
+    `${target.to.name} yönü yük taşıma`,
     `${target.from.name} → ${target.to.name}`,
   ];
   return variants[variantIndex(`${seed}:${target.slug}`, variants.length)];

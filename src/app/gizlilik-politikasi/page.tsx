@@ -15,7 +15,7 @@ export default function PrivacyPage() {
         <h1 className="text-3xl font-bold text-navy">Gizlilik politikası</h1>
         <p>
           {company.companyName}, teklif formu üzerinden ilettiğiniz ad, telefon, rota ve yük bilgilerini yalnızca
-          nakliyat talebini değerlendirmek ve size dönüş yapmak için işler.
+          talebi ilgili yetkili işletmeye yönlendirmek için işler.
         </p>
         <p>
           Form kayıtları veritabanında tutulmaz; sunucu günlüğüne maskelenmiş şekilde yazılabilir ve tanımlı bir

@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-23T13:41:17.051Z",
+  "generatedAt": "2026-09-09T06:42:45.434Z",
   "totals": {
     "routes": 634,
-    "indexable": 100,
-    "noindex": 534,
+    "indexable": 180,
+    "noindex": 454,
     "priority": 15,
     "uniqueTitleRate": 1,
     "uniqueDescriptionRate": 1,
-    "criticalSimilarity": 3,
+    "criticalSimilarity": 0,
     "internalProblems": 0,
     "missingBreadcrumb": 0,
     "canonicalProblems": 0,
